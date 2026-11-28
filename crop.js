@@ -5,9 +5,10 @@
    PDFs (PMT, Mr Further Maths, DesignAndTechBase). For anything else, or if the question can't be
    found, it falls back to the live paper card from live.js.
 
-   ttCrop.mount(el, {url, q, page, kind, card})
+   ttCrop.mount(el, {url, q, page, kind, card, nth})
      url   PDF address                q     question label: "4", "4(c)", "12"
      page  page to start looking (optional)   kind  'qp' or 'ms'
+     nth   when the label comes up more than once in the PDF (a topic pack with two question 7s): which one, 1 = first
      card  options for ttLive.card, used as the fallback and for the "open paper" links */
 (function () {
   if (window.ttCrop) return;
@@ -91,6 +92,9 @@
                      ((/^\d$/.test(p.s) && /^\d$/.test(it.s)) || (/^\d\d$/.test(p.s) && it.s === '.') || (/^\d\d\.$/.test(p.s) && /^\d$/.test(it.s)))) {
             // AQA prints question numbers one digit per box: "0" "1" "." "2" is question 01.2
             p.s += it.s; p.w = it.x + (it.w || 0) - p.x;
+          } else if (p && Math.abs(p.y - it.y) < 2 && /^(Q|Question)$/i.test(p.s) && /^\d{1,2}$/.test(it.s) && gap > -1 && gap < 12) {
+            // a solutions table headed "Question" "5" in two pieces is question 5
+            p.s += ' ' + it.s; p.w = it.x + (it.w || 0) - p.x;
           } else merged.push(Object.assign({}, it)); // overlapping numbers (a renumbered pack) stay separate
         });
         // the usual text size on the page, so small superscripts ("sin² t") aren't read as question numbers
@@ -149,11 +153,26 @@
     return romans.test(p) && p !== 'i' && p !== 'v' && p !== 'x' ? null : p; // (ii), (iii)… are sub-parts, not parts
   }
   function isChrome(it, P) { return it.y < 36 || it.y > P.h - 40; } // page header / footer band
+  // "(Total 8 marks)" closing a question (Edexcel's older papers, Mr Further Maths' packs), sometimes in pieces: "(Total" "8" "marks)"
+  function totalLine(it, P) {
+    if (!/^\(?\s*Total(?![a-z])/i.test(it.s)) return false; // (touching pieces can come out joined: "(Total8")
+    var s = it.s, o = it;
+    for (var k = 0; k < 3 && (o = nextOnLine(o, P)); k++) s += ' ' + o.s;
+    return /^\(?\s*Total\s*:?\s*\d{1,3}\s*marks?\b/i.test(s);
+  }
+  // how a question number is written: "7." "7" "Question 7" "7(a)" -> "#." "#" "question#" "#(", to tell another question
+  // from other numbers in that column (statements "1", "2", "3" in a multiple-choice question, working in a mark scheme)
+  function labelShape(s) { var m = /^(Q(?:uestion)?|M)?\.?\s*\d{1,2}([.()]?)/i.exec(s); return m ? (m[1] || '').toLowerCase() + '#' + m[2] : null; }
+  // a label nothing else looks like: "12(a)", "12. (a)", "Question 5", "Q5"
+  var STRONG = /^(Q(uestion)?\s*\d{1,2}\b|\d{1,2}\.?\s*\(\s*[a-z]{1,2}\s*\))/i;
 
   /* find {start:{page,y}, end:{page,y}} for a label, scanning from a hint page */
   /* Reads the pages in order. A whole question (or part a, which keeps the question's intro) starts at its
      number; a later part like 4(c) starts at its "(c)" label, found on the stored page or the one after.
-     It ends at the next part, the next question, or "(Total for Question …)", and never runs past 3 pages.
+     It ends at the next part, the next question, "(Total for Question …)" or "(Total 8 marks)", and never runs past 3 pages.
+     Topic packs keep each question's number from its own exam (7, 1, 12, 5, 7, 2), so the next question can have any
+     number: such a question ends at its "(Total 8 marks)", or at another number in its column written as a label nothing
+     else looks like ("12(a)", "Question 5"). When a pack has the same number twice, nth says which one (2 = the second "7").
      from: ignore everything before this page (used to skip the questions in a combined question+mark scheme PDF). */
   /* scanned PDFs (e.g. handwritten worked solutions) have no real text, only scanning noise:
      a "match" there would be a guess, so they aren't cropped at all */
@@ -172,11 +191,11 @@
       return (scanned[url] = words < 12 * n);
     });
   }
-  function locate(doc, url, label, hint, kind, from) {
+  function locate(doc, url, label, hint, kind, from, nth) {
     return isScanned(doc, url).then(function (sc) {
       if (sc) return null;
-      if (kind !== 'ms' || (from || 1) > 1) return locate2(doc, url, label, hint, kind, from);
-      return tableStart(doc, url).then(function (f) { return locate2(doc, url, label, hint, kind, f); });
+      if (kind !== 'ms' || (from || 1) > 1) return locate2(doc, url, label, hint, kind, from, nth);
+      return tableStart(doc, url).then(function (f) { return locate2(doc, url, label, hint, kind, f, nth); });
     });
   }
   /* Mark schemes often open with pages of general marking guidance whose numbered points ("1. The total number
@@ -210,11 +229,13 @@
       });
     })(1).then(function (f) { return (tStart[url] = f); });
   }
-  function locate2(doc, url, label, hint, kind, from) {
+  function locate2(doc, url, label, hint, kind, from, nth) {
     var L = parseLabel(label); if (!L) return Promise.resolve(null);
     var total = doc.numPages, wantPart = L.part && L.part !== (L.num ? '1' : 'a');
     var s = Math.max(from || 1, hint ? hint - (wantPart ? 0 : 1) : 1);
     var start = null, end = null, seenNum = false, gaveUp = false;
+    var want = Math.max(1, +nth || 1), seen = 0, first = null, lastN = null; // nth: which "7" when the number comes up more than once
+    var near = kind === 'ms' ? 12 : 6; // (mark scheme tables centre the label in its column, so "12(a)" starts a little left of "7(a)")
     function page(pn) {
       if (pn > total || end || gaveUp) return Promise.resolve();
       if (!start && hint && pn > hint + 1) { gaveUp = true; return Promise.resolve(); }
@@ -225,13 +246,28 @@
           var n = numAt(it, P, kind), pt = L.num ? numPart(it, P, L.n) : partAt(it, P), top = it.y - it.h - 4;
           if (!start) {
             if (n === L.n) seenNum = true;
-            if (!wantPart && n === L.n) start = { page: pn, y: top };
+            if (!wantPart && n === L.n) {
+              // a later 7 counts as another question 7 only if it's written like the first, in the same place, and not
+              // straight after it ("Question 7 continued" is the same question again)
+              var again = !first || (lastN !== L.n && Math.abs(it.x - first.x) < near && labelShape(it.s) === first.sh);
+              if (!first) first = { x: it.x, sh: labelShape(it.s) };
+              if (again && ++seen >= want) start = { page: pn, y: top, x: it.x };
+            }
             else if (wantPart && pt === L.part && (hint || seenNum)) start = { page: pn, y: top };
-          } else if ((n !== null && n > L.n && n <= L.n + 3) || (L.part && pt && (L.num ? +pt > +L.part : pt > L.part && pt.length === 1)) ||
-                     /^\(?Total for Question/i.test(it.s) || /^(TOTAL FOR|END OF QUESTION PAPER)/i.test(it.s)) {
-            if (pn === start.page && top <= start.y + 2) continue;
-            end = { page: pn, y: top };
+          } else {
+            var tot = totalLine(it, P);
+            if ((n !== null && n > L.n && n <= L.n + 3) || (L.part && pt && (L.num ? +pt > +L.part : pt > L.part && pt.length === 1)) ||
+                // topic packs keep exam numbers (7, 1, 12, 5): any other number is the next question if it's in this one's column
+                // and a label nothing else looks like ("12(a)", "Question 5"). A plain number there can be a statement in a
+                // multiple-choice question ("1", "2", "3") or working in a mark scheme ("45k = …").
+                (n !== null && n !== L.n && start.x != null && Math.abs(it.x - start.x) < near && STRONG.test(it.s)) ||
+                /^\(?Total for Question/i.test(it.s) || /^(TOTAL FOR|END OF QUESTION PAPER)/i.test(it.s) || tot) {
+              if (pn === start.page && top <= start.y + 2) continue;
+              // "(Total 8 marks)" is the question's own last line, so it stays in (and the line above isn't clipped)
+              end = tot ? { page: pn, y: it.y + 4, total: true } : { page: pn, y: top };
+            }
           }
+          if (n !== null) lastN = n;
         }
         return page(pn + 1);
       });
@@ -249,6 +285,8 @@
       });
       // If the page the question "ends" on holds no answer lines before the end, what's there is the
       // intro to the next part, not this question: stop at the bottom of the page before.
+      // (Not when it ends at its own "(Total 8 marks)": everything above that is still this question.)
+      if (end.total) return { start: start, end: end };
       return pageText(doc, url, end.page).then(function (P) {
         var lines = P.items.some(function (i) { return DOTS.test(i.s) && (end.y < 0 || i.y < end.y) && !isChrome(i, P); });
         if (!lines && end.y > 60) end = { page: end.page - 1, y: -1 };
@@ -614,7 +652,7 @@
         if (p > doc.numPages) return Promise.resolve(doc.numPages + 1);
         return pageText(doc, o.url, p).then(function (P) { return P.items.some(function (i) { return /^(Mark\s*Scheme|Question\s+Number|Qu(estion)?\s+Scheme\s+Marks)/i.test(i.s) || /^Scheme$/i.test(i.s); }) ? p : find(p + 1); });
       })(2);
-      return from.then(function (f) { return locate(doc, o.url, o.q, o.page, o.kind, f); }).then(function (loc) {
+      return from.then(function (f) { return locate(doc, o.url, o.q, o.page, o.kind, f, o.nth); }).then(function (loc) {
         if (!loc) { var nf = new Error('not found'); nf.why = 'find'; throw nf; }
         return render(doc, o.url, loc, el).then(function (canvases) {
           if (el.ttcToken !== token) return;

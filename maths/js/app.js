@@ -622,7 +622,8 @@ let PR = null, PQ = [], PQBY = {};
 function buildPractice(){
   const D = window.PRACTICE; if (!D) return;
   PR = D; const PQC = {};
-  PQ = D.q.map(([p, n, mk, qi, mi, qt, qc]) => { const pk = D.packs[p]; PQC[p] = (PQC[p] || 0) + 1; return {id: pk[0] + '-' + PQC[p], pk: pk[0], c: qc || pk[1], t: qt || pk[2], pn: pk[3], src: pk[4], yr: pk[5], n, mk, qi, mi}; }).filter(q => !hid(q.c));
+  // nth: a topic pack can hold two questions with the same exam number (two 7s); which one this is, for the cropper
+  PQ = D.q.map(([p, n, mk, qi, mi, qt, qc]) => { const pk = D.packs[p]; PQC[p] = (PQC[p] || 0) + 1; const nth = PQC[p + '|' + n] = (PQC[p + '|' + n] || 0) + 1; return {id: pk[0] + '-' + PQC[p], pk: pk[0], c: qc || pk[1], t: qt || pk[2], pn: pk[3], src: pk[4], yr: pk[5], n, mk, qi, mi, nth}; }).filter(q => !hid(q.c));
   PQ.sort((a, b) => (CIDX[a.c] - CIDX[b.c]) || (PTIDX(a) - PTIDX(b)));
   PQBY = Object.fromEntries(PQ.map(q => [q.id, q]));
 }
@@ -732,14 +733,14 @@ function pageQ(id){
     <div class="qhead"><div><p class="eyebrow">${inSet ? `Set · question ${i + 1} of ${L.length}` : `${esc(q.src)} · ${i + 1} of ${L.length}`}</p>${inSet ? `<div class="bar" style="margin:6px 0 10px;max-width:320px"><i style="width:${Math.round(100 * (i + 1) / L.length)}%"></i></div>` : ''}<h1>${esc(q.pn)} – Q${q.n}</h1></div>
       <div class="row"><span class="chip brand">${max ? max + ' marks' : 'marks not listed'}</span>${pstatus(q)}</div></div>
     ${srcnote(q.src)}
-    ${ttCrop.html({url: pdf ? url(pdf[1]) : '', q: String(q.n), kind: 'qp', card: {frame: false, title: q.pn, source: srcName(q.src), home: /Madas/.test(q.src) ? 'https://madasmaths.com/' : /^PMT|Edexcel/.test(q.src) ? 'https://www.physicsandmathstutor.com/a-level-maths-papers/' : '', ms: mspdf && mspdf !== pdf ? url(mspdf[1]) : '', msLabel: 'Mark scheme'}})}
+    ${ttCrop.html({url: pdf ? url(pdf[1]) : '', q: String(q.n), nth: q.nth, kind: 'qp', card: {frame: false, title: q.pn, source: srcName(q.src), home: /Madas/.test(q.src) ? 'https://madasmaths.com/' : /^PMT|Edexcel/.test(q.src) ? 'https://www.physicsandmathstutor.com/a-level-maths-papers/' : '', ms: mspdf && mspdf !== pdf ? url(mspdf[1]) : '', msLabel: 'Mark scheme'}})}
     <div class="qbar">
       <button class="btn primary" id="showms" aria-expanded="false">I've answered it – mark it <kbd>M</kbd></button>
       <button class="btn" id="flag" aria-pressed="${!!r?.f}">${r?.f ? '★ Flagged' : '☆ Flag for later'}</button>
     </div>
     <div id="msbox" hidden>
-      <h2 style="margin:22px 0 10px">${mspdf && mspdf[0] === 'SOL' ? 'Worked solutions' : mspdf && mspdf[0] === 'MA' ? 'Model answers' : 'Mark scheme'}</h2>${mspdf && mspdf !== pdf ? ttCrop.html({url: url(mspdf[1]), q: String(q.n), kind: 'ms', card: {frame: false, title: q.pn + (mspdf[0] === 'SOL' ? ' · worked solutions' : mspdf[0] === 'MA' ? ' · model answers' : ' · mark scheme'), source: srcName(q.src)}})
-        : pdf ? ttCrop.html({url: url(pdf[1]), q: String(q.n), kind: 'ms', combined: true, card: {frame: false, title: q.pn + ' (mark scheme at the back)', source: srcName(q.src)}}) : ''}
+      <h2 style="margin:22px 0 10px">${mspdf && mspdf[0] === 'SOL' ? 'Worked solutions' : mspdf && mspdf[0] === 'MA' ? 'Model answers' : 'Mark scheme'}</h2>${mspdf && mspdf !== pdf ? ttCrop.html({url: url(mspdf[1]), q: String(q.n), nth: q.nth, kind: 'ms', card: {frame: false, title: q.pn + (mspdf[0] === 'SOL' ? ' · worked solutions' : mspdf[0] === 'MA' ? ' · model answers' : ' · mark scheme'), source: srcName(q.src)}})
+        : pdf ? ttCrop.html({url: url(pdf[1]), q: String(q.n), nth: q.nth, kind: 'ms', combined: true, card: {frame: false, title: q.pn + ' (mark scheme at the back)', source: srcName(q.src)}}) : ''}
       <div class="markbox card"><h3 style="margin:0 0 10px">How many marks did you get?</h3>
         ${max && max <= 25 ? `<div class="marks" role="group" aria-label="Marks">${[...Array(max + 1)].map((_, k) => `<button data-m="${k}" aria-pressed="${r && r.m === k}">${k}</button>`).join('')}</div>`
           : `<div class="row"><input id="mgot" type="number" min="0" value="${r ? r.m : ''}" style="width:80px"> out of <input id="mof" type="number" min="1" value="${max || (r && r.of) || ''}" style="width:80px"><button class="btn primary sm" id="msave">Save</button></div>`}
