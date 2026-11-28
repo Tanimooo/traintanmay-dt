@@ -311,9 +311,37 @@
     o.style.width = '100%'; o.style.display = 'block';
     return o;
   }
+  /* Sharp at any size: the strip is drawn at exactly the width it is shown at, in the screen's own pixels
+     (a canvas stretched or squeezed by the browser goes blurry), and drawn again when that changes:
+     the window resized, the page zoomed, a hidden mark scheme opened, a scroll bar appearing. */
+  function shownWidth(box) {
+    var s = box.querySelector('.ttc-strip') || box, cs = getComputedStyle(s);
+    return s.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  }
+  function sizeKey(box) { return Math.round(shownWidth(box)) + '@' + (window.devicePixelRatio || 1); }
+  var drawn = [], recheckT, ro = window.ResizeObserver ? new ResizeObserver(function () { recheck(); }) : null;
+  function recheck() {
+    clearTimeout(recheckT);
+    recheckT = setTimeout(function () {
+      drawn = drawn.filter(function (d) {
+        if (!d.el.isConnected && ro) ro.unobserve(d.el);
+        return d.el.isConnected && d.el.ttcToken === d.token;
+      });
+      drawn.forEach(function (d) {
+        if (d.busy || shownWidth(d.el) < 50 || sizeKey(d.el) === d.el.ttcKey) return;
+        d.busy = true;
+        d.draw().then(function () { d.busy = false; recheck(); }, function () { d.busy = false; });
+      });
+    }, 200);
+  }
+  window.addEventListener('resize', recheck);
+  function keepSharp(el, token, draw) { drawn.push({ el: el, token: token, draw: draw }); if (ro) ro.observe(el); recheck(); }
+
   function render(doc, url, loc, box) {
     var pages = []; for (var p = loc.start.page; p <= loc.end.page; p++) pages.push(p);
-    var width = Math.min(box.clientWidth || 700, 900), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var width = shownWidth(box); width = width > 50 ? Math.min(width, 1600) : 700; // hidden (a closed mark scheme): a guess, redrawn when it opens
+    var dpr = Math.min(window.devicePixelRatio || 1, 3); if (width * dpr > 3200) dpr = 3200 / width;
+    box.ttcKey = sizeKey(box);
     return Promise.all(pages.map(function (pn) {
       return Promise.all([doc.getPage(pn), pageText(doc, url, pn), pageImages(doc, url, pn)]).then(function (r) {
         var pg = r[0], P = r[1], imgs = r[2];
@@ -595,6 +623,12 @@
           var link = window.ttLive.at(o.url, loc.start.page);
           strip.insertAdjacentHTML('afterend', '<div class="ttc-f"><span>' + (o.kind === 'ms' ? 'Mark scheme' : 'Question ' + window.ttLive.esc(o.q)) + ' · page ' + loc.start.page + ' · live from ' + window.ttLive.esc(card.source || host(o.url)) + '</span><span class="ttc-l"><a href="' + window.ttLive.esc(link) + '" target="_blank" rel="noopener" data-ttview="' + window.ttLive.esc(card.title || 'Paper') + '" data-src="' + window.ttLive.esc(card.source || '') + '">Whole paper</a>' +
             (card.alt ? ' · <a href="' + window.ttLive.esc(window.ttLive.at(card.alt.url, loc.start.page)) + '" target="_blank" rel="noopener">' + window.ttLive.esc(card.alt.label) + ' ↗</a>' : '') + '</span></div>');
+          keepSharp(el, token, function () {
+            return render(doc, o.url, loc, el).then(function (cs) {
+              if (el.ttcToken !== token || !cs.length) return;
+              strip.innerHTML = ''; cs.forEach(function (c) { strip.appendChild(c); });
+            });
+          });
         });
       });
     }).catch(function (e) { if (el.ttcToken === token) fallback(e && e.why ? e : { why: 'cut' }); });
