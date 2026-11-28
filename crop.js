@@ -241,11 +241,12 @@
       if (!start && hint && pn > hint + 1) { gaveUp = true; return Promise.resolve(); }
       if (start && pn - start.page >= 3) { end = { page: pn - 1, y: -1 }; return Promise.resolve(); }
       return pageText(doc, url, pn).then(function (P) {
-        for (var k = 0; k < P.items.length && !end; k++) {
-          var it = P.items[k]; if (isChrome(it, P)) continue;
+        var spare = null;
+        function step(k) {
+          var it = P.items[k]; if (isChrome(it, P)) return;
           var n = numAt(it, P, kind), pt = L.num ? numPart(it, P, L.n) : partAt(it, P), top = it.y - it.h - 4;
           if (!start) {
-            if (n === L.n) seenNum = true;
+            if (n === L.n) { seenNum = true; spare = null; }
             if (!wantPart && n === L.n) {
               // a later 7 counts as another question 7 only if it's written like the first, in the same place, and not
               // straight after it ("Question 7 continued" is the same question again)
@@ -253,7 +254,12 @@
               if (!first) first = { x: it.x, sh: labelShape(it.s) };
               if (again && ++seen >= want) start = { page: pn, y: top, x: it.x };
             }
-            else if (wantPart && pt === L.part && (hint || seenNum)) start = { page: pn, y: top };
+            else if (wantPart && pt === L.part) {
+              // 17(b) with only a page to go on: a "(b)" above question 17's own number on that page is question 16's (b).
+              // Keep the first one spare, and use it only if 17 doesn't start on this page (it began on the page before).
+              if (seenNum) start = { page: pn, y: top };
+              else if (hint && !spare) spare = { k: k, at: { page: pn, y: top } };
+            }
           } else {
             var tot = totalLine(it, P);
             if ((n !== null && n > L.n && n <= L.n + 3) || (L.part && pt && (L.num ? +pt > +L.part : pt > L.part && pt.length === 1)) ||
@@ -262,13 +268,17 @@
                 // multiple-choice question ("1", "2", "3") or working in a mark scheme ("45k = …").
                 (n !== null && n !== L.n && start.x != null && Math.abs(it.x - start.x) < near && STRONG.test(it.s)) ||
                 /^\(?Total for Question/i.test(it.s) || /^(TOTAL FOR|END OF QUESTION PAPER)/i.test(it.s) || tot) {
-              if (pn === start.page && top <= start.y + 2) continue;
+              if (pn === start.page && top <= start.y + 2) return;
               // "(Total 8 marks)" is the question's own last line, so it stays in (and the line above isn't clipped)
               end = tot ? { page: pn, y: it.y + 4, total: true } : { page: pn, y: top };
             }
           }
           if (n !== null) lastN = n;
         }
+        var k;
+        for (k = 0; k < P.items.length && !end; k++) step(k);
+        // the spare "(b)" it is, then: read on from there for where it ends
+        if (!start && spare) { start = spare.at; for (k = spare.k + 1; k < P.items.length && !end; k++) step(k); }
         return page(pn + 1);
       });
     }
