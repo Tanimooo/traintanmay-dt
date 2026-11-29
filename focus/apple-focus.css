@@ -1,0 +1,18 @@
+/* TrainTanmay Focus: Apple-style type, loaded after focus.css, planner.css and budget.css.
+   Focus already has glass cards, a translucent top bar and press-to-shrink buttons, so this only
+   changes the type and takes the bounce out of springy motion (apple-design skill).
+   Looks only: delete the <link> to apple-focus.css in focus/index.html to undo it.
+   Fonts go through --f-display / --f-body, so the dyslexia-friendly font (html.dys) still wins.
+   Type: Apple devices use their own San Francisco; everything else gets Inter. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap");
+
+:root{
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI Variable Display","Segoe UI",system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI Variable Text","Segoe UI",system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --spring:cubic-bezier(.22,1,.36,1);
+}
+body{font-feature-settings:"kern";text-rendering:optimizeLegibility}
+h1{font-weight:700;letter-spacing:-.025em}
+.brand b{font-weight:700;letter-spacing:-.02em}
+/* the big timer: a calmer weight, digits stay fixed-width so it doesn't jiggle as it counts */
+.ring .t{font-weight:600;letter-spacing:-.02em}
