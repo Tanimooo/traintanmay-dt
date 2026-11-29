@@ -7,6 +7,8 @@ const { execFileSync } = require('child_process');
 const PHONE = process.env.MODE === 'phone';
 const W = PHONE ? 360 : 1280, H = PHONE ? 640 : 720, SCALE = PHONE ? 3 : 1.5; // 1080x1920 or 1920x1080
 const OW = W * SCALE, OH = H * SCALE, SUF = PHONE ? '-phone' : '';
+/* TT_WORK: put frames/ and clips/ somewhere else (e.g. off a synced drive); TT_BROWSER=msedge films with installed Edge */
+const WORK = process.env.TT_WORK || __dirname;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const CURSOR_JS = `window.__ttPhone=${PHONE};
@@ -54,8 +56,8 @@ async function serveLocal(ctx) {
   });
 }
 async function startRecording(name, { url, seed = {}, prep, init = [] } = {}) {
-  const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE });
+  const browser = await chromium.launch(process.env.TT_BROWSER ? { channel: process.env.TT_BROWSER } : {});
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, serviceWorkers: 'block' });
   if (process.env.LOCAL) await serveLocal(ctx);
   await ctx.addInitScript(CURSOR_JS);
   for (const s of init) await ctx.addInitScript(s);
@@ -67,19 +69,23 @@ async function startRecording(name, { url, seed = {}, prep, init = [] } = {}) {
   if (prep) await prep(page);
   await page.mouse.move(mouse[0], mouse[1]);
 
-  name += SUF; const dir = path.join(__dirname, 'frames', name);
+  name += SUF; const dir = path.join(WORK, 'frames', name);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const cdp = await ctx.newCDPSession(page);
-  const frames = []; let t0 = null;
+  /* Every frame is timed against the same clock as the step marks and clicks (wall0). The frame's own
+     timestamp (seconds since the epoch) is used when it is sane, else its arrival time. Timing from the
+     first frame instead let a slow or stale first frame shift the whole clip against its captions. */
+  const frames = []; const wall0 = Date.now();
   cdp.on('Page.screencastFrame', async f => {
-    const ts = f.metadata.timestamp; if (t0 === null) t0 = ts;
+    const arrived = (Date.now() - wall0) / 1000, ts = f.metadata && f.metadata.timestamp;
+    let t = ts ? ts - wall0 / 1000 : arrived; if (!(t > -1 && t < arrived + 1)) t = arrived;
+    t = Math.max(0, t, frames.length ? frames[frames.length - 1].t + 0.001 : 0);
     const file = path.join(dir, String(frames.length).padStart(5, '0') + '.jpg');
     fs.writeFileSync(file, Buffer.from(f.data, 'base64'));
-    frames.push({ file, t: ts - t0 });
+    frames.push({ file, t });
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
   });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: OW, maxHeight: OH, everyNthFrame: 1 });
-  const wall0 = Date.now();
   const clicks = [];
   const now = () => (Date.now() - wall0) / 1000;
 
@@ -130,16 +136,23 @@ async function startRecording(name, { url, seed = {}, prep, init = [] } = {}) {
     await browser.close();
     // concat list with real frame durations, then resample to a steady 30 fps
     const list = path.join(dir, 'list.txt'); let s = '';
-    frames.forEach((f, i) => { const next = i + 1 < frames.length ? frames[i + 1].t : end; s += `file '${f.file}'\nduration ${Math.max(0.001, next - f.t).toFixed(4)}\n`; });
-    s += `file '${frames[frames.length - 1].file}'\n`;
+    // drop blank frames (a page between documents paints plain white, which compresses to a tiny JPEG);
+    // the frame before simply stays up a moment longer, so there's no flash
+    const sizes = frames.map(f => fs.statSync(f.file).size), med = [...sizes].sort((a, b) => a - b)[sizes.length >> 1];
+    for (let i = frames.length - 1; i > 0; i--) if (sizes[i] < med * 0.12) frames.splice(i, 1);
+    const fwd = p => p.replace(/\\/g, '/'); // ffmpeg's concat lists treat backslashes as escapes
+    // the first frame also covers the moment between starting and its arrival, so the clip's clock matches wall0
+    frames.forEach((f, i) => { const next = i + 1 < frames.length ? frames[i + 1].t : end, from = i === 0 ? 0 : f.t; s += `file '${fwd(f.file)}'\nduration ${Math.max(0.001, next - from).toFixed(4)}\n`; });
+    s += `file '${fwd(frames[frames.length - 1].file)}'\n`;
     fs.writeFileSync(list, s);
-    const out = path.join(__dirname, 'clips', name + '.mp4'); fs.mkdirSync(path.dirname(out), { recursive: true });
+    const out = path.join(WORK, 'clips', name + '.mp4'); fs.mkdirSync(path.dirname(out), { recursive: true });
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list,
       '-vf', `fps=30,scale=${OW}:${OH}:flags=lanczos,format=yuv420p`, '-t', end.toFixed(3), '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', out]);
-    fs.writeFileSync(path.join(__dirname, 'clips', name + '.json'), JSON.stringify({ duration: end, clicks, frames: frames.length }));
+    fs.writeFileSync(path.join(WORK, 'clips', name + '.json'), JSON.stringify({ duration: end, clicks, frames: frames.length }));
+    fs.rmSync(dir, { recursive: true, force: true }); // the clip is made; the frames are no longer needed
     console.log(name, 'duration', end.toFixed(2), 'frames', frames.length, 'fps~', (frames.length / end).toFixed(1), 'clicks', clicks.map(c => c.toFixed(2)).join(','));
   }
   return { page, glide, moveTo, click, scrollBy, stop, sleep, now, centre, type, reveal };
 }
 
-module.exports = { startRecording, serveLocal, sleep, W, H, PHONE };
+module.exports = { startRecording, serveLocal, sleep, W, H, PHONE, WORK };

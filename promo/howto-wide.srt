@@ -1,180 +1,152 @@
 1
-00:00:03,652 --> 00:00:07,224
-Hi! Welcome to TrainTanmay. I'm going to give you a quick tour,
+00:00:03,904 --> 00:00:09,094
+Welcome to TrainTanmay: free A level revision apps, made by a student, for students.
 
 2
-00:00:07,174 --> 00:00:09,740
-so you can get the most out of your revision.
+00:00:09,446 --> 00:00:14,946
+Each world on the start screen is its own app. Pick one to jump in.
 
 3
-00:00:10,339 --> 00:00:15,723
-TrainTanmay is a set of free revision apps, made by an A level student, for other students.
+00:00:16,771 --> 00:00:21,661
+Not taking them all? Your subjects fades out the ones you don't need.
 
 4
-00:00:16,200 --> 00:00:21,826
-Each world on the start screen is its own app: Design & Technology, Physics, Chemistry,
+00:00:25,089 --> 00:00:30,889
+Every app works the same way. Your progress and what's due are on its home page.
 
 5
-00:00:21,776 --> 00:00:23,108
-Maths, and the ESAT.
+00:00:33,380 --> 00:00:38,570
+The sections are along the top: topics, labs, flashcards, exam questions, papers and more.
 
 6
-00:00:30,537 --> 00:00:33,687
-Just pick a world to jump in. Let's start with Chemistry.
+00:00:38,928 --> 00:00:44,118
+Tap the logo to switch apps, open your study league, or save your progress.
 
 7
-00:00:36,559 --> 00:00:40,474
-Every app works in a similar way. The home page shows your progress,
+00:00:44,476 --> 00:00:49,066
+Or press Ctrl K and type anything to jump straight to it.
 
 8
-00:00:40,424 --> 00:00:43,544
-the flashcards you've got due, and where you left off.
+00:00:49,393 --> 00:00:55,793
+Design & Technology covers all of Edexcel 9DT0. Every topic has notes, key terms, flashcards and a quiz.
 
 9
-00:00:44,093 --> 00:00:48,779
-Along the top, you'll find the notes, practice questions, past papers, and the labs.
+00:00:56,392 --> 00:01:02,492
+Exam Qs has every Paper 1 question since 2019. Write your answer, then reveal the mark scheme.
 
 10
-00:00:49,329 --> 00:00:52,862
-To switch apps, tap the TrainTanmay logo in the top corner.
+00:01:05,725 --> 00:01:10,315
+Labs let you play with the ideas, like this compound gear train.
 
 11
-00:00:52,812 --> 00:00:56,523
-Its colour tells you which app you're in: orange is Chemistry.
+00:01:11,082 --> 00:01:15,972
+Physics covers OCR A, with notes, equations and key definitions for every topic.
 
 12
-00:00:57,099 --> 00:01:01,583
-Looking for something specific? Use Jump to anything, and just type what you need.
+00:01:16,331 --> 00:01:20,611
+There are nearly fifty labs, from circuits to real space missions.
 
 13
-00:01:02,132 --> 00:01:07,879
-Every topic has full notes with worked examples, plus key terms, equations, flashcards,
+00:01:24,378 --> 00:01:29,878
+Practice questions are cut straight out of past papers, each with its own mark scheme.
 
 14
-00:01:07,829 --> 00:01:08,599
-and videos.
+00:01:30,233 --> 00:01:33,913
+And the data sheet is always one tap away.
 
 15
-00:01:09,150 --> 00:01:12,289
-The notes were written with AI, so if anything looks off,
+00:01:33,929 --> 00:01:40,029
+New in Chemistry: the naming lab. Type a formula and see the molecule and its IUPAC name.
 
 16
-00:01:12,239 --> 00:01:14,944
-double-check it against your textbook or a video.
+00:01:40,784 --> 00:01:45,974
+Calculation drills give you new numbers every time, marked instantly with a worked solution.
 
 17
-00:01:15,746 --> 00:01:19,786
-The calculation drills give you new numbers every time. Type your answer,
+00:01:46,639 --> 00:01:51,229
+The reaction map links every organic reaction, with its reagents and conditions.
 
 18
-00:01:19,736 --> 00:01:22,737
-and it's marked straight away, with a worked solution.
+00:01:52,383 --> 00:01:56,973
+And hundreds of videos, sorted by topic, play right inside the app.
 
 19
-00:01:23,288 --> 00:01:27,863
-And in the labs, you can spin real 3D molecules, see every bond angle,
+00:01:56,977 --> 00:02:01,867
+Maths has over 8,000 exam questions. Pick your courses and start a set.
 
 20
-00:01:27,813 --> 00:01:30,448
-then flip it into an exam-style drawing.
+00:02:02,218 --> 00:02:06,498
+Answer on paper, then check the mark scheme and mark yourself.
 
 21
-00:01:31,718 --> 00:01:36,933
-Design & Technology covers the whole Edexcel Product Design course. Flip a flashcard,
+00:02:08,878 --> 00:02:14,378
+Visualisers help with topics that are hard to picture. Drag them and change the numbers.
 
 22
-00:01:36,883 --> 00:01:41,065
-then say whether you knew it, and it'll come back at the right time.
+00:02:14,891 --> 00:02:20,391
+The ESAT app uses real ENGAA, NSAA and TMUA questions, filtered to the current spec.
 
 23
-00:01:41,517 --> 00:01:45,782
-Physics has notes, practice tests, and nearly fifty labs, like this one,
+00:02:20,754 --> 00:02:25,644
+Build a timed mock or a practice set, or target your weak points.
 
 24
-00:01:45,732 --> 00:01:47,656
-which flies real space missions.
+00:02:26,412 --> 00:02:29,782
+Mental maths rounds build speed without a calculator.
 
 25
-00:01:48,119 --> 00:01:53,063
-In Maths, you can search thousands of past papers, topic packs and worksheets,
+00:02:32,970 --> 00:02:38,770
+Focus is for revision away from the apps. Pick a length and a subject, then start.
 
 26
-00:01:53,013 --> 00:01:55,008
-all sorted by course and topic.
+00:02:39,692 --> 00:02:44,582
+The timer then floats over every app, and your focus time counts too.
 
 27
-00:01:55,450 --> 00:01:59,528
-And the ESAT app has real admissions test questions, timed mocks,
+00:02:44,933 --> 00:02:49,523
+Add tasks with due dates, then tick them off as you go.
 
 28
-00:01:59,478 --> 00:02:04,795
-and analytics that show your weak spots. Plus a few games, for when you need a break.
+00:02:51,649 --> 00:02:57,149
+The planner turns your NEA or EPQ into a timeline you can keep on track.
 
 29
-00:02:05,250 --> 00:02:10,064
-Your progress saves automatically, right here in your browser. You don't need an account.
+00:02:58,794 --> 00:03:02,774
+Your progress saves in your browser automatically. No account needed.
 
 30
-00:02:10,614 --> 00:02:15,528
-From Save progress, you can download a backup file, and load it again on any device.
+00:03:03,172 --> 00:03:08,972
+Download a backup, or sign in with Google to sync your phone, laptop and school computer.
 
 31
-00:02:16,077 --> 00:02:20,632
-Or, sign in with Google, and your progress follows you to your phone, your laptop,
+00:03:15,380 --> 00:03:18,750
+Study leagues are weekly leaderboards with your friends.
 
 32
-00:02:20,582 --> 00:02:22,006
-and your school computer.
+00:03:20,882 --> 00:03:24,562
+They count your active revision minutes in every app.
 
 33
-00:02:22,555 --> 00:02:27,313
-Syncing only ever adds progress, so nothing on one device can wipe out another.
+00:03:26,833 --> 00:03:32,333
+Share your league code to invite people. There's a new crown to win every week.
 
 34
-00:02:30,517 --> 00:02:35,329
-Now for the fun part. Study leagues are weekly leaderboards, for you and your friends.
+00:03:32,787 --> 00:03:35,557
+Tap Aa for a dyslexia-friendly font.
 
 35
-00:02:35,878 --> 00:02:40,628
-They count your active revision minutes, whenever you're clicking, typing or scrolling,
+00:03:36,199 --> 00:03:39,879
+Switch to dark mode, or a softer, warmer background.
 
 36
-00:02:40,578 --> 00:02:41,655
-in any of the apps.
+00:03:40,985 --> 00:03:45,575
+And read everything in Welsh or Scottish Gaelic from the logo menu.
 
 37
-00:02:42,205 --> 00:02:46,671
-Share your league code to invite people. You can be in up to five leagues at once.
+00:03:45,887 --> 00:03:49,867
+Spot a mistake? Tap Report a bug. It really helps.
 
 38
-00:02:48,104 --> 00:02:52,366
-Everyone's minutes reset on Monday, so there's a new crown to win every week.
-
-39
-00:02:52,915 --> 00:02:56,222
-To start your own league, or join a friend's, tap New or join.
-
-40
-00:02:58,051 --> 00:03:02,505
-Everyone reads differently. Tap the Aa button for a dyslexia-friendly font.
-
-41
-00:03:03,054 --> 00:03:08,569
-The menu next to it switches the colours. Try dark mode, or a softer, warmer background.
-
-42
-00:03:09,119 --> 00:03:13,420
-And in the logo menu, you can read everything in Welsh or Scottish Gaelic.
-
-43
-00:03:14,083 --> 00:03:19,060
-If you spot a mistake, or something's broken, tap Report a bug, and let Tanmay know.
-
-44
-00:03:19,010 --> 00:03:19,998
-It really helps.
-
-45
-00:03:20,495 --> 00:03:24,672
-That's everything! Good luck with your revision, and I'll see you on the leaderboard.
+00:03:50,225 --> 00:03:53,595
+That's the tour. Good luck with your revision!
 

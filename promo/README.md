@@ -5,8 +5,8 @@
 | `TrainTanmay-ad.mp4` | Wide 1080p cut (79 s) with music, sound effects and subtitles |
 | `TrainTanmay-ad-phone.mp4` | Vertical 1080×1920 cut for phones (58 s) |
 | `*.srt` | The same captions as separate files, for YouTube, Instagram or TikTok |
-| `ad-wide.mp4`, `ad-tall.mp4`, `ad-*.jpg` | Small copies and posters used by the pop-up on the start screen (`../promo.js`) |
-| `howto-wide.mp4`, `howto-tall.mp4`, `howto-*.jpg`, `howto-*.srt` | The narrated "How to use TrainTanmay" tour (3 min 29 s wide, 3 min 16 s vertical) shown at the top of `help.html` |
+| `ad-wide.mp4`, `ad-tall.mp4`, `ad-*.jpg` | Small copies of the What's new ad (no longer used by the pop-up) |
+| `howto-wide.mp4`, `howto-tall.mp4`, `howto-*.jpg`, `howto-*.srt` | The captioned "How to use TrainTanmay" tour (3 min 59 s wide 720p, 3 min 56 s vertical 720×1280): shown in the start-screen pop-up and at the top of `help.html` |
 
 Running order: intro → home page → **NEW Chemistry** (the app and its 3D shapes lab) → **NEW Sign in** (the real sign-in card, then a staged "synced" moment) → **NEW Leaderboards** (the real study-league board, filmed with a stand-in signed-in user and sample friends) → the classics in use (D&T flashcards, Physics labs, Maths search, the ESAT launch game) → accessibility slide → end card.
 
@@ -14,7 +14,7 @@ All footage is recorded from the real site with a visible cursor (a finger dot i
 
 ## The pop-up
 
-`promo.js` (loaded by `index.html`) opens the video a moment after the start screen loads, once per visit: phones and tall screens get the vertical cut. It plays muted with a "Tap for sound" button; close it with ×, Esc or a tap outside. "Don't show again" turns it off on that device. On data saver or reduced motion it waits for you to press play.
+`promo.js` (loaded by `index.html`) opens the how-to video a moment after the start screen loads, once per visit: phones and tall screens get the vertical cut. It plays muted (the captions carry it) with a "Tap for sound" button for the music; close it with ×, Esc or a tap outside. "Don't show again" is a 48 px button (full width on phones) that turns it off on that device (`tt-howto-off`). On data saver or reduced motion it waits for you to press play.
 
 ## Rebuilding
 
@@ -29,18 +29,16 @@ cd promo/source && MODE=phone node scenes2.js chem login league c_dt c_ph c_ma c
 
 ## The how-to video
 
-A narrated tour in 8 chapters: welcome, getting around, inside an app, the other apps, your progress, study leagues, reading and colours, help and bugs. The narration is generated with the open Kokoro text-to-speech model (voice "af_heart"), and each line is lined up with the step that shows it on screen. Subtitles and chapter labels are burned in; the `.srt` files hold the same captions.
+A captioned tour (no voice) in 12 chapters: welcome, getting around, Design & Technology, Physics, Chemistry, Maths, ESAT, Focus, your progress, study leagues, make it yours, help. Each caption stays up long enough to read (about 3.3 words a second, see `read_time` in `howto/script.py`) and the recordings wait for it. Captions and chapter labels are burned in; the `.srt` files hold the same captions. The music and click sounds are generated in `howto/build.py`; the title and end cards are `www/cards.html`, rendered by `howto/cards.js`.
 
-To rebuild it (from `promo/source`, with the two servers above running):
+To rebuild it (from `promo/source`; needs Node with Playwright, ffmpeg with libass, and Python with numpy). `LOCAL=1` serves the site and `www/` straight from disk, `TT_BROWSER=msedge` films with installed Edge (leave it out to use Playwright's Chromium), and `TT_WORK` puts the frames, clips and output somewhere off a synced drive:
 
 ```bash
-pip install kokoro-onnx soundfile scipy
-curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
-curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-mkdir -p ../tts && mv kokoro-v1.0.onnx voices-v1.0.bin ../tts/   # tts.py looks two folders up from howto/
-cd howto && python3 tts.py && cd ..
-node howto/scenes.js h_main h_dt h_ph h_ma h_es h_save h_league h_access h_end && python3 howto/build.py
-MODE=phone node howto/scenes.js h_main h_dt h_ph h_ma h_es h_save h_league h_access h_end && MODE=phone python3 howto/build.py
+export LOCAL=1 TT_BROWSER=msedge TT_WORK=/path/to/work
+python howto/script.py                                   # writes howto/captions.json from the captions
+node howto/scenes.js h_home h_dt h_ph h_ch h_ma h_es h_fo h_save h_league h_access h_end && node howto/cards.js && python howto/build.py
+MODE=phone node howto/scenes.js h_home h_dt h_ph h_ch h_ma h_es h_fo h_save h_league h_access h_end && MODE=phone node howto/cards.js && MODE=phone python howto/build.py
+cp $TT_WORK/out/howto.mp4 ../howto-wide.mp4; cp $TT_WORK/out/howto-phone.mp4 ../howto-tall.mp4   # and the .jpg and .srt files
 ```
 
-To change what she says, edit `howto/script.py` and run all three steps again (recordings wait for each line, so timings follow the new audio).
+To change a caption, edit `howto/script.py` and run all the steps again. Film on mains power if you can: on battery, the animated start screen can drop to a few frames a second. `howto/tts.py` is left from the old narrated version.
