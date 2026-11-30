@@ -326,7 +326,7 @@ function viewCase(v,id){
   const qs=AIQS.filter(q=>q.c===c.id);
   v.innerHTML=`<span class="eyebrow"><a href="#cases">Case studies</a> / Paper ${esc(c.paper)} style</span><h1 style="margin:6px 0 4px">${esc(c.title)}</h1><p class="muted" style="margin:0 0 12px">${esc(c.sub)} <span class="chip ai">AI-generated case study</span></p>
   <div class="tp-layout"><article class="notes casetext" style="min-width:0">${c.html}</article>
-  <aside class="side"><div class="card"><span class="eyebrow">Questions on this case</span><div class="stack" style="gap:6px;margin-top:8px">${qs.map(q=>{ const r=S.exam[q.id]; return `<a href="#q-${qkey(q.id)}" class="row" style="justify-content:space-between;text-decoration:none;color:inherit"><span><b>Q${esc(q.q)}</b> <span class="muted">${esc(q.text.length>60?q.text.slice(0,58)+'…':q.text)}</span></span><span class="mono">${r&&r.got!=null?r.got+'/':''}${q.m}</span></a>`; }).join('')}</div>
+  <aside class="side"><div class="card"><span class="eyebrow">Questions on this case</span><div class="stack" style="gap:6px;margin-top:8px">${qs.map(q=>{ const r=S.exam[q.id]; return `<a href="#q-${qkey(q.id)}" class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;gap:12px;text-decoration:none;color:inherit"><span><b>Q${esc(q.q)}</b> <span class="muted">${esc(q.text.length>60?q.text.slice(0,58)+'…':q.text)}</span></span><span class="mono">${r&&r.got!=null?r.got+'/':''}${q.m}</span></a>`; }).join('')}</div>
   ${qs.length?`<a class="btn primary" style="margin-top:12px" href="#q-${qkey(qs[0].id)}">Start the questions</a>`:''}</div>
   <div class="card"><span class="eyebrow">Topics</span><div class="row" style="gap:6px;margin-top:8px">${c.t.map(topicChip).join('')}</div></div></aside></div>`;
   abbrify($('.casetext',v));
@@ -416,13 +416,13 @@ function viewExamList(v,pre){
   render();
 }
 const LV=B.levels||{};
-function levelsTable(k){ const lv=LV[k]; return lv?`<div class="levels" style="overflow-x:auto"><table><thead><tr><th>${esc(lv.head[0])}</th>${lv.head.slice(1).map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${lv.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''; }
+function levelsTable(k){ const lv=LV[k]; return lv?`<div class="levels" style="overflow-x:auto"><table class="lvt"><thead><tr><th>${esc(lv.head[0])}</th>${lv.head.slice(1).map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${lv.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''; }
 function msBlock(q){
   if(q.src==='pp'){ const p=qPaper(q);
     return `<div class="ms"><div class="ms-head"><h4>Mark scheme</h4><span class="chip">OCR ${esc(p.label)}</span></div>
      ${q.mcq?`<div style="padding:12px 14px"><p style="margin:0"><b>Answer: ${esc(q.k)}</b></p></div>`:''}
      <div style="padding:${q.mcq?'0 14px 12px':'12px 14px'}">${window.ttLive?ttLive.card({url:p.ms,page:q.mp,q:q.q,source:'OCR',title:`${p.code} ${p.label} mark scheme`,frame:!q.mcq,embed:!q.mcq}):''}</div></div>`; }
-  const items=(q.ms||[]).map(it=>/^(Indicative|Analysis|Evaluation|Application|Knowledge|Award|Credit|Do not|Levels?)/.test(it)?`<p class="hd">${esc(it)}</p>`:/^(\d+\.|•|-)/.test(it)?`<p class="pt">${esc(it.replace(/^[-•]\s*/,'• '))}</p>`:`<p>${esc(it)}</p>`).join('');
+  const items=(q.ms||[]).map(it=>{ const lm=it.match(/^((?:Knowledge|Application|Analysis|Evaluation)[^:]{0,12}:)\s*(.*)$/); return lm?`<p><b>${esc(lm[1])}</b> ${esc(lm[2])}</p>`:null; }).map((x,i)=>x||((it=>/^(Indicative|Award|Credit|Do not|Levels?|Answers|Four marks|One mark|Two marks)/.test(it)?`<p class="hd">${esc(it)}</p>`:/^(\d+\.|•|-)/.test(it)?`<p class="pt">${esc(it.replace(/^[-•]\s*/,'• '))}</p>`:`<p>${esc(it)}</p>`)(q.ms[i]))).join('');
   return `<div class="ms"><div class="ms-head"><h4>Mark scheme</h4><span class="row"><span class="chip ai">AI-generated in OCR's style</span></span></div>
    <div style="overflow-x:auto"><table><thead><tr><th>Question</th><th>Answer</th><th>Mark</th></tr></thead><tbody><tr><td class="qn">${esc(q.q)}</td><td class="msl">${q.o?`<p><b>Answer: ${'ABCD'[q.k?'ABCD'.indexOf(q.k):0]}</b></p>`:''}${items||''}</td><td class="mk">(${q.m})</td></tr></tbody></table></div>${q.lv?levelsTable(q.lv):''}</div>`;
 }
