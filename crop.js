@@ -689,5 +689,7 @@
     list.forEach(function (el) { if (el.ttcDone) return; el.ttcDone = 1; try { mount(el, JSON.parse(el.getAttribute('data-ttcrop'))); } catch (e) {} });
   }
   new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(scan); }); }).observe(document.documentElement, { childList: true, subtree: true });
-  window.ttCrop = { mount: mount, html: html, scan: scan, _locate: locate, _open: open };
+  /* can this site read the PDF itself (directly or through our proxy)? If not, show the paper in a frame instead */
+  function canFetch(u) { var hh = host(u); return CORS_OK.test(hh) || PROXIED.test(hh); }
+  window.ttCrop = { mount: mount, html: html, scan: scan, canFetch: canFetch, _locate: locate, _open: open };
 })();
