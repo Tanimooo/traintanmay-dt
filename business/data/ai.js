@@ -1,0 +1,1 @@
+window.AIQ={cases:[],qs:[]};

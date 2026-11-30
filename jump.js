@@ -1,4 +1,4 @@
-/* TrainTanmay: get where you need to go, fast. Loaded by D&T, Physics, Chemistry and Maths.
+/* TrainTanmay: get where you need to go, fast. Loaded by D&T, Physics, Chemistry, Maths and Business.
    1. Jump search: Ctrl+K (or /) anywhere opens one box that finds any topic, paper, question, lab or page
       in this app, plus the other apps. Enter goes there.
    2. Continue strip: at the top of each app's home, your last few places and your weakest topic, one tap each.
@@ -6,7 +6,7 @@
    3. Smaller headers: the big home banners and page titles are trimmed so content starts higher up. */
 (function () {
   if (window.ttJump) return;
-  var app = /\/physics\//.test(location.pathname) ? 'physics' : /\/chemistry\//.test(location.pathname) ? 'chemistry' : /\/maths\//.test(location.pathname) ? 'maths' : 'dt';
+  var app = /\/business\//.test(location.pathname) ? 'business' : /\/physics\//.test(location.pathname) ? 'physics' : /\/chemistry\//.test(location.pathname) ? 'chemistry' : /\/maths\//.test(location.pathname) ? 'maths' : 'dt';
   var base = (document.currentScript && document.currentScript.src || '').replace(/jump\.js.*$/, '');
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
@@ -16,10 +16,11 @@
     dt: [['home', 'Home'], ['topics', 'All topics'], ['exam', 'Exam questions'], ['papers', 'Past papers'], ['flashcards', 'Flashcards'], ['quiz', 'Quizzes'], ['labs', 'Labs'], ['videos', 'Videos'], ['downloads', 'Downloads'], ['progress', 'Progress'], ['search', 'Search the notes']],
     physics: [['home', 'Home'], ['topics', 'All topics'], ['bank', 'Practice questions'], ['mock', 'Practice tests'], ['papers', 'Past papers'], ['flash', 'Flashcards'], ['quiz', 'Quiz'], ['labs', 'Labs'], ['pags', 'Practicals (PAGs)'], ['videos', 'Videos'], ['sheet', 'Data sheet'], ['progress', 'Progress']],
     chemistry: [['home', 'Home'], ['topics', 'All topics'], ['drills', 'Calculation drills'], ['rxmap', 'Reaction map'], ['spec', 'Spectroscopy practice'], ['videos', 'Videos'], ['papers', 'Past papers'], ['flash', 'Flashcards'], ['quiz', 'Quiz'], ['pags', 'Practicals (PAGs)'], ['sheet', 'Data sheet'], ['progress', 'Progress']],
+    business: [['home', 'Home'], ['topics', 'All topics'], ['cases', 'Case studies'], ['exam', 'Exam questions'], ['papers', 'Past papers'], ['flashcards', 'Flashcards'], ['quiz', 'Quizzes'], ['videos', 'Videos'], ['skills', 'Exam skills'], ['skills_drills', 'Calculation drills'], ['progress', 'Progress'], ['search', 'Search the notes']],
     maths: [['home', 'Home'], ['courses', 'All courses'], ['papers', 'Past papers'], ['practice', 'Practice questions'], ['drills', 'Skill drills'], ['vis', 'Visualisers'], ['videos', 'Videos'], ['progress', 'Progress'], ['mycourses', 'My courses']]
   };
-  var NAMES = { dt: 'Design & Technology', physics: 'Physics', chemistry: 'Chemistry', maths: 'Maths' };
-  var HOMES = { dt: 'dt.html', physics: 'physics/', chemistry: 'chemistry/', maths: 'maths/' };
+  var NAMES = { dt: 'Design & Technology', physics: 'Physics', chemistry: 'Chemistry', maths: 'Maths', business: 'Business' };
+  var HOMES = { dt: 'dt.html', physics: 'physics/', chemistry: 'chemistry/', maths: 'maths/', business: 'business/' };
   function index() {
     var L = [], add = function (t, sub, h, kind) { L.push({ t: t, sub: sub, h: h, k: kind || '' }); };
     PAGES[app].forEach(function (p) { add(p[1], NAMES[app], '#' + p[0], 'page'); });
@@ -39,6 +40,12 @@
         (CAT.courses || []).forEach(function (c) { add(c.name, c.code || 'Course', '#c-' + c.id, 'topic'); add(c.name + ' papers', 'Past papers', '#cp-' + c.id, 'paper'); });
         var byc = {}; (CAT.courses || []).forEach(function (c) { byc[c.id] = c.name; });
         Object.keys(CAT.topics || {}).forEach(function (c) { (CAT.topics[c] || []).forEach(function (t) { add(t[1], 'Topic · ' + (byc[c] || c), '#t-' + c + '-' + t[0], 'topic'); }); });
+      }
+      if (app === 'business' && window.BUS) {
+        BUS.topics.forEach(function (t) { add(t.id + ' ' + t.title, 'Topic · ' + (BUS.groups[t.group] || ''), '#t-' + t.id, 'topic'); });
+        if (window.BANK && BANK.papers) { BANK.papers.forEach(function (p) { add(p.code + ' ' + p.label, 'Past paper · ' + p.title, '#paper-' + p.id, 'paper'); });
+          BANK.qs.forEach(function (q) { var p = BANK.papers.find(function (x) { return x.id === q.p; }); add((p ? p.code + ' ' + p.label + ' ' : '') + 'Q' + q.q, (q.ask || '') + ' · ' + q.m + ' marks', '#q-' + q.id.replace(/[^\w-]/g, ''), 'question'); }); }
+        if (window.AIQ) AIQ.cases.forEach(function (c) { add(c.title, 'Practice case study', '#case-' + c.id, 'paper'); });
       }
       if (window.LABS) Object.keys(LABS).forEach(function (k) { if (LABS[k] && LABS[k].title) add(LABS[k].title, 'Lab', '#lab-' + k, 'lab'); });
     } catch (e) {}
@@ -162,6 +169,7 @@
           var w = Object.keys(by).filter(function (k) { return by[k].m >= 6; }).sort(function (a, b) { return by[a].g / by[a].m - by[b].g / by[b].m; })[0];
           var wt = w && SPEC.topics.find(function (x) { return x.id === w; }); if (wt) return { h: '#t-' + wt.id, t: wt.id + ' ' + wt.title + ' · ' + Math.round(100 * by[w].g / by[w].m) + '%' }; }
       }
+      if (app === 'business' && window.BUS) { var BB = ls('tt-bus-progress-v1') || {}, bc = BB.conf || {}; var bt = BUS.topics.find(function (x) { return bc[x.id] === 'r'; }); if (bt) return { h: '#t-' + bt.id, t: bt.id + ' ' + bt.title }; }
       if (app === 'maths' && window.CAT) { var M = ls('tt-maths-v1') || {}, mc = M.conf || {}; var key = Object.keys(mc).find(function (k) { return mc[k] === 'r'; });
         if (key) { var cc = key.split('/')[0], tt = key.split('/')[1], nm = ((CAT.topics[cc] || []).find(function (x) { return x[0] === tt; }) || [])[1]; if (nm) return { h: '#t-' + cc + '-' + tt, t: nm }; } }
     } catch (e) {}

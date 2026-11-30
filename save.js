@@ -1,5 +1,5 @@
 /* TrainTanmay: one save for every app.
-   Backs up D&T, Physics, Chemistry, Maths (incl. SketchGuessr) and ESAT progress together as one file or one
+   Backs up D&T, Physics, Chemistry, Maths (incl. SketchGuessr), ESAT and Business progress together as one file or one
    copy-and-paste save code, and restores it on any device. Also reads the older one-app backups.
    Open it with window.ttSave.open() (the logo menu, the start screen and each Progress page do). */
 (function () {
@@ -11,6 +11,7 @@
     { id: 'chemistry', name: 'Chemistry', col: '#c2410c', keys: [/^tt-chem-/] },
     { id: 'maths', name: 'Maths', col: '#1a7f45', keys: [/^tt-maths-/, /^sketchguessr-/] },
     { id: 'esat', name: 'ESAT', col: '#d9a300', keys: [/^esat\./] },
+    { id: 'business', name: 'Business', col: '#0f766e', keys: [/^tt-bus-/] },
     { id: 'focus', name: 'Focus', col: '#2186d8', keys: [/^tt-focus-/] }
   ];
   var INCLUDE = /^(tt-|esat\.|sketchguessr-)/;
@@ -77,6 +78,7 @@
     if (o.app === 'TrainTanmay Chemistry' && o.progress) return { data: { 'tt-chem-progress-v1': str(o.progress) }, saved: o.exported, from: 'Chemistry backup' };
     if (o.S && typeof o.S === 'object') { var d = { 'tt-maths-v1': str(o.S) }; if (o.D) d['tt-maths-drills-v1'] = str(o.D); return { data: d, from: 'Maths backup' }; }
     if (Array.isArray(o.attempts) && Array.isArray(o.sessions)) return { data: { 'esat.trainer.v1': str(o) }, from: 'ESAT backup' };
+    if (o.app === 'TrainTanmay Business' && o.progress) return { data: { 'tt-bus-progress-v1': str(o.progress) }, saved: o.exported, from: 'Business backup' };
     if ('flash' in o) return { data: { 'tt-dt-progress-v1': str(o) }, from: 'D&T backup' };
     return null;
   }
