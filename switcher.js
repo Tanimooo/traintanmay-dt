@@ -2,13 +2,14 @@
 (function () {
   var me = document.currentScript && document.currentScript.src || '';
   var base = me.replace(/switcher\.js.*$/, '');
-  var here = /help\.html$/.test(location.pathname) ? 'help' : /\/physics\//.test(location.pathname) ? 'physics' : /\/chemistry\//.test(location.pathname) ? 'chemistry' : /\/esat\//.test(location.pathname) ? 'esat' : /\/maths\//.test(location.pathname) ? 'maths' : /\/focus\//.test(location.pathname) ? 'focus' : 'dt';
+  var here = /help\.html$/.test(location.pathname) ? 'help' : /\/business\//.test(location.pathname) ? 'business' : /\/physics\//.test(location.pathname) ? 'physics' : /\/chemistry\//.test(location.pathname) ? 'chemistry' : /\/esat\//.test(location.pathname) ? 'esat' : /\/maths\//.test(location.pathname) ? 'maths' : /\/focus\//.test(location.pathname) ? 'focus' : 'dt';
   var APPS = [
     { id: 'dt', name: 'Design & Technology', sub: 'Edexcel 9DT0', tile: '#1f5fbf', ink: '#fff', t: '#bcd4ff', href: base + 'dt.html' },
     { id: 'physics', name: 'Physics', sub: 'OCR A H556', tile: '#c81e66', ink: '#fff', t: '#ffd0e4', href: base + 'physics/' },
     { id: 'chemistry', name: 'Chemistry', sub: 'AQA 7405', tile: '#c2410c', ink: '#fff', t: '#ffd3b5', href: base + 'chemistry/' },
     { id: 'maths', name: 'Maths', sub: 'Edexcel 9MA0 · 9FM0', tile: '#1a7f45', ink: '#fff', t: '#c4f0d4', href: base + 'maths/' },
     { id: 'esat', name: 'ESAT', sub: 'ENGAA · NSAA · TMUA', tile: '#ffc917', ink: '#1d1600', t: '#9a6200', href: base + 'esat/' },
+    { id: 'business', name: 'Business', sub: 'OCR H436', tile: '#0f766e', ink: '#fff', t: '#a7f3e4', href: base + 'business/' },
     { id: 'help', name: 'How to use TrainTanmay', sub: 'What each app is for · tips', tile: '#3b3f48', ink: '#fff', t: '#c9ccd3', href: base + 'help.html' }
   ];
   try { if (here !== 'help' && here !== 'focus') localStorage.setItem('tt-last', here); } catch (e) {}
@@ -122,7 +123,7 @@
   /* ---- your subjects: the apps you picked on the start screen (all of them until you pick) ---- */
   function mySubjects() {
     var p = null; try { p = JSON.parse(localStorage.getItem('tt-profile') || 'null'); } catch (e) {}
-    var ids = p && p.subjects && p.subjects.length ? p.subjects : ['dt', 'physics', 'chemistry', 'maths', 'esat'];
+    var ids = p && p.subjects && p.subjects.length ? p.subjects : ['dt', 'physics', 'chemistry', 'maths', 'esat', 'business'];
     return APPS.filter(function (a) { return ids.indexOf(a.id) >= 0; });
   }
 

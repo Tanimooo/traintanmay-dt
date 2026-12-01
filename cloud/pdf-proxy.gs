@@ -1,8 +1,8 @@
 /* TrainTanmay PDF proxy on Google Apps Script.
    The backup for the Cloudflare Worker, for school and office WiFi that blocks workers.dev
-   (script.google.com is almost never blocked). Madas Maths and UAT-UK don't let other sites load
+   (script.google.com is almost never blocked). Madas Maths, UAT-UK and OCR don't let other sites load
    their PDFs, so this fetches the paper live from the source and passes it straight on to the
-   browser. Nothing is stored. Only those two sources, and only PDFs, are allowed through.
+   browser. Nothing is stored. Only those sources and OCR (for the Business app), and only PDFs, are allowed through.
 
    Set up (once, about 5 minutes):
      1. Go to script.google.com > New project. Delete what's there and paste in this whole file.
@@ -14,7 +14,7 @@
    After editing this script later: Deploy > Manage deployments > edit > Version: New version,
    so the same URL keeps working. */
 
-var ALLOW = /^https:\/\/((www\.)?madasmaths\.com|uat-wp\.s3\.eu-west-2\.amazonaws\.com)\/[^?#]*\.pdf$/i;
+var ALLOW = /^https:\/\/((www\.)?madasmaths\.com|uat-wp\.s3\.eu-west-2\.amazonaws\.com|www\.ocr\.org\.uk\/Images)\/[^?#]*\.pdf$/i;
 
 function doGet(e) {
   var url = (e && e.parameter && e.parameter.url) || '';

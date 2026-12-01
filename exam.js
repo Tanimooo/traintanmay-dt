@@ -47,7 +47,7 @@
   function pages(box, url) {
     box.innerHTML = '<div class="tte-msg">Fetching the paper live…</div>';
     var fallback = function () { box.innerHTML = '<iframe src="' + esc(url) + '#navpanes=0&view=FitH" style="width:100%;height:calc(100vh - 60px);border:0;background:#fff;border-radius:4px" title="Paper"></iframe>'; };
-    if (!window.ttCrop) return fallback();
+    if (!window.ttCrop || (window.ttCrop.canFetch && !window.ttCrop.canFetch(url))) return fallback();
     window.ttCrop._open(url).then(function (doc) {
       if (!box.isConnected) return;
       // zoom, pen, highlighter, eraser and sticky notes (annotate.js); marks can be saved per paper
@@ -157,7 +157,7 @@
   }
 
   /* An exam that was still running when the page went away: offer to carry on with the same clock. */
-  function appId() { return /\/physics\//.test(location.pathname) ? 'physics' : /\/chemistry\//.test(location.pathname) ? 'chemistry' :/\/maths\//.test(location.pathname) ? 'maths' : /\/esat\//.test(location.pathname) ? 'esat' : 'dt'; }
+  function appId() { return /\/business\//.test(location.pathname) ? 'business' : /\/physics\//.test(location.pathname) ? 'physics' : /\/chemistry\//.test(location.pathname) ? 'chemistry' :/\/maths\//.test(location.pathname) ? 'maths' : /\/esat\//.test(location.pathname) ? 'esat' : 'dt'; }
   function offerResume(start) {
     var a = active(); if (!a || document.querySelector('.tte-res') || root) return;
     if (a.app && a.app !== appId()) return; // it belongs to another app: that app will offer it
