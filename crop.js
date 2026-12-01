@@ -9,7 +9,9 @@
      url   PDF address                q     question label: "4", "4(c)", "12"
      page  page to start looking (optional)   kind  'qp' or 'ms'
      nth   when the label comes up more than once in the PDF (a topic pack with two question 7s): which one, 1 = first
-     card  options for ttLive.card, used as the fallback and for the "open paper" links */
+     card  options for ttLive.card, used as the fallback and for the "open paper" links
+     box   [startPage, startY, endPage, endY] in PDF points from the top of the page (endY -1 = to the foot of the page):
+           where the question is, worked out in advance, for papers whose layout the finder below doesn't know (OCR Business) */
 (function () {
   if (window.ttCrop) return;
   /* PDF.js is kept on this site (vendor/pdfjs), so crops still work where a school or office network
@@ -17,14 +19,14 @@
   var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   var PDFJS = (function () { try { return new URL('vendor/pdfjs/', (document.currentScript && document.currentScript.src) || location.href).href; } catch (e) { return CDN; } })();
   var CORS_OK = /(^|\.)(physicsandmathstutor\.com|supabase\.co|designandtechbase\.com)$/;
-  // Madas Maths and UAT-UK block other sites from loading their PDFs, so those go through a proxy of ours that
+  // Madas Maths, UAT-UK and OCR block other sites from loading their PDFs, so those go through a proxy of ours that
   // fetches the file live from the source and passes it straight on (neither stores anything):
   //   1. the Cloudflare Worker (fast, sends the file in pieces as PDF.js asks for them)
   //   2. a Google Apps Script (cloud/pdf-proxy.gs), for school and office networks that block workers.dev:
   //      script.google.com is almost never blocked. Paste its web app address into GAS to turn it on.
   var PROXY = 'https://traintanmay.halkblackgamer.workers.dev/?url=';
   var GAS = 'https://script.google.com/macros/s/AKfycbxr9jRtcY-qzZAi_8qlBhbtxvutAf0_HXOBoRg_KhjJJ63nqasCcmSue8JtBn1FJMjO/exec';
-  var PROXIED = /(^|\.)(madasmaths\.com|uat-wp\.s3\.eu-west-2\.amazonaws\.com)$/;
+  var PROXIED = /(^|\.)(madasmaths\.com|uat-wp\.s3\.eu-west-2\.amazonaws\.com|ocr\.org\.uk)$/;
   var WORKER_WAIT = 8000; // a filter that silently drops the Worker shouldn't keep you waiting longer than this
   var PK = 'tt-pdf-proxy'; // which proxy worked last time on this network ('gas' = skip straight to Google)
   function src(u) { try { return PROXIED.test(new URL(u).hostname) ? PROXY + encodeURIComponent(u) : u; } catch (e) { return u; } }
@@ -662,7 +664,8 @@
         if (p > doc.numPages) return Promise.resolve(doc.numPages + 1);
         return pageText(doc, o.url, p).then(function (P) { return P.items.some(function (i) { return /^(Mark\s*Scheme|Question\s+Number|Qu(estion)?\s+Scheme\s+Marks)/i.test(i.s) || /^Scheme$/i.test(i.s); }) ? p : find(p + 1); });
       })(2);
-      return from.then(function (f) { return locate(doc, o.url, o.q, o.page, o.kind, f, o.nth); }).then(function (loc) {
+      var b = o.box, known = b && b.length === 4 && b[0] >= 1 && b[2] <= doc.numPages ? { start: { page: b[0], y: b[1] }, end: { page: b[2], y: b[3] } } : null;
+      return (known ? Promise.resolve(known) : from.then(function (f) { return locate(doc, o.url, o.q, o.page, o.kind, f, o.nth); })).then(function (loc) {
         if (!loc) { var nf = new Error('not found'); nf.why = 'find'; throw nf; }
         return render(doc, o.url, loc, el).then(function (canvases) {
           if (el.ttcToken !== token) return;

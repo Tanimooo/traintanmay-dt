@@ -9,7 +9,7 @@
     { id: 'chemistry', name: 'Chemistry', sub: 'AQA 7405', tile: '#c2410c', ink: '#fff', t: '#ffd3b5', href: base + 'chemistry/' },
     { id: 'maths', name: 'Maths', sub: 'Edexcel 9MA0 · 9FM0', tile: '#1a7f45', ink: '#fff', t: '#c4f0d4', href: base + 'maths/' },
     { id: 'esat', name: 'ESAT', sub: 'ENGAA · NSAA · TMUA', tile: '#ffc917', ink: '#1d1600', t: '#9a6200', href: base + 'esat/' },
-    { id: 'business', name: 'Business', sub: 'OCR H436 · More A levels', tile: '#0f766e', ink: '#fff', t: '#a7f3e4', href: base + 'business/' },
+    { id: 'business', name: 'Business', sub: 'OCR H436', tile: '#0f766e', ink: '#fff', t: '#a7f3e4', href: base + 'business/' },
     { id: 'help', name: 'How to use TrainTanmay', sub: 'What each app is for · tips', tile: '#3b3f48', ink: '#fff', t: '#c9ccd3', href: base + 'help.html' }
   ];
   try { if (here !== 'help' && here !== 'focus') localStorage.setItem('tt-last', here); } catch (e) {}

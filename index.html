@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* old bookmarks into the D&T app (it used to live here) still work */
-if(location.hash.length>1&&location.hash!=='#more')location.replace('dt.html'+location.hash);</script>
+if(location.hash.length>1)location.replace('dt.html'+location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TrainTanmay</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TrainTanmay"><meta name="theme-color" content="#0e0b22">
 <meta name="description" content="TrainTanmay: free A level revision apps for Design &amp; Technology, Physics, Chemistry, Maths, Business and the ESAT. Pick an app to start.">
@@ -17,7 +17,7 @@ if(location.hash.length>1&&location.hash!=='#more')location.replace('dt.html'+lo
   color-scheme:dark;
   --sky:#0e0b22; --sky-2:#1d1548; --haze:#3a2a86;
   --paper:#f6f1e7; --muted:#b3acd6; --ink:#07051a;
-  --dt:#4a8dff; --ph:#ff4f96; --ch:#ff8a3d; --ma:#3ddc84; --es:#ffc917; --fo:#8fd0ff; --mo:#b9a3ff; --bu:#2dd4bf;
+  --dt:#4a8dff; --ph:#ff4f96; --ch:#ff8a3d; --ma:#3ddc84; --es:#ffc917; --fo:#8fd0ff; --bu:#2dd4bf;
   --f-display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -114,28 +114,6 @@ h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height
 footer{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;padding:14px 0 22px;color:var(--muted);font-size:.85rem}
 footer a{text-underline-offset:3px}
 
-
-/* More A levels: the system view that opens from world 6 */
-.sys{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:clamp(12px,3vw,32px);background:radial-gradient(60% 60% at 50% 45%,rgba(40,28,98,.9),rgba(14,11,34,.97) 70%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow:auto}
-.sys[hidden]{display:none}
-.sys-in{position:relative;width:min(980px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.sys-in h2{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;margin:0;line-height:1}
-.sys-x{position:absolute;top:0;right:0;width:44px;padding:0;justify-content:center}
-.sys-orbit{position:relative;width:min(600px,86vw);aspect-ratio:1;margin-top:6px}
-.sys-ring{position:absolute;inset:0;width:100%;height:100%}
-.sys-ring circle{fill:none;stroke:rgba(246,241,231,.28);stroke-width:1.5;stroke-dasharray:3 11;stroke-linecap:round;animation:dash 40s linear infinite}
-.sys-core{position:absolute;left:50%;top:50%;width:24%;translate:-50% -50%}
-.sys-core svg{width:100%;display:block;animation:bob 8s ease-in-out infinite}
-.moon{--r:37%;position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;text-align:center;width:clamp(150px,30%,210px);
-  transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1*600/210)) rotate(calc(var(--a)*-1));-webkit-tap-highlight-color:transparent}
-.moon .planet{width:clamp(118px,82%,176px)}
-.moon.ghost .planet{width:clamp(70px,44%,100px);opacity:.75}
-.moon.ghost{--r:46%}
-.moon:hover .planet,.moon:focus-visible .planet{scale:1.1}
-.moon .w-tag{max-width:24ch}
-@media (prefers-reduced-motion:no-preference){.sys:not([hidden]) .sys-in{animation:sysIn .55s var(--spring) both}.sys:not([hidden]) .moon{animation:land .9s var(--spring) both;animation-delay:.12s}
-  @keyframes sysIn{from{opacity:0;transform:scale(.9)}}}
-@media (max-width:640px){.sys{place-items:start center}.sys-in{padding-top:44px}.sys-orbit{width:100%;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:14px}.sys-ring,.sys-core{display:none}.moon{position:static;transform:none;width:auto;max-width:300px}.moon .planet{width:132px}.moon.ghost .planet{width:76px}}
 
 /* colour flood when a world is picked */
 .flood{position:fixed;inset:0;z-index:50;pointer-events:none;background:var(--c);clip-path:circle(0 at var(--fx,50%) var(--fy,50%));display:grid;place-items:center}
@@ -323,25 +301,24 @@ footer a{text-underline-offset:3px}
         <span class="w-tag">Timed mocks, topic drills and analytics</span>
       </a>
 
-      <a class="world" href="business/" data-go="more" data-expand aria-haspopup="dialog" data-name="More A levels" style="--c:var(--mo);--i:5;--depth:15;--bob:7.3s;--bd:-2.5s">
+      <a class="world" href="business/" data-go="business" data-name="Business" style="--c:var(--bu);--i:5;--depth:15;--bob:7.3s;--bd:-2.5s">
         <span class="planet"><svg viewBox="0 0 200 200" aria-hidden="true">
-          <!-- a lavender planet with a little family of moons: one world that opens into more subjects -->
+          <!-- a teal planet with a rising bar chart, and a gold coin for a moon -->
+          <defs><clipPath id="buBody"><circle cx="100" cy="100" r="62"/></clipPath></defs>
           <g class="spin slow" fill="none" stroke="#f6f1e7" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" opacity=".6"><circle cx="100" cy="100" r="94"/></g>
           <g stroke="#07051a" stroke-width="3" stroke-linejoin="round">
-            <circle cx="100" cy="100" r="56" fill="#b9a3ff"/>
-            <path d="M100 44a56 56 0 0 1 0 112a78 78 0 0 0 0-112Z" fill="#8f72f0"/>
-            <circle cx="82" cy="84" r="10" fill="#e2d8ff"/><circle cx="116" cy="122" r="6" fill="#e2d8ff"/>
-            <circle cx="100" cy="100" r="56" fill="none"/>
-            <path d="M92 100h16M100 92v16" stroke="#07051a" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="62" fill="#2dd4bf"/>
+            <g clip-path="url(#buBody)"><path d="M100 38a62 62 0 0 1 0 124a86 86 0 0 0 0-124Z" fill="#14b8a6"/>
+              <rect x="62" y="110" width="17" height="60" fill="#e6fffa"/><rect x="88" y="92" width="17" height="80" fill="#e6fffa"/><rect x="114" y="72" width="17" height="100" fill="#e6fffa"/>
+              <path d="M56 104l32-21 21 11 38-34" fill="none" stroke="#07051a" stroke-width="5" stroke-linecap="round"/></g>
+            <circle cx="100" cy="100" r="62" fill="none"/>
           </g>
-          <g class="spin"><circle cx="100" cy="10" r="9" fill="#2dd4bf" stroke="#07051a" stroke-width="3"/></g>
-          <g class="spin rev"><circle cx="186" cy="100" r="6.5" fill="#f6f1e7" stroke="#07051a" stroke-width="3"/></g>
-          <g class="spin slow"><circle cx="30" cy="160" r="5" fill="#ffc917" stroke="#07051a" stroke-width="2.5"/></g>
+          <g class="spin"><circle cx="100" cy="8" r="10" fill="#ffc917" stroke="#07051a" stroke-width="3"/><text x="100" y="13" text-anchor="middle" font-size="13" font-weight="800" fill="#07051a" font-family="Arial">£</text></g>
         </svg></span>
         <span class="w-key">6</span>
-        <span class="w-name">More A levels</span>
-        <span class="w-sub">Business · more to come</span>
-        <span class="w-tag">Tap to open: Business (OCR H436) is first</span>
+        <span class="w-name">Business</span>
+        <span class="w-sub">OCR H436</span>
+        <span class="w-tag">Notes, case studies and every OCR question with model answers</span>
       </a>
 
       <a class="world" href="focus/" data-go="focus" data-name="Focus" style="--c:var(--fo);--i:6;--depth:20;--bob:7.8s;--bd:-5s">
@@ -426,10 +403,10 @@ footer a{text-underline-offset:3px}
 /* Your subjects: pick the apps you actually use. The others fade back here and drop out of the
    subject bar and logo menu inside the apps. Stored as tt-profile, so it travels with "Save progress". */
 (function(){
-  var ALL=[['dt','Design & Technology','Edexcel 9DT0'],['physics','Physics','OCR A H556'],['chemistry','Chemistry','AQA 7405'],['maths','Maths','Edexcel 9MA0 · 9FM0'],['esat','ESAT','ENGAA · NSAA · TMUA'],['business','Business','OCR H436 · More A levels']];
+  var ALL=[['dt','Design & Technology','Edexcel 9DT0'],['physics','Physics','OCR A H556'],['chemistry','Chemistry','AQA 7405'],['maths','Maths','Edexcel 9MA0 · 9FM0'],['esat','ESAT','ENGAA · NSAA · TMUA'],['business','Business','OCR H436']];
   function get(){try{return JSON.parse(localStorage.getItem('tt-profile')||'null')}catch(e){return null}}
   function apply(){var p=get(),s=p&&p.subjects&&p.subjects.length?p.subjects:null;
-    [].forEach.call(document.querySelectorAll('.world:not([data-go=focus]),.moon[data-go]'),function(w){var id=w.getAttribute('data-go'),on=!s||s.indexOf(id==='more'?'business':id)>=0;w.classList.toggle('w-off',!on);if(on)w.removeAttribute('title');else w.title='Not one of your subjects (change this with “Your subjects”)';});}
+    [].forEach.call(document.querySelectorAll('.world:not([data-go=focus])'),function(w){var on=!s||s.indexOf(w.getAttribute('data-go'))>=0;w.classList.toggle('w-off',!on);if(on)w.removeAttribute('title');else w.title='Not one of your subjects (change this with “Your subjects”)';});}
   function open(){
     var p=get()||{},s=p.subjects||[];
     var d=document.createElement('div');d.className='tts-back';
@@ -446,48 +423,13 @@ footer a{text-underline-offset:3px}
   apply();
 })();
 </script>
-<!-- More A levels: the world opens into its own little system. Each subject is a moon you can visit. -->
-<div class="sys" id="sys" role="dialog" aria-modal="true" aria-labelledby="sysH" hidden>
-  <div class="sys-in">
-    <button class="pill sys-x" type="button" id="sysX" aria-label="Close More A levels">✕</button>
-    <p class="eyebrow">World 6 · More A levels</p>
-    <h2 id="sysH">More A levels</h2>
-    <p class="lead">More subjects live here. Pick one to open its app.</p>
-    <div class="sys-orbit">
-      <svg class="sys-ring" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="220"/><circle cx="300" cy="300" r="290"/></svg>
-      <span class="sys-core" aria-hidden="true"><svg viewBox="0 0 200 200"><g stroke="#07051a" stroke-width="3"><circle cx="100" cy="100" r="80" fill="#b9a3ff"/><path d="M100 20a80 80 0 0 1 0 160a110 110 0 0 0 0-160Z" fill="#8f72f0"/><circle cx="76" cy="78" r="13" fill="#e2d8ff"/><circle cx="124" cy="130" r="8" fill="#e2d8ff"/><circle cx="100" cy="100" r="80" fill="none"/></g></svg></span>
-      <a class="moon" href="business/" data-go="business" data-name="Business" style="--c:var(--bu);--a:-38deg">
-        <span class="planet"><svg viewBox="0 0 200 200" aria-hidden="true">
-          <!-- a teal planet with a rising bar chart, and a gold coin for a moon -->
-          <defs><clipPath id="buBody"><circle cx="100" cy="100" r="66"/></clipPath></defs>
-          <g stroke="#07051a" stroke-width="3" stroke-linejoin="round">
-            <circle cx="100" cy="100" r="66" fill="#2dd4bf"/>
-            <g clip-path="url(#buBody)"><path d="M100 34a66 66 0 0 1 0 132a92 92 0 0 0 0-132Z" fill="#14b8a6"/>
-              <rect x="58" y="112" width="18" height="60" fill="#e6fffa"/><rect x="86" y="92" width="18" height="80" fill="#e6fffa"/><rect x="114" y="70" width="18" height="102" fill="#e6fffa"/>
-              <path d="M52 104l34-22 22 12 40-36" fill="none" stroke="#07051a" stroke-width="5" stroke-linecap="round"/></g>
-            <circle cx="100" cy="100" r="66" fill="none"/>
-          </g>
-          <g class="spin"><circle cx="100" cy="12" r="11" fill="#ffc917" stroke="#07051a" stroke-width="3"/><text x="100" y="17" text-anchor="middle" font-size="14" font-weight="800" fill="#07051a" font-family="Arial">£</text></g>
-        </svg></span>
-        <span class="w-name">Business</span>
-        <span class="w-sub">OCR H436</span>
-        <span class="w-tag">Notes, case studies and every OCR question with model answers</span>
-      </a>
-      <a class="moon ghost" href="https://forms.gle/4aoQFUo7EExBa8et5" target="_blank" rel="noopener" style="--c:var(--paper);--a:140deg" aria-label="Suggest another A level subject (opens a form)">
-        <span class="planet"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="60" fill="none" stroke="#f6f1e7" stroke-width="3" stroke-dasharray="6 9"/><path d="M100 78v44M78 100h44" stroke="#f6f1e7" stroke-width="6" stroke-linecap="round"/></svg></span>
-        <span class="w-name">Your subject?</span>
-        <span class="w-tag">Suggest the next A level ↗</span>
-      </a>
-    </div>
-  </div>
-</div>
 <div class="flood" id="flood" aria-hidden="true"><b id="floodName"></b></div>
 
 <script>
 (function(){
   var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NAMES={dt:'Design & Technology',physics:'Physics',chemistry:'Chemistry',maths:'Maths',esat:'ESAT',business:'Business'};
-  var COL={dt:'#4a8dff',physics:'#ff4f96',chemistry:'#ff8a3d',maths:'#3ddc84',esat:'#ffc917',focus:'#8fd0ff',help:'#f6f1e7',more:'#b9a3ff',business:'#2dd4bf'};
+  var COL={dt:'#4a8dff',physics:'#ff4f96',chemistry:'#ff8a3d',maths:'#3ddc84',esat:'#ffc917',focus:'#8fd0ff',help:'#f6f1e7',business:'#2dd4bf'};
 
   /* headline: split into words so each can rise in */
   var h1=document.getElementById('h1'), i=0;
@@ -513,8 +455,8 @@ footer a{text-underline-offset:3px}
   /* continue where you left off */
   var last=null; try{last=localStorage.getItem('tt-last')}catch(e){}
   if(last&&NAMES[last]){
-    var w=document.querySelector('.world[data-go="'+last+'"]')||document.querySelector('.world[data-go="more"]'), r=document.getElementById('resume');
-    r.href=last==='business'?'business/':w.getAttribute('href'); r.setAttribute('data-go',last); r.style.setProperty('--c',COL[last]);
+    var w=document.querySelector('.world[data-go="'+last+'"]'), r=document.getElementById('resume');
+    r.href=w.getAttribute('href'); r.setAttribute('data-go',last); r.style.setProperty('--c',COL[last]);
     document.getElementById('resumeTxt').textContent='Continue with '+NAMES[last]; r.hidden=false;
     var tag=document.createElement('span'); tag.className='w-last'; tag.textContent='Last opened'; w.appendChild(tag);
   }
@@ -556,23 +498,6 @@ footer a{text-underline-offset:3px}
     if(stay){setTimeout(function(){flood.classList.remove('go');leaving=false;},1300);return;}
     setTimeout(function(){location.href=href;},620);
   }
-  /* More A levels: world 6 opens into its own system of subject moons instead of going straight to an app */
-  var sys=document.getElementById('sys'), moreW=document.querySelector('.world[data-go="more"]');
-  function openSys(){ if(!sys.hidden)return; sys.hidden=false; document.body.style.overflow='hidden'; tint.classList.remove('on');
-    var m=sys.querySelector('.moon[data-go]'); setTimeout(function(){m&&m.focus();},reduce?0:350);
-    try{history.pushState({sys:1},'','#more');}catch(e){} }
-  function closeSys(fromPop){ if(sys.hidden)return; sys.hidden=true; document.body.style.overflow=''; if(moreW)moreW.focus();
-    if(!fromPop&&history.state&&history.state.sys){try{history.back();}catch(e){}} }
-  document.getElementById('sysX').onclick=function(){closeSys();};
-  sys.addEventListener('click',function(e){ if(e.target===sys||e.target.classList.contains('sys-in')||e.target.classList.contains('sys-orbit'))closeSys(); });
-  addEventListener('popstate',function(){ if(!sys.hidden)closeSys(true); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sys.hidden){e.preventDefault();closeSys();}
-    if(e.key==='Tab'&&!sys.hidden){ var f=[].slice.call(sys.querySelectorAll('a,button')); var i=f.indexOf(document.activeElement);
-      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();} } });
-  document.addEventListener('click',function(e){
-    var x=e.target.closest&&e.target.closest('a[data-expand]');
-    if(x&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)){ e.preventDefault(); e.stopImmediatePropagation(); openSys(); }
-  },true);
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[data-go]');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
@@ -583,15 +508,12 @@ footer a{text-underline-offset:3px}
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
     var k=e.key.toLowerCase(), a=null;
-    if(!sys.hidden)return;
     if(k>='1'&&k<='7')a=document.querySelectorAll('.world')[+k-1];
-    if(a&&a.hasAttribute('data-expand')){openSys();return;}
     else if(k==='h'||k==='?')a=document.querySelector('.dock a[data-go="help"]');
     if(a){var b=(a.querySelector('.planet')||a).getBoundingClientRect();launch(a,b.left+b.width/2,b.top+b.height/2);}
   });
   /* coming back with the browser's Back button: clear the flood */
   addEventListener('pageshow',function(){leaving=false;flood.classList.remove('go');});
-  if(location.hash==='#more')openSys();
 
   /* pointer parallax (eased) */
   var tx=0,ty=0,cx=0,cy=0;
