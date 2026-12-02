@@ -200,7 +200,7 @@ function pageHome(){
     <div>
       <p class="eyebrow">Edexcel A level · 9MA0 & 9FM0</p>
       <h1>What are you revising today?</h1>
-      <form class="bigsearch" id="bigsearch" role="search"><input type="search" id="bsq" placeholder="Search a topic or paper: “invariant lines”, “June 2023 FM1”" aria-label="Search everything"><button class="btn primary">${ic('search')}Search</button></form>
+      <form class="bigsearch" id="bigsearch" role="search"><input type="search" id="bsq" placeholder="${matchMedia('(max-width:620px)').matches ? 'Topic or paper…' : 'Try “invariant lines” or “June 2023 FM1”'}" aria-label="Search everything"><button class="btn primary">${ic('search')}Search</button></form>
     </div>
     ${HEROART}
   </div>
