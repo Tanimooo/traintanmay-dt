@@ -398,7 +398,7 @@ function viewExamList(v,pre){
    <label class="field">Source<select id="fSrc"><option value="">All</option><option value="pp">OCR papers</option><option value="ai">AI practice</option>${SERIES.map(s=>`<option value="s:${s}">${s==='H436 SAM'?'H436 sample papers':s==='2021 Nov'?'November 2021':'June '+s}</option>`).join('')}</select></label>
    <label class="field">Type<select id="fM"><option value="">Any</option><option value="mcq">Multiple choice</option><option value="1-4">Short (1–4 marks)</option><option value="5-9">Medium (5–9)</option><option value="10-20">Extended (10+)</option></select></label>
    <label class="field">Status<select id="fS"><option value="">All</option><option value="todo">Not attempted</option><option value="done">Attempted</option><option value="low">Scored under 50%</option></select></label>
-   <label class="field" style="flex:1;min-width:180px">Search<input type="search" id="fQ" placeholder="e.g. break-even, Morrisons"></label>
+   <label class="field" style="flex:1;min-width:180px">Search<input type="search" id="fQ" placeholder="e.g. break-even"></label>
    <label class="toggle"><input type="checkbox" id="fAI" ${S.settings.ai?'checked':''}> AI practice</label>
    <label class="toggle"><input type="checkbox" id="fOld" ${S.settings.old?'checked':''}> Old-spec extras</label>
   </div><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="muted" id="fCount"></span><button class="btn btn-sm" id="fRand">Random question</button></div><div class="ql" id="qList"></div>`;
@@ -583,7 +583,7 @@ function viewProgress(v){
 
 /* ---------- SEARCH ---------- */
 function viewSearch(v){
-  v.innerHTML=`<span class="eyebrow">Notes, key terms, case studies and questions</span><h1>Search</h1><div class="searchbox" style="margin:14px 0">${I.search}<input type="search" id="sq" placeholder="Search e.g. gearing, Herzberg, Morrisons…" autofocus></div><div id="sr"></div>`;
+  v.innerHTML=`<span class="eyebrow">Notes, key terms, case studies and questions</span><h1>Search</h1><div class="searchbox" style="margin:14px 0">${I.search}<input type="search" id="sq" placeholder="e.g. gearing, Herzberg…" autofocus></div><div id="sr"></div>`;
   const idx=[]; B.topics.forEach(t=>{ idx.push({k:'topic',title:`${t.id} ${t.title}`,text:t.html.replace(/<[^>]+>/g,' '),href:`#t-${t.id}`}); t.terms.forEach(([a,b])=>idx.push({k:'term',t,title:a,text:b,href:`#t-${t.id}`})); });
   AQ.cases.forEach(c=>idx.push({k:'case',title:c.title,text:c.sub+' '+c.html.replace(/<[^>]+>/g,' '),href:`#case-${c.id}`}));
   EXAM_CASES.forEach(c=>idx.push({k:'ecase',title:c.name,text:c.blurb+' '+c.paper.label,href:`#paper-${c.paper.id}`}));

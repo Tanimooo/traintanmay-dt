@@ -79,7 +79,7 @@ async function viewHub(sub, extra) {
         ${bar(tot)}
       </div>
       <div class="row hub-tools">
-        <input id="hub-q" class="search" type="search" placeholder="Search formulas, e.g. discriminant, half-life, F = BIL" aria-label="Search the revision hub" />
+        <input id="hub-q" class="search" type="search" placeholder="Search formulas, e.g. half-life" aria-label="Search the revision hub" />
         <label class="switch"><input type="checkbox" id="hub-cram" ${H.cram ? 'checked' : ''}/><span>Cram mode <small class="muted">(unlearned only)</small></span></label>
         <a class="btn btn-sm" href="#/hub/print">Printable cheat sheet</a>
       </div>

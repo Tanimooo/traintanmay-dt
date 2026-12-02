@@ -482,7 +482,7 @@ function search(q){
           drills: DR.filter(d => m(d.name.toLowerCase()))};
 }
 function pageSearch(){
-  app.innerHTML = `<h1>Search</h1><form class="bigsearch" id="sform" role="search" style="margin:14px 0 6px;max-width:720px"><input type="search" id="sq" value="${esc(Q.q)}" placeholder="Topic, paper, year or module…" aria-label="Search"><button class="btn primary">Search</button></form><div id="sres"></div>`;
+  app.innerHTML = `<h1>Search</h1><form class="bigsearch" id="sform" role="search" style="margin:14px 0 6px;max-width:720px"><input type="search" id="sq" value="${esc(Q.q)}" placeholder="Topic, paper or module…" aria-label="Search"><button class="btn primary">Search</button></form><div id="sres"></div>`;
   const run = () => {
     Q.q = $('#sq').value; const r = search(Q.q);
     const total = r.items.length + r.topics.length + r.vis.length + r.drills.length;

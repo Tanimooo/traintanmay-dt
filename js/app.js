@@ -610,7 +610,7 @@ function viewProgress(v){
 
 /* ---------- SEARCH ---------- */
 function viewSearch(v){
-  v.innerHTML=`<span class="eyebrow">Notes, key terms and questions</span><h1>Search</h1><div class="searchbox" style="margin:14px 0">${I.search}<input type="search" id="sq" placeholder="Search e.g. galvanising, Six Sigma, Loewy…" autofocus></div><div id="sr"></div>`;
+  v.innerHTML=`<span class="eyebrow">Notes, key terms and questions</span><h1>Search</h1><div class="searchbox" style="margin:14px 0">${I.search}<input type="search" id="sq" placeholder="e.g. galvanising, Loewy…" autofocus></div><div id="sr"></div>`;
   const idx=[]; D.topics.forEach(t=>{ idx.push({k:'topic',t,title:`${t.id} ${t.title}`,text:t.html.replace(/<[^>]+>/g,' '),href:`#t-${t.id}`}); t.terms.forEach(([a,b])=>idx.push({k:'term',t,title:a,text:b,href:`#t-${t.id}`})); });
   ALLQ.forEach(q=>idx.push({k:'q',q,title:q.src==='pp'?`${q.year} Q${q.q}`:'AI practice question',text:qText(q),href:`#q-${qkey(q.id)}`}));
   const sq=$('#sq');
