@@ -155,6 +155,31 @@
     return romans.test(p) && p !== 'i' && p !== 'v' && p !== 'x' ? null : p; // (ii), (iii)… are sub-parts, not parts
   }
   function isChrome(it, P) { return it.y < 36 || it.y > P.h - 40; } // page header / footer band
+  // the real top of a label's line: a tall Σ or ∫, a fraction, or the limits printed above them can reach higher than the
+  // label ("5. (a) Express lim Σ …" with "2.89" above the Σ), and the crop mustn't cut them in half. Only the label's own line
+  // counts: anything whose baseline is on or below the label's top, and smaller text (limits, numerators) just above it.
+  // Text above in the label's own size is the line before, so it stays out. Question papers only: a mark scheme's table rows
+  // sit close together, and there this would reach into the row above.
+  function lineTop(it, P, kind) {
+    var lt = it.y - it.h, top = lt - 4;
+    if (kind === 'ms') return top;
+    // only as far right as the label's own line of text goes, so notes in the margin ("Do not write outside the box") stay out
+    var right = it.x + (it.w || 0); P.items.forEach(function (o) { if (Math.abs(o.y - it.y) < 3 && o.x > it.x && o.x < P.w * 0.85) right = Math.max(right, o.x + (o.w || 0)); });
+    var mine = function (o) { return o !== it && o.x > it.x && o.x <= right + 4 && !isChrome(o, P) && !DOTS.test(o.s) && !FURNITURE.test(o.s); };
+    var line = P.items.filter(function (o) { return mine(o) && o.y >= lt && o.y <= it.y + 20; }); // on the label's line (or just under it)
+    var full = function (q) { return q.h >= it.h * 0.85 && !isChrome(q, P); };
+    var over = function (o) { return line.some(function (q) { return q.x - 2 <= o.x + (o.w || 0) && o.x <= q.x + (q.w || 0) + 2; }); };
+    line.forEach(function (o) { top = Math.min(top, o.y - o.h - 3); });
+    P.items.forEach(function (o) {
+      // small text just above: a limit or numerator over something on this line. Not if a full-size line of text is nearer to
+      // it than this one ("mol dm⁻³" or the subscript in "pKₐ" on the line before), and not a "[2]" at the end of the last part.
+      if (!mine(o) || o.y >= lt || o.y < lt - 20 || o.h >= it.h * 0.85 || !over(o)) return;
+      var d = it.y - o.y;
+      if (P.items.some(function (q) { return full(q) && q !== it && line.indexOf(q) < 0 && Math.abs(q.y - o.y) < d; })) return;
+      top = Math.min(top, o.y - o.h - 3);
+    });
+    return Math.max(top, lt - 28);
+  }
   // "(Total 8 marks)" closing a question (Edexcel's older papers, Mr Further Maths' packs), sometimes in pieces: "(Total" "8" "marks)"
   function totalLine(it, P) {
     if (!/^\(?\s*Total(?![a-z])/i.test(it.s)) return false; // (touching pieces can come out joined: "(Total8")
@@ -254,13 +279,13 @@
               // straight after it ("Question 7 continued" is the same question again)
               var again = !first || (lastN !== L.n && Math.abs(it.x - first.x) < near && labelShape(it.s) === first.sh);
               if (!first) first = { x: it.x, sh: labelShape(it.s) };
-              if (again && ++seen >= want) start = { page: pn, y: top, x: it.x };
+              if (again && ++seen >= want) start = { page: pn, y: lineTop(it, P, kind), x: it.x, ly: top };
             }
             else if (wantPart && pt === L.part) {
               // 17(b) with only a page to go on: a "(b)" above question 17's own number on that page is question 16's (b).
               // Keep the first one spare, and use it only if 17 doesn't start on this page (it began on the page before).
-              if (seenNum) start = { page: pn, y: top };
-              else if (hint && !spare) spare = { k: k, at: { page: pn, y: top } };
+              if (seenNum) start = { page: pn, y: lineTop(it, P, kind), ly: top };
+              else if (hint && !spare) spare = { k: k, at: { page: pn, y: lineTop(it, P, kind), ly: top } };
             }
           } else {
             var tot = totalLine(it, P);
@@ -270,9 +295,9 @@
                 // multiple-choice question ("1", "2", "3") or working in a mark scheme ("45k = …").
                 (n !== null && n !== L.n && start.x != null && Math.abs(it.x - start.x) < near && STRONG.test(it.s)) ||
                 /^\(?Total for Question/i.test(it.s) || /^(TOTAL FOR|END OF QUESTION PAPER)/i.test(it.s) || tot) {
-              if (pn === start.page && top <= start.y + 2) return;
+              if (pn === start.page && top <= (start.ly != null ? start.ly : start.y) + 2) return; // (its own label's line)
               // "(Total 8 marks)" is the question's own last line, so it stays in (and the line above isn't clipped)
-              end = tot ? { page: pn, y: it.y + 4, total: true } : { page: pn, y: top };
+              end = tot ? { page: pn, y: it.y + 4, total: true } : { page: pn, y: Math.max(lineTop(it, P, kind), pn === start.page ? start.y + 2 : 0) };
             }
           }
           if (n !== null) lastN = n;
