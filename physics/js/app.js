@@ -111,7 +111,8 @@ window.addEventListener('hashchange',route);
 /* ---------- helpers ---------- */
 const topicLink=id=>`<a class="chip brand" href="#t-${id}">${id} ${esc(byId[id].title)}</a>`;
 const topicConf=id=>S.conf[id]||'';
-const practiceOf=id=>(BK&&BK.score)?BK.score(id):{got:0,max:0,n:0};
+/* practice = question-bank marks plus the topic's own exam questions you've marked */
+const practiceOf=id=>{ const b=(BK&&BK.score)?BK.score(id):{got:0,max:0,n:0}; ALLQ.forEach(q=>{ const r=S.exam[q.id]; if(!r||r.got==null||(id&&q.topic!==id)) return; b.got+=r.got; b.max+=q.marks; b.n++; }); return b; };
 const topicPct=t=>{ let n=0,d=0; d++; if(S.revised[t.id]) n++; const fc=CARDS.filter(c=>c.topic===t.id); d++; n+=fc.length?fc.filter(c=>(S.flash[c.id]||{}).box>=3).length/fc.length:0; const ps=practiceOf(t.id); d++; n+=ps.max?(ps.got/ps.max)*Math.min(1,ps.n/8):0; d++; n+=S.conf[t.id]==='g'?1:S.conf[t.id]==='a'?0.5:0; return Math.round(n/d*100); };
 const overall=()=>Math.round(T.reduce((a,t)=>a+topicPct(t),0)/T.length);
 const labCard=id=>{ const L=LABS[id]; return `<a class="labcard" href="#lab-${id}"><div class="thumb"><svg viewBox="0 0 120 120" aria-hidden="true">${L.icon||''}</svg></div><div class="txt"><span class="eyebrow">${esc(L.cat)} · ${esc(L.topic)}</span><h4>${esc(L.title)}</h4><p>${esc(L.desc)}</p></div></a>`; };

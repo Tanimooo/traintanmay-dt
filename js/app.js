@@ -112,11 +112,13 @@ function route(){
 
 /* ---------- helpers ---------- */
 function topicProgress(t){
-  let pts=0,max=4;
+  let pts=0,max=ALLQ.some(q=>q.topics.includes(t.id))?5:4;
   if(S.revised[t.id]) pts++;
   const c=S.conf[t.id]; if(c==='g') pts++; else if(c==='a') pts+=.5;
   const qz=S.quiz[t.id]; if(qz&&qz.length){ const b=Math.max(...qz.map(x=>x.s/x.n)); pts+=b; }
   const cards=t.flash.map((_,i)=>S.flash[t.id+'#'+i]).filter(Boolean); if(t.flash.length) pts+= cards.filter(c=>c.box>=3).length/t.flash.length;
+  /* exam questions you've marked on this topic count too (full credit after 8 of them) */
+  const es=examStats(ALLQ.filter(q=>q.topics.includes(t.id))); if(es.max) pts+=(es.got/es.max)*Math.min(1,es.n/8);
   return Math.round(pts/max*100);
 }
 function overall(){ const ts=D.topics.filter(t=>t.group!=='X'); return Math.round(ts.reduce((a,t)=>a+topicProgress(t),0)/ts.length); }
@@ -295,7 +297,7 @@ function viewTopic(v,id){
   <aside class="side">
     <div class="card specbox"><span class="eyebrow">What the spec says</span><ol>${t.spec.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     <div class="sep" style="margin:12px 0"></div><span class="eyebrow">How confident are you?</span><div class="conf" id="conf">${[['r','Not yet'],['a','Partly'],['g','Confident']].map(([k,l])=>`<button class="${k}" data-c="${k}" aria-pressed="${S.conf[t.id]===k}">${l}</button>`).join('')}</div></div>
-    <div class="card"><span class="eyebrow">Your progress here</span><div class="row" style="margin-top:8px"><div class="ring" style="--p:${topicProgress(t)}"><b>${topicProgress(t)}%</b></div><div class="muted" style="font-size:.86rem">Based on revising the notes, your confidence, quiz score and flashcards in box 3+.</div></div></div>
+    <div class="card"><span class="eyebrow">Your progress here</span><div class="row" style="margin-top:8px"><div class="ring" style="--p:${topicProgress(t)}"><b>${topicProgress(t)}%</b></div><div class="muted" style="font-size:.86rem">Based on revising the notes, your confidence, quiz score, flashcards in box 3+ and exam questions you've marked.</div></div></div>
     <div class="row" style="justify-content:space-between">${prev?`<a class="btn btn-sm" href="#t-${prev.id}">← ${esc(prev.id)}</a>`:'<span></span>'}${next?`<a class="btn btn-sm" href="#t-${next.id}">${esc(next.id)} →</a>`:''}</div>
   </aside></div>`;
   $('#markRev').onclick=e=>{ S.revised[t.id]=S.revised[t.id]?0:Date.now(); if(!S.revised[t.id]) delete S.revised[t.id]; save(); e.target.textContent=S.revised[t.id]?'✓ Revised':'Mark as revised'; e.target.classList.toggle('primary',!S.revised[t.id]); };

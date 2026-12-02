@@ -177,7 +177,7 @@ function courseCard(c){
   const n = counts(c.id), cf = confTally(c.id), pq = pcount(c.id);
   return `<div class="ccard"><a class="cmain" href="#c-${c.id}"><span class="code">${esc(c.code)}</span><h3>${esc(c.name)}</h3>
     <div class="bar" title="Topics rated green"><i style="width:${cf.n ? Math.round(100 * cf.g / cf.n) : 0}%"></i></div>
-    <div class="meta"><span>${cf.n} topics</span>·<span>${n.test} papers</span>${pq ? `·<span>${pq} questions</span>` : ''}</div></a>
+    <div class="meta"><span>${cf.n} topics</span>·<span>${n.test} papers</span>${pq ? `·<span>${pdone(c.id) ? `${pdone(c.id)}/${pq} questions done` : `${pq} questions`}</span>` : ''}</div></a>
     <div class="ql">${pq ? `<a class="pr" href="#px-${c.id}">Practice Qs</a>` : ''}<a href="#cp-${c.id}">Papers</a><a href="#c-${c.id}">Topics</a>${n.exam + n.prac ? `<a href="#cd-${c.id}">PDFs</a>` : ''}</div></div>`;
 }
 const HEROART = `<svg class="heroart" id="heroart" viewBox="0 0 240 200" role="img" aria-label="A unit square being transformed by a matrix – click to open the matrix visualiser">
@@ -291,11 +291,11 @@ function pageCourse(cid, tab){
     body = `<p class="ragkey">The dot on each card is how confident you said you were: <span class="rag r"></span> not yet \u00b7 <span class="rag a"></span> getting there \u00b7 <span class="rag g"></span> confident \u00b7 <span class="rag"></span> not set. Set it on the topic page.</p>
     <div class="grid g3">${(TOP[cid] || []).map(([tid, tn], i) => {
       const list = byT[cid + '/' + tid] || [], v = S.conf[cid + '/' + tid] || '';
-      const pdfs = list.length, pq = pcount(cid, tid), dn = list.filter(x => S.done[x.i]).length;
+      const pdfs = list.length, pq = pcount(cid, tid), dn = list.filter(x => S.done[x.i]).length, qd = pdone(cid, tid);
       const hasVis = visFor(cid, tid).length;
       return `<a class="tcard" href="#t-${cid}-${tid}"><div class="top">${/^Y\d/.test(tn) ? '' : `<span class="num">${i + 1}</span>`}<h4>${esc(tn)}</h4><span class="rag ${v}" title="Confidence"></span></div>
-        <div class="row" style="gap:6px">${pq ? `<span class="chip brand">${pq} questions</span>` : ''}${pdfs ? `<span class="chip">${pdfs} PDFs</span>` : ''}${hasVis ? `<span class="chip acc">Visualiser</span>` : ''}${!pq && !pdfs ? `<span class="muted" style="font-size:.78rem">Nothing topic-sized \u2014 see <b>Past papers</b></span>` : ''}</div>
-        ${list.length ? `<div class="bar"><i style="width:${Math.round(100 * dn / list.length)}%"></i></div>` : ''}</a>`;
+        <div class="row" style="gap:6px">${pq ? `<span class="chip brand">${qd ? `${qd}/${pq} done` : `${pq} questions`}</span>` : ''}${pdfs ? `<span class="chip">${dn ? `${dn}/${pdfs}` : pdfs} PDFs</span>` : ''}${hasVis ? `<span class="chip acc">Visualiser</span>` : ''}${!pq && !pdfs ? `<span class="muted" style="font-size:.78rem">Nothing topic-sized \u2014 see <b>Past papers</b></span>` : ''}</div>
+        ${pq || pdfs ? `<div class="bar" title="Practice questions marked and PDFs ticked off"><i style="width:${Math.round(100 * (qd + dn) / (pq + pdfs))}%"></i></div>` : ''}</a>`;
     }).join('')}</div>
     ${vis.length ? `<section><h2>Visualisers for this course</h2><div class="grid g2">${vis.map(visCard).join('')}</div></section>` : ''}
     ${cid === 'd1' || cid === 'd2' ? '<p class="note" style="margin-top:18px">There are no topic packs for Decision Maths in the collection, so the Papers & tests tab has everything: current papers, AS papers, the International A level D1 and old-spec D1/D2.</p>' : ''}`;
@@ -310,7 +310,7 @@ function pageCourse(cid, tab){
       ${groupBlocks(list, {openN: 2})}`;
   } else if (tab === 'practice') {
     const tops = (TOP[cid] || []).filter(([t]) => pcount(cid, t));
-    const done = t => PR ? PQ.filter(q => q.c === cid && (!t || q.t === t) && S.prac[q.id]?.m != null).length : 0;
+    const done = t => pdone(cid, t);
     body = (pcount(cid) ? `<a class="pbanner" href="#px-${cid}"><span class="ic">${ic('practice')}</span><span><b>Practise all of ${esc(c.name)}</b><span>${pcount(cid)} exam questions${PR ? ` · ${done()} done` : ''} – or pick a topic below</span></span><span class="go">Start →</span></a>
       <section><h2>By topic</h2><div class="grid g4">${tops.map(([t, nm]) => { const a = pcount(cid, t), d = done(t); return `<a class="tcard" href="#px-${cid}-${t}"><div class="top"><h4>${esc(nm)}</h4></div>${PR ? `<div class="bar"><i style="width:${Math.round(100 * d / a)}%"></i></div>` : ''}<span class="muted" style="font-size:.8rem">${PR ? `${d}/` : ''}${a} questions</span></a>`; }).join('')}</div></section>`
       : `<div class="empty">No cut-out practice questions for this module yet. Try the <a href="#cp-${cid}">past papers</a> or the <a href="#cd-${cid}">topic PDFs</a>.</div>`) +
@@ -394,7 +394,7 @@ function pageTopic(cid, tid){
    <div class="tp-head"><div><p class="eyebrow">${esc(c.code)} · Topic ${idx + 1}</p><h1>${esc(tname(cid, tid))}</h1>${(() => { const e = (TOP[cid] || []).find(x => x[0] === tid); return e && e[2] ? `<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${e[2].map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''; })()}</div>
      <div><div class="eyebrow" style="margin-bottom:6px">How confident are you?</div><div class="conf" role="group" aria-label="Confidence">${[['r', 'Not yet'], ['a', 'Getting there'], ['g', 'Confident']].map(([k, l]) => `<button class="${k}" data-conf="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div></div></div>
    <div class="jump">${pcount(cid, tid) ? `<a class="btn sm primary" href="#px-${cid}-${tid}">Practice questions</a>` : ''}${noteFor(cid, tid) ? '<a class="btn sm" href="#" data-jump="snotes">Notes</a>' : ''}${drills.length ? '<a class="btn sm" href="#" data-jump="sp">Skill drills</a>' : ''}${vis.length ? '<a class="btn sm" href="#" data-jump="sv">Visualise</a>' : ''}${examS.length || prac.length ? '<a class="btn sm" href="#" data-jump="sx">Topic PDFs</a>' : ''}<a class="btn sm" href="#" data-jump="sw">Videos</a></div>
-   ${pcount(cid, tid) ? `<section id="spq"><a class="pbanner" href="#px-${cid}-${tid}"><span class="ic">${ic('practice')}</span><span><b>${pcount(cid, tid)} practice questions</b><span>One exam question at a time, cut out of the paper, then its mark scheme – mark yourself</span></span><span class="go">Start →</span></a></section>` : ''}
+   ${pcount(cid, tid) ? `<section id="spq"><a class="pbanner" href="#px-${cid}-${tid}"><span class="ic">${ic('practice')}</span><span><b>${pcount(cid, tid)} practice questions${pdone(cid, tid) ? ` · ${pdone(cid, tid)} done` : ''}</b><span>One exam question at a time, cut out of the paper, then its mark scheme – mark yourself</span></span><span class="go">Start →</span></a></section>` : ''}
    ${drills.length ? `<section id="sp"><h2>Skill drills</h2><div class="grid g4">${drills.map(drillCard).join('')}</div></section>` : ''}
    ${vis.length ? `<section id="sv"><h2>Visualise it</h2><div class="grid g2">${vis.map(visCard).join('')}</div></section>` : ''}
    ${examS.length || prac.length ? `<section id="sx"><div class="sec-head"><h2>Topic PDFs</h2><span class="muted">Whole packs and worksheets, to print or scroll</span></div>${groupBlocks(examS.concat(prac), {openN: 0, groupBy: it => it.s === 'prac' ? 'Worksheets & extra practice' : it.g, sub: it => it.x?.yr ? esc(it.x.yr) : (it.x?.cat ? esc(it.x.cat) : '')})}</section>` : ''}
@@ -585,7 +585,7 @@ function pageProgress(){
   const recentScores = []; Object.entries(S.scores).forEach(([id, h]) => h.forEach(x => recentScores.push({id, ...x})));
   recentScores.sort((a, b) => b.at - a.at);
   app.innerHTML = `<p class="eyebrow">Your work</p><h1>Progress</h1><p class="lead">Saved in this browser on this device. Use “Copy backup” to move it to another device.</p>
-   <section><h2>By course</h2><div class="group"><div class="items" style="border:0">${rows.map(r => `<div class="item"><div class="nm"><a href="#c-${r.c.id}" style="text-decoration:none;font-weight:700">${esc(r.c.name)}</a><small>${r.dn}/${r.n} packs & papers done · ${r.att} papers scored${r.avg != null ? ' · average best ' + r.avg + '%' : ''}</small></div>
+   <section><h2>By course</h2><div class="group"><div class="items" style="border:0">${rows.map(r => `<div class="item"><div class="nm"><a href="#c-${r.c.id}" style="text-decoration:none;font-weight:700">${esc(r.c.name)}</a><small>${pcount(r.c.id) ? `${pdone(r.c.id)}/${pcount(r.c.id)} practice questions · ` : ''}${r.dn}/${r.n} packs & papers done · ${r.att} papers scored${r.avg != null ? ' · average best ' + r.avg + '%' : ''}</small></div>
      <span class="chip g">${r.cf.g} confident</span><span class="chip a">${r.cf.a} getting there</span><span class="chip r">${r.cf.r} not yet</span></div>`).join('')}</div></div></section>
    <section><h2>Topics to work on</h2>${weak.length ? `<div class="grid g3">${weak.map(w => `<a class="tcard" href="#t-${w.c.id}-${w.t}"><div class="top"><h4>${esc(w.n)}</h4><span class="rag r"></span></div><span class="muted" style="font-size:.82rem">${esc(w.c.name)}</span></a>`).join('')}</div>` : '<div class="empty">Rate topics “Not yet” on their topic page and they will show up here.</div>'}</section>
    <section><h2>Recent scores</h2>${recentScores.length ? `<div class="card"><table class="hist"><thead><tr><th>Paper</th><th>Date</th><th>Score</th><th>%</th></tr></thead><tbody>${recentScores.slice(0, 25).map(r => { const it = IBY[r.id]; return `<tr><td><a href="#run-${r.id}">${esc(it ? (CBY[it.c]?.name || '') + ' · ' + it.n : r.id)}</a><br><span class="muted" style="font-size:.78rem">${esc(it?.g || '')}</span></td><td>${new Date(r.at).toLocaleDateString()}</td><td>${r.s}/${r.m}</td><td>${Math.round(100 * r.s / r.m)}%</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">No timed papers yet – open any paper and press “Time it”.</div>'}</section>
@@ -664,6 +664,9 @@ function srcnote(src, open){
    once that file is loaded we count it directly, which also respects hidden courses */
 const pcount = (c, t) => PR ? PQ.filter(q => q.c === c && (!t || q.t === t)).length
                             : ((window.PCOUNT || {n: {}}).n[t ? c + '/' + t : c] || 0);
+/* how many of those you've marked; a question's topic is only known once the practice file is loaded */
+const pdone = (c, t) => PR ? Object.keys(S.prac).filter(id => { const q = PQBY[id]; return q && S.prac[id].m != null && (!c || q.c === c) && (!t || q.t === t); }).length : 0;
+const hasPrac = () => Object.values(S.prac || {}).some(r => r && r.m != null);
 function pstatus(q){ const r = S.prac[q.id]; if (!r || r.m == null) return r?.f ? '<span class="chip acc">Flagged</span>' : '';
   const s = r.of ? r.m / r.of : 0; return `<span class="chip ${s >= .8 ? 'g' : s >= .5 ? 'a' : 'r'}">${r.m}/${r.of}</span>${r.f ? ' <span class="chip acc">Flagged</span>' : ''}`; }
 let PSET = null; try { PSET = JSON.parse(sessionStorage.getItem('tt-pset') || 'null'); } catch(e) {}
@@ -676,8 +679,8 @@ function pagePractice(pc, pt){
   const courses = COURSES.filter(c => pcount(c.id));
   const srcs = [...new Set(PQ.filter(q => !f.cs.length || f.cs.includes(q.c)).map(q => q.src))];
   const setN = f.n === 'all' ? L.length : Math.min(+f.n, L.length);
-  const done = (c, t) => PQ.filter(q => q.c === c && (!t || q.t === t) && S.prac[q.id]?.m != null).length;
-  const allDone = PQ.filter(q => S.prac[q.id]?.m != null).length, pc_ = Math.round(100 * allDone / (PQ.length || 1));
+  const done = pdone;
+  const allDone = pdone(), pc_ = Math.round(100 * allDone / (PQ.length || 1));
   const scope = f.cs.length === 1 ? (f.ts.length === 1 ? tname(f.cs[0], f.ts[0].split('/')[1]) : CBY[f.cs[0]]?.name) : '';
   app.innerHTML = `${scope ? `<div class="crumbs"><a href="#practice">Practice</a>›<a href="#cx-${f.cs[0]}">${esc(CBY[f.cs[0]]?.name || '')}</a>${f.ts.length === 1 ? `›<span>${esc(scope)}</span>` : ''}</div>` : ''}<p class="eyebrow">Question bank</p><h1>Practice questions${scope ? `<span class="h1sub">${esc(scope)}</span>` : ''}</h1>
     <div class="pstat card"><div><b>${allDone.toLocaleString()}</b><span> / ${PQ.length.toLocaleString()} questions done</span></div><div class="pbar"><i style="width:${pc_}%"></i></div><p class="muted">Whole exam questions with mark schemes. Pick what to practise, answer on paper, then mark yourself.</p></div>
@@ -799,6 +802,7 @@ function loadData(name){
 function needsOf(h){
   const n = [];
   if (/^(practice|pset-done)$/.test(h) || /^(px|q|cx)-/.test(h) || h === 'progress') n.push('practice');
+  else if (/^(c|t)-/.test(h) && hasPrac()) n.push('practice');   // topic cards show how many you've done
   if (/^cx-pure$/.test(h)) n.push('drills');
   if (/^q-/.test(h)) n.push('plinks');   // PDF fallbacks for packs that aren't in the papers catalogue
   if (/^drills?$/.test(h) || /^drill-/.test(h)) n.push('drills');
@@ -807,7 +811,7 @@ function needsOf(h){
   return n;
 }
 function afterLoad(name){
-  if (name === 'practice') buildPractice();
+  if (name === 'practice' && !PR) buildPractice();
   if (name === 'drills') buildDrills();
 }
 function route(){
@@ -821,6 +825,9 @@ function route(){
     return;
   }
   draw(h0);
+  /* the home and courses cards show questions done too: fetch the practice file after drawing, then redraw in place */
+  if (!LOADED.practice && /^(home|courses)$/.test(h0) && hasPrac()) loadData('practice').then(() => { afterLoad('practice');
+    if ((location.hash.slice(1) || 'home') === h0) { const y = window.scrollY; draw(h0); window.scrollTo({top: y}); } });
 }
 function draw(h){
   if (unmount) { try { unmount(); } catch(e) {} unmount = null; }
