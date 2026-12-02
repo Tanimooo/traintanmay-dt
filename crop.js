@@ -71,6 +71,31 @@
   /* some papers (e.g. older UAT-UK TMUA ones) use a maths font whose digits come out as U+0372–U+037B
      ("ͳ" for 1, "͵" for 3…) and whose spaces come out as U+0003: read them as the digits and spaces they are */
   function fixGlyphs(t) { return String(t || '').replace(/[\u0372-\u037B]/g, function (c) { return String(c.charCodeAt(0) - 0x372); }).replace(/\u0003/g, ' '); }
+  /* some older Edexcel papers on PMT (several of the 2013 (R) re-sits, FP2 June 2015, S3 June 2012…) store their text with
+     every character shifted down by 29: "6XUQDPH" is "Surname", "/HDYH EODQN" is "Leave blank", "\u0014\u0011" is "1.".
+     Shift a font back only when that turns it into English, or it's full of control characters (shifted digits); a page
+     needs at least one font that reads as English after the shift, so ordinary papers are never touched. Once a paper has
+     shown it's shifted, its other pages don't need that: a page of nearly all maths ("5. Solve 2ˣ = 8") has too few words to tell.
+     (By paper, not by font: the same font name can mean a different font on another page.) */
+  var SHIFTED = /[\u0001-\u001f\u0021-\u005d]/g, WORDS = /\b(the|and|of|to|in|is|find|show|that|leave|blank|total|marks|for|given|where|answer|question|value)\b/gi;
+  var shiftedDoc = {};
+  function unshift(items, url) {
+    var fonts = {};
+    items.forEach(function (i) { if (i.str) (fonts[i.fontName] = fonts[i.fontName] || []).push(i.str); });
+    var back = function (t) { return t.replace(SHIFTED, function (c) { return String.fromCharCode(c.charCodeAt(0) + 29); }); };
+    var words = function (t) { return (t.match(WORDS) || []).length; };
+    var fix = {}, english = false;
+    Object.keys(fonts).forEach(function (f) {
+      var t = fonts[f].join(' ');
+      if (/[\u005e-\u007f]/.test(t)) return; // has lowercase letters as they are: not shifted
+      var w = words(back(t)), ctl = (t.match(/[\u0004-\u001f]/g) || []).length;
+      if (w >= 3 && w > words(t)) english = fix[f] = true;
+      else if (ctl >= 2) fix[f] = true;
+    });
+    if (english) shiftedDoc[url] = true;
+    else if (!shiftedDoc[url]) return items;
+    return items.map(function (i) { return fix[i.fontName] ? Object.assign({}, i, { str: back(i.str) }) : i; });
+  }
   /* every text item on a page, as {s, x, y (from top), h} in PDF points */
   function pageText(doc, url, n) {
     var k = url + '#' + n;
@@ -78,7 +103,7 @@
       var vp = pg.getViewport({ scale: 1 });
       return pg.getTextContent().then(function (tc) {
         // viewport coordinates, so rotated (landscape) pages such as mark schemes read the right way up
-        var items = tc.items.map(function (i) { return Object.assign({}, i, { str: fixGlyphs(i.str) }); }).filter(function (i) { return i.str && i.str.trim(); }).map(function (i) {
+        var items = unshift(tc.items, url).map(function (i) { return Object.assign({}, i, { str: fixGlyphs(i.str) }); }).filter(function (i) { return i.str && i.str.trim(); }).map(function (i) {
           var pt = vp.convertToViewportPoint(i.transform[4], i.transform[5]);
           return { s: i.str.trim(), x: pt[0], y: pt[1], h: Math.hypot(i.transform[2], i.transform[3]) || i.height || 10, w: i.width || 0 };
         });
@@ -139,6 +164,10 @@
     // a question number is the first thing on its line: a bare "5" after "A" is an answer option ("A  5 μA"), not question 5
     if (!/^(?:Q|Question|M)/i.test(it.s) && P.items.some(function (o) { return o !== it && Math.abs(o.y - it.y) < Math.max(3, Math.min(o.h, it.h) * 0.8) && o.x < it.x - 2 && !isChrome(o, P); })) return null; // (a fraction's numerator or denominator sits a little off the line)
     if (/^\d{1,2}\.?$/.test(it.s)) {
+      // a row of a table (a Cayley table's "4 | 8 | 2 | 28 | 14", a results table's "3 | 0.40 | 0.10"): numbers all along the line
+      // and no words, not a question. (Not in a mark scheme, where a question's own row can be all numbers.)
+      var same = P.items.filter(function (o) { return o !== it && Math.abs(o.y - it.y) < 3 && !isChrome(o, P); });
+      if (kind !== 'ms' && same.filter(function (o) { return /^[-−]?\d+([.,]\d+)?$/.test(o.s); }).length >= 3 && !same.some(function (o) { return /[a-z]{2}/i.test(o.s); })) return null;
       var nx = nextOnLine(it, P);
       // typeset multiple-choice papers (ESAT) have no answer lines, and a question can open with a diagram,
       // leaving its number alone on the line: there a bare number at the far left still counts
