@@ -244,7 +244,19 @@
       // count real words, not text pieces: a page of multiple-choice questions is mostly short pieces ("A", "C m", "–1")
       // with a few long lines, which once made a typed paper look like a scan
       var words = 0; all.forEach(function (P) { P.items.forEach(function (i) { words += (i.s.match(/\b[a-z]{4,}\b/gi) || []).length; }); });
-      return (scanned[url] = words < 12 * n);
+      if (words >= 12 * n) return (scanned[url] = false);
+      if (words < 2 * n) return (scanned[url] = true);
+      // few words isn't enough on its own: a short typeset pack of nearly all maths ("8. (a) Express lim … as an integral")
+      // has few words too. A scanned page is a picture with little or no text over it (or scanning noise over a page-sized
+      // picture), so count it a scan when half its pages look like that
+      var OPS = window.pdfjsLib.OPS, IMG = [OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageXObjectRepeat];
+      return Promise.all(all.map(function (P, i) {
+        return doc.getPage(i + 1).then(function (pg) { return pg.getOperatorList(); }).then(function (ol) {
+          var img = 0, big = false;
+          ol.fnArray.forEach(function (f, k) { if (IMG.indexOf(f) < 0) return; img++; var a = ol.argsArray[k] || []; if (a[1] >= 1000 && a[2] >= 1000) big = true; });
+          return big || (img > 0 && P.items.length < 15);
+        }, function () { return true; });
+      })).then(function (sc) { return (scanned[url] = sc.filter(Boolean).length * 2 >= n); });
     });
   }
   function locate(doc, url, label, hint, kind, from, nth) {
@@ -748,5 +760,5 @@
   new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(scan); }); }).observe(document.documentElement, { childList: true, subtree: true });
   /* can this site read the PDF itself (directly or through our proxy)? If not, show the paper in a frame instead */
   function canFetch(u) { var hh = host(u); return CORS_OK.test(hh) || PROXIED.test(hh); }
-  window.ttCrop = { mount: mount, html: html, scan: scan, canFetch: canFetch, _locate: locate, _open: open };
+  window.ttCrop = { mount: mount, html: html, scan: scan, canFetch: canFetch, _locate: locate, _open: open, _isScanned: isScanned };
 })();
