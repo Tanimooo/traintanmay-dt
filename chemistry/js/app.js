@@ -192,7 +192,7 @@ function viewTopics(v){
   v.innerHTML=`<span class="eyebrow">Specification content</span><h1>Topics</h1><p class="muted" style="max-width:74ch">Every topic in the AQA A-level Chemistry specification (7405), in its three sections plus the practical skills. Topics marked AS are also in the AS course (7404). Coloured dots show your confidence rating for each topic. The notes are full lessons with worked examples, written with AI, so check anything that looks wrong against your textbook.</p>
   <div class="stack" style="gap:28px;margin-top:18px">${MODS.map(m=>`<section class="mod" id="mod${m.n}"><div class="mod-head"><span class="mnum">${m.code==='P'?'P':m.code}</span><h2>${esc(m.title)}</h2><span class="chip">${esc(m.papers)}</span></div>
   <div class="grid g3">${T.filter(t=>t.mod===m.n).map(t=>`<a class="tcard" href="#t-${t.id}"><span class="id">${t.id} · ${t.as?'AS and A level':'A level only'}</span><h4>${esc(t.title)}</h4><p>${esc(t.short)}</p><div class="meta"><span><span class="rag ${topicConf(t.id)}"></span> ${topicPct(t)}%</span><span>${t.labs.length?t.labs.length+' lab'+(t.labs.length>1?'s':''):''}${t.pags.length?' · '+t.pags.length+' RP':''}</span></div></a>`).join('')}</div></section>`).join('')}</div>`;
-  if(want){ const el=$('#mod'+want); el&&el.scrollIntoView(); }
+  if(want){ const el=$('#mod'+want); /* after route() has scrolled to the top */ el&&setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),50); }
 }
 
 /* ---------- labs woven into the notes ---------- */
