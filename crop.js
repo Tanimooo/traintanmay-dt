@@ -711,7 +711,7 @@
   function mount(el, o) {
     var card = Object.assign({}, o.card || {}, { url: o.url, page: o.page, q: o.card && o.card.q || o.q });
     /* why it couldn't be cut out, said on the card, so a report or screenshot shows what went wrong */
-    var WHY = { reader: 'The PDF reader couldn\'t load on this network.', fetch: 'The paper couldn\'t be fetched from ' + (card.source || host(o.url)) + ' (a school or office network may be blocking it).', find: 'Question ' + (o.q || '') + ' couldn\'t be found in the paper.', cut: 'Question ' + (o.q || '') + ' couldn\'t be cut out.' };
+    var WHY = { scan: 'This paper is pictures of the questions, so it can\'t be cut out here: open it to read question ' + (o.q || '') + '.', reader: 'The PDF reader couldn\'t load on this network.', fetch: 'The paper couldn\'t be fetched from ' + (card.source || host(o.url)) + ' (a school or office network may be blocking it).', find: 'Question ' + (o.q || '') + ' couldn\'t be found in the paper.', cut: 'Question ' + (o.q || '') + ' couldn\'t be cut out.' };
     var fallback = function (e) { el.innerHTML = window.ttLive.card(Object.assign({}, card, { why: e && WHY[e.why] ? WHY[e.why] : '' })); };
     if (!o.url || !(CORS_OK.test(host(o.url)) || PROXIED.test(host(o.url)))) return fallback();
     el.innerHTML = '<div class="ttc"><div class="ttc-strip"><div class="ttc-wait">Fetching ' + (o.kind === 'ms' ? 'the mark scheme' : 'question ' + window.ttLive.esc(o.q)) + ' live from ' + window.ttLive.esc(card.source || host(o.url)) + '…</div></div></div>';
@@ -720,6 +720,8 @@
     open(o.url).catch(function (e) { e.why = e.why || 'fetch'; throw e; }).then(function (doc) {
       return isScanned(doc, o.url).then(function (sc) {
         if (!sc) return doc;
+        // only worked solutions are marked by hand: a question paper that's all pictures gets a plain link instead
+        if (o.kind !== 'ms') { var se = new Error('scan'); se.why = 'scan'; throw se; }
         if (el.ttcToken === token) inline(doc, el, o, card);
         return null;
       });
