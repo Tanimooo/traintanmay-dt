@@ -216,6 +216,11 @@
     document.addEventListener('keydown', keys);
     var rs = function () { sizeAll(); pages.forEach(sizeInk); clearTimeout(zt); zt = setTimeout(function () { vis.forEach(render); }, 220); };
     window.addEventListener('resize', rs);
+    // the viewer can change width without the window doing so (the data sheet opening beside it): refit then too
+    var lastW = scroller.clientWidth, ro = window.ResizeObserver ? new ResizeObserver(function () {
+      var cw = scroller.clientWidth; if (dead || !cw || Math.abs(cw - lastW) < 3) return; lastW = cw; rs();
+    }) : null;
+    if (ro) ro.observe(scroller === document.documentElement ? box : scroller);
 
     /* ---------- ink ---------- */
     function sizeInk(w) {
@@ -323,7 +328,7 @@
       },
       destroy: function () {
         dead = true; io.disconnect(); clearTimeout(zt);
-        scroller.removeEventListener('wheel', wheel); document.removeEventListener('keydown', keys); window.removeEventListener('resize', rs);
+        scroller.removeEventListener('wheel', wheel); document.removeEventListener('keydown', keys); window.removeEventListener('resize', rs); if (ro) ro.disconnect();
       }
     };
   }
