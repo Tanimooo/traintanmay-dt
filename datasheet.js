@@ -98,8 +98,8 @@
     var s = list[cur], body = panel.querySelector('.ttds-body'), ext = panel.querySelector('[data-ext]');
     [].forEach.call(panel.querySelectorAll('.ttds-tabs button'), function (b, j) { b.setAttribute('aria-selected', j === cur ? 'true' : 'false'); });
     if (ext) { ext.hidden = !s.url; if (s.url) ext.href = s.url; }
+    if (ann) { ann.destroy(); ann = null; } // first, so it remembers where you were in the last sheet
     body.scrollTop = 0;
-    if (ann) { ann.destroy(); ann = null; }
     if (s.url) seen[s.url] = 1;
     if (s.url) drawPdf(body, s.url, s.noFrame, s.pages, s.turn);
     else { body.innerHTML = ''; try { s.render(body); } catch (e) { body.innerHTML = '<div class="ttds-msg">This sheet could not be shown.</div>'; } }
@@ -123,8 +123,8 @@
   }
   function close() {
     if (!panel) return;
-    panel.remove(); panel = null; document.documentElement.classList.remove('ttds-on');
     if (ann) { ann.destroy(); ann = null; }
+    panel.remove(); panel = null; document.documentElement.classList.remove('ttds-on');
     if (window.ttAnnot) Object.keys(seen).forEach(window.ttAnnot.forget); seen = {}; // marks on data sheets go when the sheet closes
     if (bh) { var h = bh; bh = null; window.ttBack.done(h); }
     sync(); if (fab && !fab.hidden) fab.focus({ preventScroll: true });

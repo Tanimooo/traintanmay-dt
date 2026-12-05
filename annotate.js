@@ -70,6 +70,15 @@
 
   /* ---------- storage ---------- */
   function readAll() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  /* where you were in each PDF (page, how far down it, zoom), so it opens there next time; papers and data booklets alike.
+     'tt-pdfpos-v1': { key: {p, f, z, at} }, the 300 most recent */
+  var POS = 'tt-pdfpos-v1';
+  function posAll() { try { return JSON.parse(localStorage.getItem(POS) || '{}') || {}; } catch (e) { return {}; } }
+  function posSet(k, v) {
+    var all = posAll(); all[k] = v; var ks = Object.keys(all);
+    if (ks.length > 300) ks.sort(function (a, b) { return (all[a].at || 0) - (all[b].at || 0); }).slice(0, ks.length - 300).forEach(function (x) { delete all[x]; });
+    try { localStorage.setItem(POS, JSON.stringify(all)); } catch (e) {}
+  }
   function writeAll(all) { try { localStorage.setItem(KEY, JSON.stringify(all)); return true; } catch (e) { return false; } }
   var drafts = {}; // url -> {data, dirty}: unsaved marks survive the exam → paper hand-over and reopening in the same tab
   function blank() { return { p: {} }; }
@@ -99,6 +108,7 @@
     var dr = drafts[url];
     var data = dr ? dr.data : (canSave && readAll()[url]) || blank(), dirty = dr ? dr.dirty : false;
     if (!data.p) data = blank();
+    var afterRender = function () {};
     var undo = [], tool = 'move', col = { pen: PEN[0], hl: HL[0] }, zoom = 1, dead = false;
     var keep = function () { drafts[url] = { data: data, dirty: dirty }; };
     var touched = function () { dirty = true; keep(); syncBar(); };
@@ -182,7 +192,7 @@
         c.setAttribute('aria-label', 'Page ' + w.p);
         return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function () {
           if (w.pdf) w.pdf.replaceWith(c); else w.el.insertBefore(c, w.el.firstChild);
-          w.pdf = c; w.rw = w.el.clientWidth; sizeInk(w);
+          w.pdf = c; w.rw = w.el.clientWidth; sizeInk(w); afterRender(w);
         });
       }).catch(function () {}).then(function () { w.busy = false; if (w.again) { w.again = false; render(w); } });
     }
@@ -311,8 +321,32 @@
       });
     }
 
+    /* ---------- where you left off ---------- */
+    var posKey = url + (o.pages && o.pages.length ? '|' + nums.join(',') : ''), was = o.remember === false ? null : posAll()[posKey];
+    if (was && !o.page && was.z) zoom = Math.max(0.5, Math.min(3, +was.z) || 1);
+    var stTop = function () { return scroller === document.documentElement ? 0 : scroller.getBoundingClientRect().top; };
+    // the page at the top of the view, and how far down it you are
+    var here = function () {
+      var top = stTop();
+      for (var i = 0; i < pages.length; i++) { var r = pages[i].el.getBoundingClientRect(); if (r.bottom > top + 1) return { p: pages[i].p, f: r.height ? +Math.max(0, Math.min(1, (top - r.top) / r.height)).toFixed(3) : 0 }; }
+      return null;
+    };
+    var goTo = function (p, f) {
+      var w = pages.filter(function (x) { return x.p === p; })[0]; if (!w) return;
+      var r = w.el.getBoundingClientRect(), sb = scroller.style.scrollBehavior; scroller.style.scrollBehavior = 'auto'; // jump, don't glide
+      scroller.scrollTop += r.top - stTop() + (f || 0) * r.height - (f ? 0 : 8); scroller.style.scrollBehavior = sb;
+    };
+    var target = o.page ? { p: o.page, f: 0 } : was && was.p > 1 || was && was.f > 0 ? { p: was.p, f: was.f } : null, moved = false;
+    var mine = function () { moved = true; };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { scroller.addEventListener(ev, mine, { passive: true }); });
+    var savePos = function () { if (dead || o.remember === false) return; var h = here(); if (h) posSet(posKey, { p: h.p, f: h.f, z: +zoom.toFixed(3), at: Date.now() }); };
+    var pt = null, onScroll = function () { clearTimeout(pt); pt = setTimeout(savePos, 400); };
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    // pages above it change height as they render: until you scroll yourself, keep your place
+    afterRender = function (w) { if (target && !moved && w.p <= target.p) goTo(target.p, target.f); };
+
     sizeAll(); syncBar();
-    if (o.page) { var start = pages.filter(function (w) { return w.p === o.page; })[0]; if (start) setTimeout(function () { start.el.scrollIntoView({ block: 'start' }); }, 80); }
+    if (target) setTimeout(function () { if (!dead && !moved) goTo(target.p, target.f); }, 80);
 
     return {
       el: bar,
@@ -327,7 +361,8 @@
           { label: 'Keep editing', fn: function () { cb(false); } }]);
       },
       destroy: function () {
-        dead = true; io.disconnect(); clearTimeout(zt);
+        savePos(); dead = true; io.disconnect(); clearTimeout(zt); clearTimeout(pt); scroller.removeEventListener('scroll', onScroll);
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { scroller.removeEventListener(ev, mine); });
         scroller.removeEventListener('wheel', wheel); document.removeEventListener('keydown', keys); window.removeEventListener('resize', rs); if (ro) ro.disconnect();
       }
     };

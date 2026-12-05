@@ -44,14 +44,14 @@
   function onBack(fn) { if (!B()) return; if (bh) bh.onBack = fn; else bh = B().open(fn); }
 
   /* draw every page, lazily as you scroll */
-  function pages(box, url) {
+  function pages(box, url, page) {
     box.innerHTML = '<div class="tte-msg">Fetching the paper live…</div>';
     var fallback = function () { box.innerHTML = '<iframe src="' + esc(url) + '#navpanes=0&view=FitH" style="width:100%;height:calc(100vh - 60px);border:0;background:#fff;border-radius:4px" title="Paper"></iframe>'; };
     if (!window.ttCrop || (window.ttCrop.canFetch && !window.ttCrop.canFetch(url))) return fallback();
     window.ttCrop._open(url).then(function (doc) {
       if (!box.isConnected) return;
       // zoom, pen, highlighter, eraser and sticky notes (annotate.js); marks can be saved per paper
-      if (window.ttAnnot) { box.classList.add('tta-on'); ann = window.ttAnnot.mount(box, doc, { url: url, save: true, scroll: box.parentNode }); return; }
+      if (window.ttAnnot) { box.classList.add('tta-on'); ann = window.ttAnnot.mount(box, doc, { url: url, save: true, scroll: box.parentNode, page: page }); return; }
       box.innerHTML = '';
       var io = new IntersectionObserver(function (ents) {
         ents.forEach(function (en) {
@@ -75,7 +75,8 @@
     root = document.createElement('div'); root.className = 'tte' + (exam ? ' ex' : ''); root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', o.title || 'Paper');
     root.innerHTML = '<div class="tte-main"><div class="tte-pages"></div></div><aside class="tte-side"></aside>';
     document.body.appendChild(root); document.documentElement.style.overflow = 'hidden';
-    pages(root.querySelector('.tte-pages'), o.url);
+    // opens where you left off, unless a page was asked for (a question's "Whole paper" link, or page 1 for a new exam)
+    pages(root.querySelector('.tte-pages'), o.url, o.page || (exam && !o.resumeUsed ? 1 : 0));
     return root;
   }
 
@@ -176,7 +177,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-ttview]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault(); view({ url: a.href.split('#')[0], title: a.getAttribute('data-ttview') || 'Paper', source: a.getAttribute('data-src') || '' });
+    e.preventDefault(); var pm = a.href.match(/#page=(\d+)/); view({ page: pm ? +pm[1] : 0, url: a.href.split('#')[0], title: a.getAttribute('data-ttview') || 'Paper', source: a.getAttribute('data-src') || '' });
   });
   // every app: if an exam was cut off, offer to carry on (an app with its own handler gets in first)
   setTimeout(function () { offerResume(); }, 1500);
