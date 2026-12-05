@@ -72,6 +72,14 @@ h1 em{font-style:normal;position:relative;white-space:nowrap}
 h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.16em;border-radius:99px;z-index:-1;
   background:linear-gradient(90deg,var(--dt),var(--ph),var(--ch),var(--es),var(--ma));background-size:300% 100%;animation:slide 9s linear infinite}
 @keyframes slide{to{background-position:300% 0}}
+.online{display:inline-flex;align-items:center;gap:9px;margin:0;padding:5px 13px 5px 11px;border-radius:99px;border:1px solid rgba(246,241,231,.16);background:rgba(246,241,231,.05);color:var(--muted);font-size:.86rem;animation:fadeUp .6s var(--ease) both}
+.online[hidden]{display:none}
+.online b{display:inline-block;color:var(--paper);font-variant-numeric:tabular-nums}
+.online i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:onPulse 2.4s ease-out infinite}
+.online.bump b{animation:onBump .5s var(--ease)}
+@keyframes onPulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%,100%{box-shadow:0 0 0 7px rgba(61,220,132,0)}}
+@keyframes onBump{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.online,.online i,.online.bump b{animation:none}}
 .lead{margin:0;color:var(--muted);font-size:clamp(1rem,1.5vw,1.15rem);max-width:46ch}
 
 /* the worlds */
@@ -187,6 +195,7 @@ footer a{text-underline-offset:3px}
       <p class="eyebrow">A level revision · six apps · free</p>
       <h1 id="h1">What are we revising <em>today?</em></h1>
       <p class="lead">Pick a world to open its app. Your progress in each one is saved on this device.</p>
+      <p class="online" data-tt-online data-feature="online" hidden title="Browsers with TrainTanmay open in the last 5 minutes"><i aria-hidden="true"></i><span><b data-n></b> revising right now</span></p>
     </div>
 
     <nav class="worlds" aria-label="Choose an app">
@@ -359,11 +368,12 @@ footer a{text-underline-offset:3px}
   </footer>
 </div>
 
-<script src="features.js?v=20261121"></script>
-<script src="save.js?v=20261124a"></script>
+<script src="features.js?v=20261205a"></script>
+<script src="save.js?v=20261205a"></script>
 <script src="ttclock.js?v=20261124a"></script>
 <script src="league.js?v=20261124a" data-notrack></script>
 <script src="focusbar.js?v=20261124b"></script>
+<script src="online.js?v=20261205a"></script>
 <script src="promo.js?v=20261129a" defer></script>
 <script>
 (function(){
