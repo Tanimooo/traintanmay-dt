@@ -22,7 +22,7 @@
   /* Focus: the session clock and floating timer that follow you between apps (focus/ is the full page) */
   if (!window.ttFocus) { var fb = document.createElement('script'); fb.src = base + 'focusbar.js?v=20261124b'; fb.async = false; document.head.appendChild(fb); }
   /* how many people are on the site right now (shown on the start screen) */
-  if (!window.ttOnline) { var oj = document.createElement('script'); oj.src = base + 'online.js?v=20261205a'; document.head.appendChild(oj); }
+  if (!window.ttOnline) { var oj = document.createElement('script'); oj.src = base + 'online.js?v=20261205b'; document.head.appendChild(oj); }
   /* shared by every app: loading a backup only adds (never removes), and clearing progress asks three times */
   window.ttAddIn = function (cur, inc) { return window.ttSave && ttSave.merge ? ttSave.merge(cur, inc) : Object.assign({}, inc, cur); };
   window.ttSure3 = function (what, fn) {
@@ -30,7 +30,7 @@
     if (confirm('Are you sure? This deletes ' + what + '.') && confirm('Are you double sure?') && confirm('Are you triple sure? This cannot be undone.')) fn();
   };
   /* feature switches (features.js): pages that do not load it themselves get it here */
-  if (!window.TT_FEATURES) { var fj = document.createElement('script'); fj.src = base + 'features.js?v=20261205a'; document.head.appendChild(fj); }
+  if (!window.TT_FEATURES) { var fj = document.createElement('script'); fj.src = base + 'features.js?v=20261205b'; document.head.appendChild(fj); }
   function logo(a) {
     return '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="' + a.tile + '"/><path d="M8 10h22v6h-7.6v24h-6.8V16H8z" fill="' + a.ink + '"/><path d="M33.2 19.5h5.2v4.6h4.2v4.3h-4.2v6.4c0 1.4.6 1.9 1.9 1.9.8 0 1.6-.1 2.3-.3v4.3c-1 .3-2.3.5-3.6.5-3.9 0-5.8-1.9-5.8-5.6v-7.2H30.6v-4.3h2.6z" fill="' + a.t + '"/></svg>';
   }
