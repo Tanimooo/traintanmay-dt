@@ -22,7 +22,7 @@
   /* Focus: the session clock and floating timer that follow you between apps (focus/ is the full page) */
   if (!window.ttFocus) { var fb = document.createElement('script'); fb.src = base + 'focusbar.js?v=20261124b'; fb.async = false; document.head.appendChild(fb); }
   /* how many people are on the site right now (shown on the start screen) */
-  if (!window.ttOnline) { var oj = document.createElement('script'); oj.src = base + 'online.js?v=20261205b'; document.head.appendChild(oj); }
+  if (!window.ttOnline) { var oj = document.createElement('script'); oj.src = base + 'online.js?v=20261205c'; document.head.appendChild(oj); }
   /* shared by every app: loading a backup only adds (never removes), and clearing progress asks three times */
   window.ttAddIn = function (cur, inc) { return window.ttSave && ttSave.merge ? ttSave.merge(cur, inc) : Object.assign({}, inc, cur); };
   window.ttSure3 = function (what, fn) {
