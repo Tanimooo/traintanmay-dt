@@ -324,7 +324,7 @@ function pageCourse(cid, tab){
       (!packs.length && !mixed.length ? `<div class="empty">No PDF packs for this module – use the <a href="#cp-${cid}">past papers</a>.</div>` : '');
   } else {
     const ref = CAT.ref.filter(r => r.c === cid);
-    body = `<section style="margin-top:0"><h2>Formula sheets</h2>${ref.length ? `<div class="docs">${ref.map(r => `<a class="doc qp" href="${esc(url(r.u))}" target="_blank" rel="noopener">${ic('ext')}${esc(r.n)}</a>`).join('')}</div>` : `<p class="muted">The A level Maths formula booklet is the same for Papers 1–3; the PMT topic pages link the official Pearson booklet.</p>`}</section>
+    body = `<section style="margin-top:0"><h2>Formula sheets</h2>${ref.length ? `<div class="docs">${ref.map(r => `<a class="doc qp" href="${esc(url(r.u))}" target="_blank" rel="noopener"${/\.pdf(\?|#|$)/i.test(r.u) ?` data-view="${esc(r.n)}"` : ''}>${ic('ext')}${esc(r.n)}</a>`).join('')}</div>` : `<p class="muted">The A level Maths formula booklet is the same for Papers 1–3; the PMT topic pages link the official Pearson booklet.</p>`}</section>
       ${courseVids(cid) ? `<section><h2>Videos by topic</h2>${courseVids(cid)}</section>` : ''}
       <section><h2>Video channels</h2>${vidList(cid)}</section>`;
   }

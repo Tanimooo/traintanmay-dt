@@ -167,7 +167,7 @@ window.addEventListener('hashchange',closeAb);
 
 /* papers open inside the site (exam.js); new tab with Ctrl/Cmd */
 document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('a[data-view]'); if(!a||!window.ttExam||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  const a=e.target.closest&&e.target.closest('a[data-view]'); if(!a||e.defaultPrevented||!window.ttExam||e.ctrlKey||e.metaKey||e.shiftKey) return;
   e.preventDefault(); ttExam.view({url:a.href,title:a.dataset.view,source:'OCR'});
 });
 

@@ -6,18 +6,18 @@
 if(location.hash.length>1)location.replace('dt.html'+location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TrainTanmay</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TrainTanmay"><meta name="theme-color" content="#0e0b22">
-<meta name="description" content="TrainTanmay: free A level revision apps for Design &amp; Technology, Physics, Chemistry, Maths, Business and the ESAT. Pick an app to start.">
+<meta name="description" content="TrainTanmay: free A level revision apps for Design &amp; Technology, Physics, Chemistry, Biology, Maths, Business and the ESAT. Pick an app to start.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout concept: an orrery. Five subject-worlds and the Focus world hang on one orbit under the headline;
+/* Layout concept: an orrery. Seven subject-worlds and the Focus world hang on one orbit under the headline;
    the sky is hand-drawn flat shapes with ink outlines. Pick a world and its colour floods the screen. */
 :root{
   color-scheme:dark;
   --sky:#0e0b22; --sky-2:#1d1548; --haze:#3a2a86;
   --paper:#f6f1e7; --muted:#b3acd6; --ink:#07051a;
-  --dt:#4a8dff; --ph:#ff4f96; --ch:#ff8a3d; --ma:#3ddc84; --es:#ffc917; --fo:#8fd0ff; --bu:#2dd4bf;
+  --dt:#4a8dff; --ph:#ff4f96; --ch:#ff8a3d; --ma:#3ddc84; --es:#ffc917; --fo:#8fd0ff; --bu:#2dd4bf; --bi:#a3e635;
   --f-display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -87,14 +87,14 @@ h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height
 .lead{margin:0;color:var(--muted);font-size:clamp(1rem,1.5vw,1.15rem);max-width:46ch}
 
 /* the worlds */
-.worlds{position:relative;flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.6vw,22px);align-items:start;
+.worlds{position:relative;flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,1.6vw,22px);align-items:start;
   max-width:1180px;width:100%;margin:clamp(14px,3vh,40px) auto 0;padding-bottom:10px}
 .orbit{position:absolute;left:-6%;right:-6%;top:-34px;height:300px;pointer-events:none;overflow:visible}
 .orbit path{fill:none;stroke:rgba(246,241,231,.28);stroke-width:1.5;stroke-dasharray:3 11;stroke-linecap:round;animation:dash 40s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-560}}
 .world{--c:var(--dt);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;text-decoration:none;padding:6px 4px 14px;border-radius:26px;
   transform:translateY(var(--drop,0px));-webkit-tap-highlight-color:transparent}
-.world:nth-child(2){--drop:0px}.world:nth-child(3){--drop:24px}.world:nth-child(4){--drop:42px}.world:nth-child(5){--drop:50px}.world:nth-child(6){--drop:42px}.world:nth-child(7){--drop:24px}.world:nth-child(8){--drop:0px}
+.world:nth-child(2){--drop:0px}.world:nth-child(3){--drop:22px}.world:nth-child(4){--drop:38px}.world:nth-child(5){--drop:48px}.world:nth-child(6){--drop:48px}.world:nth-child(7){--drop:38px}.world:nth-child(8){--drop:22px}.world:nth-child(9){--drop:0px}
 .planet{position:relative;width:clamp(96px,min(11vw,19vh),156px);aspect-ratio:1;display:block;
   translate:calc(var(--px)*var(--depth,10)*1px) calc(var(--py)*var(--depth,10)*1px);
   transition:scale .5s var(--spring),filter .4s ease}
@@ -196,7 +196,7 @@ footer a{text-underline-offset:3px}
 
   <main>
     <div class="intro">
-      <p class="eyebrow">A level revision · six apps · free</p>
+      <p class="eyebrow">A level revision · seven apps · free</p>
       <h1 id="h1">What are we revising <em>today?</em></h1>
       <p class="lead">Pick a world to open its app. Your progress in each one is saved on this device.</p>
       <p class="online" data-tt-online data-feature="online" hidden title="Counted anonymously: browsers with TrainTanmay open in the last 5 minutes, and since midnight"><span data-now hidden><i aria-hidden="true"></i><b data-n></b> revising right now</span><span class="sep" data-sep hidden aria-hidden="true">·</span><span data-today hidden><b data-t></b> <span class="t-long">revised here </span>today</span></p>
@@ -334,7 +334,29 @@ footer a{text-underline-offset:3px}
         <span class="w-tag">Notes, case studies and every OCR question with model answers</span>
       </a>
 
-      <a class="world" href="focus/" data-go="focus" data-name="Focus" style="--c:var(--fo);--i:6;--depth:20;--bob:7.8s;--bd:-5s">
+      <a class="world" href="biology/" data-go="biology" data-name="Biology" style="--c:var(--bi);--i:6;--depth:17;--bob:7.6s;--bd:-3.5s">
+        <span class="planet"><svg viewBox="0 0 200 200" aria-hidden="true">
+          <!-- a lime cell-planet with a DNA double helix wound across it, and a leaf for a moon -->
+          <defs><clipPath id="biBody"><circle cx="100" cy="100" r="62"/></clipPath></defs>
+          <g stroke="#07051a" stroke-width="3" stroke-linejoin="round">
+            <circle cx="100" cy="100" r="62" fill="#a3e635"/>
+            <g clip-path="url(#biBody)"><path d="M100 38a62 62 0 0 1 0 124a86 86 0 0 0 0-124Z" fill="#84cc16"/>
+              <g transform="rotate(-28 100 100)" fill="none" stroke-linecap="round">
+                <path d="M45 89v22M75 89v22M105 89v22M135 89v22M165 89v22M15 89v22" stroke="#ecfccb" stroke-width="4"/>
+                <path d="M0 100Q15 76 30 100T60 100T90 100T120 100T150 100T180 100T210 100" stroke-width="5"/>
+                <path d="M0 100Q15 124 30 100T60 100T90 100T120 100T150 100T180 100T210 100" stroke-width="5"/>
+              </g></g>
+            <circle cx="100" cy="100" r="62" fill="none"/>
+          </g>
+          <g class="spin"><path d="M90 20C88 8 100 0 114 2C116 14 106 23 90 20Z" fill="#d9f99d" stroke="#07051a" stroke-width="2.5" stroke-linejoin="round"/><path d="M92 18L110 5" stroke="#07051a" stroke-width="1.8" stroke-linecap="round"/></g>
+        </svg></span>
+        <span class="w-key">7</span>
+        <span class="w-name">Biology</span>
+        <span class="w-sub">OCR A H420</span>
+        <span class="w-tag">Notes, memory drills, diagrams and 1,600+ PMT questions</span>
+      </a>
+
+      <a class="world" href="focus/" data-go="focus" data-name="Focus" style="--c:var(--fo);--i:7;--depth:20;--bob:7.8s;--bd:-5s">
         <span class="planet"><svg viewBox="0 0 200 200" aria-hidden="true">
           <!-- a calm ice-blue moon inside a timer ring that slowly sweeps round -->
           <circle cx="100" cy="100" r="86" fill="none" stroke="#f6f1e7" stroke-opacity=".16" stroke-width="8"/>
@@ -348,7 +370,7 @@ footer a{text-underline-offset:3px}
           </g>
           <path d="M150 42l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f6f1e7"/>
         </svg></span>
-        <span class="w-key">7</span>
+        <span class="w-key">8</span>
         <span class="w-name">Focus</span>
         <span class="w-sub">Timer · tasks · calendar</span>
         <span class="w-tag">Focus sessions, to-do lists and goals, for study anywhere</span>
@@ -417,7 +439,7 @@ footer a{text-underline-offset:3px}
 /* Your subjects: pick the apps you actually use. The others fade back here and drop out of the
    subject bar and logo menu inside the apps. Stored as tt-profile, so it travels with "Save progress". */
 (function(){
-  var ALL=[['dt','Design & Technology','Edexcel 9DT0'],['physics','Physics','OCR A H556'],['chemistry','Chemistry','AQA 7405'],['maths','Maths','Edexcel 9MA0 · 9FM0'],['esat','ESAT','ENGAA · NSAA · TMUA'],['business','Business','OCR H436']];
+  var ALL=[['dt','Design & Technology','Edexcel 9DT0'],['physics','Physics','OCR A H556'],['chemistry','Chemistry','AQA 7405'],['maths','Maths','Edexcel 9MA0 · 9FM0'],['esat','ESAT','ENGAA · NSAA · TMUA'],['business','Business','OCR H436'],['biology','Biology','OCR A H420']];
   function get(){try{return JSON.parse(localStorage.getItem('tt-profile')||'null')}catch(e){return null}}
   function apply(){var p=get(),s=p&&p.subjects&&p.subjects.length?p.subjects:null;
     [].forEach.call(document.querySelectorAll('.world:not([data-go=focus])'),function(w){var on=!s||s.indexOf(w.getAttribute('data-go'))>=0;w.classList.toggle('w-off',!on);if(on)w.removeAttribute('title');else w.title='Not one of your subjects (change this with “Your subjects”)';});}
@@ -442,8 +464,8 @@ footer a{text-underline-offset:3px}
 <script>
 (function(){
   var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NAMES={dt:'Design & Technology',physics:'Physics',chemistry:'Chemistry',maths:'Maths',esat:'ESAT',business:'Business'};
-  var COL={dt:'#4a8dff',physics:'#ff4f96',chemistry:'#ff8a3d',maths:'#3ddc84',esat:'#ffc917',focus:'#8fd0ff',help:'#f6f1e7',business:'#2dd4bf'};
+  var NAMES={dt:'Design & Technology',physics:'Physics',chemistry:'Chemistry',maths:'Maths',esat:'ESAT',business:'Business',biology:'Biology'};
+  var COL={dt:'#4a8dff',physics:'#ff4f96',chemistry:'#ff8a3d',maths:'#3ddc84',esat:'#ffc917',focus:'#8fd0ff',help:'#f6f1e7',business:'#2dd4bf',biology:'#a3e635'};
 
   /* headline: split into words so each can rise in */
   var h1=document.getElementById('h1'), i=0;
@@ -522,7 +544,7 @@ footer a{text-underline-offset:3px}
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
     var k=e.key.toLowerCase(), a=null;
-    if(k>='1'&&k<='7')a=document.querySelectorAll('.world')[+k-1];
+    if(k>='1'&&k<='8')a=document.querySelectorAll('.world')[+k-1];
     else if(k==='h'||k==='?')a=document.querySelector('.dock a[data-go="help"]');
     if(a){var b=(a.querySelector('.planet')||a).getBoundingClientRect();launch(a,b.left+b.width/2,b.top+b.height/2);}
   });

@@ -435,9 +435,14 @@ blockquote.tip p{margin:0}
 .sess{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .sess b{font-weight:600;font-size:.93rem}
 .packgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
-.pack{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:.9rem}
+.pack{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:.9rem;overflow:hidden}
+.pack>a{flex:1;min-width:0;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px 8px 8px;text-decoration:none;color:inherit}
 .pack:hover{border-color:var(--brand)}
-.pack small{font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.pack small{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);flex:none}
+.pchk{flex:none;width:26px;height:26px;margin-left:8px;padding:0;border-radius:7px;border:1.5px solid var(--line);background:none;color:transparent;display:grid;place-items:center;cursor:pointer}
+.pchk svg{width:14px;height:14px}.pchk:hover{border-color:var(--brand);color:var(--muted)}
+.pack.done .pchk{background:var(--brand);border-color:var(--brand);color:#fff}
+.pack.done>a span{color:var(--muted)}
 details.fold{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:0}
 details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
 details.fold>summary::-webkit-details-marker{display:none}
@@ -649,8 +654,8 @@ details.rv .rv-s{margin-left:auto}
 <script src="js/lab-guides.js?v=20261128a" charset="utf-8"></script>
 <script src="../live.js?v=20261128y" charset="utf-8"></script>
 <script src="../crop.js?v=20261203b" charset="utf-8"></script>
-<script src="../annotate.js?v=20261205b" charset="utf-8"></script><script src="../exam.js?v=20261205b" charset="utf-8"></script>
-<script src="../jump.js?v=20261121" charset="utf-8"></script>
+<script src="../annotate.js?v=20261205b" charset="utf-8"></script><script src="../exam.js?v=20261205f" charset="utf-8"></script>
+<script src="../jump.js?v=20261205e" charset="utf-8"></script>
 <script src="../maths/katex/katex.min.js"></script>
 <script src="../maths/katex/auto-render.min.js"></script>
 <script src="js/tex.js?v=20261122" charset="utf-8"></script>
@@ -658,7 +663,7 @@ details.rv .rv-s{margin-left:auto}
 <script src="js/extras.js?v=20261123aqa" charset="utf-8"></script>
 <script src="data/bank.js?v=20261123c" charset="utf-8"></script>
 <script src="js/bank.js?v=20261123c" charset="utf-8"></script>
-<script src="js/app.js?v=20261203a" charset="utf-8"></script>
+<script src="js/app.js?v=20261205f" charset="utf-8"></script>
 <script src="../datasheet.js?v=20261205b" charset="utf-8"></script>
 
 <script src="../switcher.js?v=20261205b"></script>

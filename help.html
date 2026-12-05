@@ -7,8 +7,8 @@
 <title>How to use TrainTanmay</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TrainTanmay">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f6f1;--surface:#fff;--ink:#16181d;--muted:#5d6270;--line:#e1ded3;--navy:#0b2545;--dt:#1f5fbf;--ph:#c81e66;--ch:#c2410c;--es:#e0a800;--ma:#15803d;--grid:rgba(11,37,69,.05)}
-@media (prefers-color-scheme:dark){:root{--bg:#101217;--surface:#181b22;--ink:#eef0f4;--muted:#a3a9b6;--line:#2c313b;--navy:#9fc3ff;--dt:#5b9cff;--ph:#ff5c9e;--ch:#ff8a4c;--es:#ffd23f;--ma:#4ade80;--grid:rgba(159,195,255,.04)}}
+:root{--bg:#f7f6f1;--surface:#fff;--ink:#16181d;--muted:#5d6270;--line:#e1ded3;--navy:#0b2545;--dt:#1f5fbf;--ph:#c81e66;--ch:#c2410c;--es:#e0a800;--ma:#15803d;--bi:#4d7c0f;--bu:#0f766e;--grid:rgba(11,37,69,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#101217;--surface:#181b22;--ink:#eef0f4;--muted:#a3a9b6;--line:#2c313b;--navy:#9fc3ff;--dt:#5b9cff;--ph:#ff5c9e;--ch:#ff8a4c;--es:#ffd23f;--ma:#4ade80;--bi:#a3e635;--bu:#2dd4bf;--grid:rgba(159,195,255,.04)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
@@ -29,7 +29,7 @@ p{margin:.4em 0 .9em}
 .app h2 svg{width:34px;height:34px;flex:none}
 .app a.go{display:inline-block;margin-top:6px;padding:7px 14px;border-radius:8px;background:var(--c);color:#fff;text-decoration:none;font-weight:600}
 .app.es a.go{color:#1d1600}
-@media (prefers-color-scheme:dark){.app.ma a.go{color:#052e14}}
+@media (prefers-color-scheme:dark){.app.ma a.go{color:#052e14}.app.bi a.go{color:#1a2e05}}
 ul{padding-left:1.2em;margin:.3em 0 .8em}li{margin:.2em 0}
 .tip{border-left:6px solid #2c7a4e;background:color-mix(in srgb,#2c7a4e 8%,var(--surface))}
 kbd{font:500 .85em 'IBM Plex Mono',monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg)}
@@ -74,8 +74,14 @@ html.dys .brand b{font-family:'Barlow Semi Condensed',sans-serif}
 
   <div class="card">
     <h3 style="margin-top:0">Switching between apps</h3>
-    <p>Click the <b>TrainTanmay logo in the top left</b> of any page. A menu opens with the five apps (Design &amp; Technology, Physics, Chemistry, ESAT and Maths) and this help page. The logo colour tells you which app you're in: <b style="color:var(--dt)">blue</b> for D&amp;T, <b style="color:var(--ph)">pink</b> for Physics, <b style="color:var(--ch)">orange</b> for Chemistry, <b style="color:var(--es)">yellow</b> for ESAT, <b style="color:var(--ma)">green</b> for Maths.</p>
+    <p>Click the <b>TrainTanmay logo in the top left</b> of any page. A menu opens with the apps (Design &amp; Technology, Physics, Chemistry, Biology, Maths, ESAT and Business) and this help page. The logo colour tells you which app you're in: <b style="color:var(--dt)">blue</b> for D&amp;T, <b style="color:var(--ph)">pink</b> for Physics, <b style="color:var(--ch)">orange</b> for Chemistry, <b style="color:var(--bi)">lime</b> for Biology, <b style="color:var(--ma)">green</b> for Maths, <b style="color:var(--es)">yellow</b> for ESAT, <b style="color:var(--bu)">teal</b> for Business.</p>
     <p style="margin-bottom:0">To get back to the home page of the app you're in, open the same menu and choose <b>"Go to … home"</b> at the bottom.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">PDFs and videos open inside the site</h3>
+    <p>Past papers, topic question packs, notes and booklets open in a reader inside the site, with a pen, highlighter and zoom, so you don't lose your place. Videos play in a pop-up player the same way. To open one in a new tab instead, hold <kbd>Ctrl</kbd> (<kbd>⌘</kbd> on Mac) as you click, or use the <b>Open in new tab</b> button in the reader.</p>
+    <p style="margin-bottom:0">In Maths, Physics, Chemistry and Biology, each topic PDF has a tick box next to it: tick it when you've done it and the count for that set goes up. Ticks are saved with the rest of your progress.</p>
   </div>
 
   <div class="card">
@@ -139,6 +145,31 @@ html.dys .brand b{font-family:'Barlow Semi Condensed',sans-serif}
     </ul>
     <p><b>About the notes:</b> the topic notes are full lessons with worked examples, but they were written with AI, so they may contain mistakes. Check anything that looks wrong against your textbook or a video.</p>
     <a class="go" href="chemistry/">Open Chemistry</a>
+  </div>
+
+  <div class="card app bi" style="--c:var(--bi)">
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#4d7c0f"/><path d="M8 10h22v6h-7.6v24h-6.8V16H8z" fill="#fff"/><path d="M33.2 19.5h5.2v4.6h4.2v4.3h-4.2v6.4c0 1.4.6 1.9 1.9 1.9.8 0 1.6-.1 2.3-.3v4.3c-1 .3-2.3.5-3.6.5-3.9 0-5.8-1.9-5.8-5.6v-7.2H30.6v-4.3h2.6z" fill="#d9f99d"/></svg>Biology <small>OCR A H420</small></h2>
+    <p>For OCR A Level Biology A (H420) and AS (H020). A lot of biology is learning things word for word, so as well as notes and exam questions it has a <b>Memory gym</b> of tools for learning facts, processes and diagrams. It is world 7 on the start screen.</p>
+    <ul>
+      <li><b>Topics:</b> all 27 spec topics across modules 1 to 6, each with a spec checklist, full lesson notes with worked examples and check-yourself questions, key terms, memory hooks, <b>Flashcards</b> and a <b>Quiz</b>. AS topics are marked.</li>
+      <li><b>Memory gym:</b> a daily review that brings back what you're about to forget, plus:
+        <ul>
+          <li><b>Definitions:</b> type a definition from memory and see which of the examiners' key words you got (533 key terms).</li>
+          <li><b>Fill the gaps:</b> 53 key processes, such as the cardiac cycle and the Calvin cycle, with the mark-scheme words missing.</li>
+          <li><b>Put it in order:</b> 40 sequences, from the stages of mitosis to the steps of PCR.</li>
+          <li><b>Sort it:</b> 44 sorting games, such as arteries versus veins or which stage of respiration happens where.</li>
+          <li><b>Label diagrams:</b> 21 diagrams (cells, organelles, the heart, the nephron, a synapse and more) to label from memory.</li>
+          <li><b>Blurt it</b> and <b>Mnemonics</b>: write out everything you know about a topic, then see what you missed; memory hooks for lists and sequences.</li>
+        </ul></li>
+      <li><b>Practice questions:</b> 1,637 OCR exam questions from Physics &amp; Maths Tutor's topic packs, each with its mark scheme and tagged by topic. Build timed practice tests from them.</li>
+      <li><b>Past papers:</b> every H420 and H020 paper from the specimen to June 2025, with mark schemes. Sit one with a timer.</li>
+      <li><b>Videos:</b> over 600 videos sorted by OCR A topic (explainers, required practicals, maths skills and whole-module revision) from channels like Miss Estruch, Biology with Christine and Freesciencelessons. Each topic has its own Videos tab too.</li>
+      <li><b>Real world:</b> each topic’s Real world tab has real-world videos (HHMI BioInteractive, TED-Ed, nature video, the NHS) and case studies from the NHS, WHO and the Nobel Prize, each with one line on how it links to the spec. Handy when a question sets the topic in an unfamiliar context.</li>
+      <li><b>Practicals:</b> method, variables, safety and evaluation for the 12 PAGs.</li>
+      <li><b>Formulae:</b> every equation and statistical test in the course, including Simpson's index, chi-squared and Hardy&ndash;Weinberg.</li>
+    </ul>
+    <p><b>About the notes:</b> the topic notes and memory tools were written with AI, so they may contain mistakes. Check anything that looks wrong against your textbook or teacher.</p>
+    <a class="go" href="biology/">Open Biology</a>
   </div>
 
   <div class="card app es" style="--c:var(--es)">

@@ -158,7 +158,7 @@
   }
 
   /* An exam that was still running when the page went away: offer to carry on with the same clock. */
-  function appId() { return /\/business\//.test(location.pathname) ? 'business' : /\/physics\//.test(location.pathname) ? 'physics' : /\/chemistry\//.test(location.pathname) ? 'chemistry' :/\/maths\//.test(location.pathname) ? 'maths' : /\/esat\//.test(location.pathname) ? 'esat' : 'dt'; }
+  function appId() { return /\/business\//.test(location.pathname) ? 'business' : /\/biology\//.test(location.pathname) ? 'biology' : /\/physics\//.test(location.pathname) ? 'physics' : /\/chemistry\//.test(location.pathname) ? 'chemistry' :/\/maths\//.test(location.pathname) ? 'maths' : /\/esat\//.test(location.pathname) ? 'esat' : 'dt'; }
   function offerResume(start) {
     var a = active(); if (!a || document.querySelector('.tte-res') || root) return;
     if (a.app && a.app !== appId()) return; // it belongs to another app: that app will offer it
@@ -178,6 +178,19 @@
     var a = e.target.closest && e.target.closest('a[data-ttview]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault(); var pm = a.href.match(/#page=(\d+)/); view({ page: pm ? +pm[1] : 0, url: a.href.split('#')[0], title: a.getAttribute('data-ttview') || 'Paper', source: a.getAttribute('data-src') || '' });
+  });
+  // every app: a PDF link marked data-view (topic packs, papers, booklets, notes) opens in the site too.
+  // Ctrl/Cmd/Shift-click still opens a new tab; a page's own handler that already took the click wins.
+  function host(u) {
+    var h = ''; try { h = new URL(u, location.href).hostname; } catch (e) {}
+    return /physicsandmathstutor/.test(h) ? 'Physics & Maths Tutor' : /ocr\.org\.uk/.test(h) ? 'OCR' : /aqa\.org\.uk/.test(h) ? 'AQA' :
+      /pearson/.test(h) ? 'Pearson' : /designandtechbase/.test(h) ? 'DesignAndTechBase' : /madasmaths/.test(h) ? 'Madas Maths' : /supabase/.test(h) ? 'Mr Further Maths' :
+      /savemyexams/.test(h) ? 'Save My Exams' : h === location.hostname ? 'this site' : h.replace(/^www\./, '');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-view]');
+    if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); var pm = a.href.match(/#page=(\d+)/); view({ page: pm ? +pm[1] : 0, url: a.href.split('#')[0], title: a.getAttribute('data-view') || 'PDF', source: a.getAttribute('data-src') || host(a.href) });
   });
   // every app: if an exam was cut off, offer to carry on (an app with its own handler gets in first)
   setTimeout(function () { offerResume(); }, 1500);
