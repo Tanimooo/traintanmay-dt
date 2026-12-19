@@ -602,7 +602,9 @@ const PACK_AB = {fm: 'further mechanics', fs: 'further statistics', fp: 'further
 const pnorm = s => s.toLowerCase().replace(/[()·,–-]/g, ' ').replace(/\s+/g, ' ').trim();
 const PACKDOCS = {};
 function packDocs(name, course){
-  if (name in PACKDOCS) return PACKDOCS[name];
+  // keyed by course too: Stats and Mechanics packs share names ("AS Paper 2 · June 2019") but not papers
+  const key = name + '|' + course;
+  if (key in PACKDOCS) return PACKDOCS[key];
   const [gh, nm0 = ''] = name.split(' · '), nm = nm0.replace(/^PMT Mock$/, 'Mock'), isAS = /^as /i.test(gh);
   const words = pnorm(gh).split(' ').filter(w => w !== 'as').map(w => { const m = /^([a-z]+)(\d)$/.exec(w); return m && PACK_AB[m[1]] ? PACK_AB[m[1]] + ' ' + m[2] : PACK_AB[w] || w; });
   // the name as written first ("PMT Mock" is the AS mock's own name); "Mock" alone only if nothing has it
@@ -613,7 +615,7 @@ function packDocs(name, course){
   const qpOf = i => (i.d.find(x => /QP/.test(x[0])) || i.d[0])[1], top = pool.filter(p => pool.length && p[0] === pool[0][0]);
   let r = null;
   if (top.length && top.every(p => qpOf(p[1]) === qpOf(top[0][1]))) { const d = top[0][1].d, ms = d.find(x => x[0] === 'MS') || d.find(x => x[0] === 'SOL') || d.find(x => x[0] === 'MA'); r =[qpOf(top[0][1]), ms ? ms[1] : '']; }
-  return PACKDOCS[name] = r;
+  return PACKDOCS[key] = r;
 }
 const srcName = s => SRCNAME[s] || (/^PMT/.test(s) ? 'Physics & Maths Tutor' : s);
 const SRCNAME = {'PMT': 'Physics & Maths Tutor', 'PMT mock': 'Physics & Maths Tutor', 'Edexcel past paper': 'Physics & Maths Tutor', 'Edexcel legacy': 'Physics & Maths Tutor', 'Madas Maths (IYGB)': 'Madas Maths', 'Mr Further Maths': 'Mr Further Maths'};
