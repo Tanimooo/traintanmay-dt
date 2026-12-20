@@ -546,7 +546,7 @@
     '.ttc-phead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:12px 16px;background:var(--brand-soft,rgba(74,222,128,.14));border-bottom:1px solid var(--line,rgba(128,128,128,.3))}' +
     '.ttc-phead b{font-size:1.05rem}.ttc-phead span{opacity:.75;font-size:.85rem;flex:1}' +
     '.ttc-px{font:inherit;font-size:1.5rem;line-height:1;width:38px;height:38px;border-radius:10px;border:1px solid var(--line,rgba(128,128,128,.4));background:transparent;color:inherit;cursor:pointer}' +
-    '.ttc-pbody{flex:1;overflow:auto;padding:12px}.ttc-pbody .ttc{border-color:var(--line,rgba(128,128,128,.3))}' +
+    '.ttc-pbody{flex:1;overflow:auto;padding:12px}.ttc-pbody .ttc{overflow:visible}.ttc-pbody .ttc-bar{position:sticky;top:-12px;z-index:4;background:var(--surface,#0f1f16);border-radius:14px 14px 0 0}.ttc-pbody .ttc{border-color:var(--line,rgba(128,128,128,.3))}' +
     '.ttc-pbox .ttc-bar button.pr{background:var(--brand,#4ade80);color:var(--brand-ink,#052e14);border-color:var(--brand,#4ade80)}' +
     '.ttc-box{position:absolute;z-index:2;border:2px solid #2563eb;background:rgba(37,99,235,.12);border-radius:4px;cursor:pointer}.ttc-box.live{pointer-events:none;border-style:dashed}' +
     '.ttc-pg{position:relative;border-bottom:1px solid #e4e6eb}.ttc-rot{position:absolute;top:6px;right:6px;font:600 12px system-ui,sans-serif;padding:5px 9px;border-radius:8px;border:1px solid #c9ced8;background:rgba(255,255,255,.92);color:#14161b;cursor:pointer;opacity:.75}.ttc-rot:hover,.ttc-rot:focus-visible{opacity:1}' +
@@ -636,7 +636,7 @@
     back.innerHTML = '<div class="ttc-pbox" role="dialog" aria-modal="true" aria-label="Worked solutions"><div class="ttc-phead"><b>' + E(card.title || 'Worked solutions') + '</b><span>Question ' + E(o.q) + ' · live from ' + E(card.source || host(o.url)) + '</span><button type="button" class="ttc-px" aria-label="Close">×</button></div><div class="ttc-pbody"></div></div>';
     document.body.appendChild(back); document.documentElement.style.overflow = 'hidden';
     var bh = window.ttBack ? window.ttBack.open(function () { bh = null; close(); }) : null; // Back closes it, like ×
-    var close = function () { if (!back.isConnected) return; back.remove(); document.documentElement.style.overflow = ''; document.removeEventListener('keydown', key); if (bh) { window.ttBack.done(bh); bh = null; } };
+    var close = function () { if (!back.isConnected) return; var pb = back.querySelector('.ttc-pbody'); if (pb && pb.ttSave) pb.ttSave(); back.remove(); document.documentElement.style.overflow = ''; document.removeEventListener('keydown', key); if (bh) { window.ttBack.done(bh); bh = null; } };
     var key = function (e) { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', key);
     back.onclick = function (e) { if (e.target === back) close(); };
@@ -652,7 +652,36 @@
     el.innerHTML = '<div class="ttc"><div class="ttc-bar"></div><div class="ttc-strip ttc-all"></div></div>';
     var bar = el.querySelector('.ttc-bar'), strip = el.querySelector('.ttc-strip');
     var btn = function (label, fn, pr) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (pr) b.className = 'pr'; b.onclick = fn; bar.appendChild(b); return b; };
-    var again = function (m) { renderAll(doc, el, o, card, m, opts); };
+    var again = function (m) { savePos(); renderAll(doc, el, o, card, m, opts); };
+    /* where you were in these solutions: the pop-up opens there again (shared with the paper viewer's memory),
+       or at your marked answer if this question has one, and switching to marking keeps your place */
+    var POS = 'tt-pdfpos-v1', pkey = url + '|scan';
+    var posAll = function () { try { return JSON.parse(localStorage.getItem(POS) || '{}') || {}; } catch (e) { return {}; } };
+    var here = function () {
+      var top = el.getBoundingClientRect().top, ps = strip.querySelectorAll('[data-p]');
+      for (var i = 0; i < ps.length; i++) { var r = ps[i].getBoundingClientRect(); if (r.bottom > top + 1) return { p: +ps[i].dataset.p, f: r.height ? +Math.max(0, Math.min(1, (top - r.top) / r.height)).toFixed(3) : 0 }; }
+      return null;
+    };
+    var savePos = function () {
+      if (!el.isConnected) return; var h = here(); if (!h) return;
+      var all = posAll(); all[pkey] = { p: h.p, f: h.f, at: Date.now() };
+      var ks = Object.keys(all); if (ks.length > 300) ks.sort(function (a, b) { return (all[a].at || 0) - (all[b].at || 0); }).slice(0, ks.length - 300).forEach(function (x) { delete all[x]; });
+      try { localStorage.setItem(POS, JSON.stringify(all)); } catch (e) {}
+    };
+    var was = opts.keep || (marks.length && !opts.reopened ? { p: marks[0].p, f: Math.max(0, marks[0].y0 - 0.03), off: 50 } : posAll()[pkey]);
+    opts.reopened = true; opts.keep = null;
+    var moved = false, mine = function () { moved = true; }, pt = null;
+    var goTo = function () {
+      if (!was || moved || !el.isConnected) return;
+      var w = strip.querySelector('[data-p="' + was.p + '"]'); if (!w) return;
+      el.scrollTop += w.getBoundingClientRect().top - el.getBoundingClientRect().top + (was.f || 0) * w.getBoundingClientRect().height - (was.off || 0);
+    };
+    if (!el.ttPos) {
+      el.ttPos = true;
+      el.addEventListener('scroll', function () { clearTimeout(pt); pt = setTimeout(function () { if (el.ttSave) el.ttSave(); }, 300); }, { passive: true });
+    }
+    el.ttSave = savePos;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { el.addEventListener(ev, mine, { passive: true, once: true }); });
 
     var pending = mode === 'mark' ? marks.map(function (m) { return Object.assign({}, m); }) : [];
     if (mode === 'mark') {
@@ -701,10 +730,12 @@
           wrap.appendChild(b);
           if (mode === 'mark') { markable(wrap); drawBoxes(wrap); }
           en.target.replaceWith(wrap);
+          if (was && pn <= was.p) goTo();
         });
       });
     }, { rootMargin: '1200px' });
     for (var i = 1; i <= doc.numPages; i++) { var ph = document.createElement('div'); ph.className = 'ttc-ph'; ph.dataset.p = i; strip.appendChild(ph); io.observe(ph); }
+    if (was) { el.scrollTop = 0; goTo(); }
   }
 
   function host(u) { try { return new URL(u).hostname; } catch (e) { return ''; } }
