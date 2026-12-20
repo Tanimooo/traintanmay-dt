@@ -679,7 +679,11 @@ function pagePractice(pc, pt){
   if (pc !== undefined) { f.cs = [pc]; f.ts = pt ? [pc + '/' + pt] : []; save(); }
   const L = pfilter(f), tried = L.filter(q => S.prac[q.id]?.m != null), got = tried.reduce((a, q) => a + S.prac[q.id].m, 0), of = tried.reduce((a, q) => a + S.prac[q.id].of, 0);
   const courses = COURSES.filter(c => pcount(c.id));
-  const srcs = [...new Set(PQ.filter(q => !f.cs.length || f.cs.includes(q.c)).map(q => q.src))];
+  // every source stays listed: one with nothing in the chosen courses is greyed out with a 0, not hidden,
+  // so it doesn't look like it has gone (and a source picked earlier can still be unpicked)
+  const srcs = [...new Set(PQ.map(q => q.src))], srcN = {};
+  PQ.forEach(q => { if (!f.cs.length || f.cs.includes(q.c)) srcN[q.src] = (srcN[q.src] || 0) + 1; });
+  const cnames = f.cs.map(c => CBY[c]?.name).filter(Boolean).join(' or ');
   const setN = f.n === 'all' ? L.length : Math.min(+f.n, L.length);
   const done = pdone;
   const allDone = pdone(), pc_ = Math.round(100 * allDone / (PQ.length || 1));
@@ -692,7 +696,7 @@ function pagePractice(pc, pt){
         <p class="muted hint">${f.cs.length ? '' : 'None picked = everything.'}</p></div>
       ${f.cs.length ? `<div class="bstep"><h3>2 · Topics <span class="muted">(leave a course empty for all its topics)</span></h3>${f.cs.map(c => `<div class="tgrp"><b>${esc(CBY[c].name)}</b><div class="chips">${(TOP[c] || []).filter(([t]) => pcount(c, t)).map(([t, n]) => `<button class="fchip sm" data-t="${c}/${t}" aria-pressed="${f.ts.includes(c + '/' + t)}">${esc(n)} <span>${done(c, t)}/${pcount(c, t)}</span></button>`).join('')}</div></div>`).join('')}</div>` : ''}
       <div class="bstep brow">
-        <div><h3>Source</h3><div class="chips">${srcs.map(s => `<button class="fchip sm" data-s="${esc(s)}" aria-pressed="${f.srcs.includes(s)}">${esc(s)}</button>`).join('')}</div>${srcs.filter(s => SRCINFO[s]).map(s => srcnote(s)).join('')}</div>
+        <div><h3>Source</h3><div class="chips">${srcs.map(s => { const n = srcN[s] || 0, on = f.srcs.includes(s); return `<button class="fchip sm${n ? '' : ' none'}" data-s="${esc(s)}" aria-pressed="${on}"${n || on ? '' : ' disabled'}${n ? '' : ` title="No ${esc(cnames)} questions from ${esc(s)}"`}>${esc(s)} <span>${n.toLocaleString()}</span></button>`; }).join('')}</div>${srcs.filter(s => SRCINFO[s] && srcN[s]).map(s => srcnote(s)).join('')}</div>
         <div><h3>Questions</h3><div class="seg">${[['all', 'All'], ['new', 'Not tried'], ['weak', 'Under 60%'], ['flag', 'Flagged']].map(([k, l]) => `<button data-st="${k}" aria-pressed="${f.st === k}">${l}</button>`).join('')}</div></div>
         <div><h3>Set size</h3><div class="seg">${[5, 10, 20, 'all'].map(k => `<button data-n="${k}" aria-pressed="${String(f.n) === String(k)}">${k === 'all' ? 'All' : k}</button>`).join('')}</div></div>
         <div><h3>Order</h3><div class="seg">${[['rand', 'Shuffled'], ['seq', 'In order']].map(([k, l]) => `<button data-o="${k}" aria-pressed="${f.ord === k}">${l}</button>`).join('')}</div></div>

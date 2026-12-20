@@ -136,6 +136,7 @@ body .hero .btn.primary:hover:not(:disabled){color:#10261a;box-shadow:0 5px 0 #0
 .fchip{border:1.5px solid var(--line-strong);transition:transform .18s var(--m-ease),box-shadow .18s var(--m-ease),background-color .2s,border-color .2s,color .2s}
 .fchip:hover{border-color:var(--ol);transform:translateY(-1px)}
 .fchip:active{transform:translateY(1px)}
+.fchip.none{opacity:.45;border-style:dashed}.fchip.none:hover{transform:none;border-color:var(--line-strong)}
 .fchip[aria-pressed="true"]{border-color:var(--ol);color:var(--brand-ink);box-shadow:0 2px 0 var(--ledge)}
 .conf button,.marks button,.dots button{border-width:1.5px;transition:transform .15s var(--m-ease),background-color .2s,border-color .2s,color .2s}
 .conf button:hover,.marks button:hover,.dots button:hover{border-color:var(--ol);transform:translateY(-1px)}
