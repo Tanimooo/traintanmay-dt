@@ -618,7 +618,7 @@ function packDocs(name, course){
   return PACKDOCS[key] = r;
 }
 const srcName = s => SRCNAME[s] || (/^PMT/.test(s) ? 'Physics & Maths Tutor' : s);
-const SRCNAME = {'PMT': 'Physics & Maths Tutor', 'PMT mock': 'Physics & Maths Tutor', 'Edexcel past paper': 'Physics & Maths Tutor', 'Edexcel legacy': 'Physics & Maths Tutor', 'Madas Maths (IYGB)': 'Madas Maths', 'Mr Further Maths': 'Mr Further Maths'};
+const SRCNAME = {'PMT': 'Physics & Maths Tutor', 'PMT mock': 'Physics & Maths Tutor', 'Edexcel past paper': 'Physics & Maths Tutor', 'Edexcel legacy': 'Physics & Maths Tutor', 'Madas Maths (IYGB)': 'Madas Maths', 'Madas Maths booklets': 'Madas Maths', 'Mr Further Maths': 'Mr Further Maths'};
 const CIDX = Object.fromEntries(COURSES.map((c, i) => [c.id, i])), PTIDX = q => (TOP[q.c] || []).findIndex(x => x[0] === q.t);
 let PR = null, PQ = [], PQBY = {};
 function buildPractice(){
@@ -651,6 +651,11 @@ const SRCINFO = {
         <li><b>The mark schemes look different.</b> Older layout: <i>Question Number · Scheme · Marks</i>, with no AO column and the notes often collected at the end rather than beside each line. M, A and B marks mean the same as they do now.</li>
         <li><b>Topic labels are my own mapping</b> to the closest current chapter, so a few questions sit under a heading you would not have picked.</li>
       </ul>`
+  },
+  'Madas Maths booklets': {
+    tag: 'Topic booklet',
+    sum: 'Exam-style questions by topic, no marks given',
+    body: `<p>Madas Maths' exam-question booklets: hundreds of questions on one topic, written by Madas in the style of exam questions and getting harder as they go (the stars show how hard). They don't give marks, so mark yourself out of whatever feels fair. <b>Show answer</b> shows Madas' final answer and his handwritten worked solution.</p>`
   },
   'Madas Maths (IYGB)': {
     tag: 'Practice paper',
@@ -738,29 +743,33 @@ function pageQ(id){
         // no mark scheme? worked solutions (Madas) or model answers do the same job
         mspdf = it ? (it.d.find(d => d[0] === 'MS') || it.d.find(d => d[0] === 'SOL') || it.d.find(d => d[0] === 'MA')) : lk && lk[1] ? [/_solutions\.pdf$/.test(lk[1]) ? 'SOL' : 'MS', lk[1]] : null;
   const max = q.mk || (r && r.of) || 0;
+  // topic booklets: where each question and its answer are on the page is stored ([page, y, end page, end y]),
+  // because the answer sits right under the question and a live search would show it straight away
+  const bk = Array.isArray(q.qi) && typeof q.qi[0] === 'number' && Array.isArray(q.mi);
   app.innerHTML = `<div class="crumbs"><a href="#practice">Practice</a>›<a href="#px-${q.c}">${esc(CBY[q.c]?.name || q.c)}</a>›<a href="#px-${q.c}-${q.t}">${esc(tname(q.c, q.t))}</a>›<span>Q${q.n}</span></div>
     <div class="qhead"><div><p class="eyebrow">${inSet ? `Set · question ${i + 1} of ${L.length}` : `${esc(q.src)} · ${i + 1} of ${L.length}`}</p>${inSet ? `<div class="bar" style="margin:6px 0 10px;max-width:320px"><i style="width:${Math.round(100 * (i + 1) / L.length)}%"></i></div>` : ''}<h1>${esc(q.pn)} – Q${q.n}</h1></div>
       <div class="row"><span class="chip brand">${max ? max + ' marks' : 'marks not listed'}</span>${pstatus(q)}</div></div>
     ${srcnote(q.src)}
-    ${ttCrop.html({url: pdf ? url(pdf[1]) : '', q: String(q.n), nth: q.nth, kind: 'qp', card: {frame: false, title: q.pn, source: srcName(q.src), home: /Madas/.test(q.src) ? 'https://madasmaths.com/' : /^PMT|Edexcel/.test(q.src) ? 'https://www.physicsandmathstutor.com/a-level-maths-papers/' : '', ms: mspdf && mspdf !== pdf ? url(mspdf[1]) : '', msLabel: 'Mark scheme'}})}
+    ${ttCrop.html({url: pdf ? url(pdf[1]) : '', q: String(q.n), nth: q.nth, kind: 'qp', ...(bk ? {box: q.qi, page: q.qi[0]} : {}), card: {frame: false, title: q.pn, source: srcName(q.src), home: /Madas/.test(q.src) ? 'https://madasmaths.com/' : /^PMT|Edexcel/.test(q.src) ? 'https://www.physicsandmathstutor.com/a-level-maths-papers/' : '', ms: mspdf && mspdf !== pdf ? url(mspdf[1]) : '', msLabel: 'Mark scheme'}})}
     <div class="qbar">
       <button class="btn primary" id="showms" aria-expanded="false">I've answered it – mark it <kbd>M</kbd></button>
       <button class="btn" id="flag" aria-pressed="${!!r?.f}">${r?.f ? '★ Flagged' : '☆ Flag for later'}</button>
     </div>
     <div id="msbox" hidden>
-      <h2 style="margin:22px 0 10px">${mspdf && mspdf[0] === 'SOL' ? 'Worked solutions' : mspdf && mspdf[0] === 'MA' ? 'Model answers' : 'Mark scheme'}</h2>${mspdf && mspdf !== pdf ? ttCrop.html({url: url(mspdf[1]), q: String(q.n), nth: q.nth, kind: 'ms', card: {frame: false, title: q.pn + (mspdf[0] === 'SOL' ? ' · worked solutions' : mspdf[0] === 'MA' ? ' · model answers' : ' · mark scheme'), source: srcName(q.src)}})
+      <h2 style="margin:22px 0 10px">${bk ? 'Answer and worked solution' : mspdf && mspdf[0] === 'SOL' ? 'Worked solutions' : mspdf && mspdf[0] === 'MA' ? 'Model answers' : 'Mark scheme'}</h2>${bk && pdf ? ttCrop.html({url: url(pdf[1]), q: String(q.n), kind: 'qp', box: q.mi, page: q.mi[0], card: {frame: false, title: q.pn + ' · answer', source: srcName(q.src)}})
+        : mspdf && mspdf !== pdf ? ttCrop.html({url: url(mspdf[1]), q: String(q.n), nth: q.nth, kind: 'ms', card: {frame: false, title: q.pn + (mspdf[0] === 'SOL' ? ' · worked solutions' : mspdf[0] === 'MA' ? ' · model answers' : ' · mark scheme'), source: srcName(q.src)}})
         : pdf ? ttCrop.html({url: url(pdf[1]), q: String(q.n), nth: q.nth, kind: 'ms', combined: true, card: {frame: false, title: q.pn + ' (mark scheme at the back)', source: srcName(q.src)}}) : ''}
       <div class="markbox card"><h3 style="margin:0 0 10px">How many marks did you get?</h3>
         ${max && max <= 25 ? `<div class="marks" role="group" aria-label="Marks">${[...Array(max + 1)].map((_, k) => `<button data-m="${k}" aria-pressed="${r && r.m === k}">${k}</button>`).join('')}</div>`
           : `<div class="row"><input id="mgot" type="number" min="0" value="${r ? r.m : ''}" style="width:80px"> out of <input id="mof" type="number" min="1" value="${max || (r && r.of) || ''}" style="width:80px"><button class="btn primary sm" id="msave">Save</button></div>`}
-        <p class="muted" style="margin:10px 0 0;font-size:.85rem">Marked by you against the official scheme – nothing is sent anywhere.</p></div>
+        <p class="muted" style="margin:10px 0 0;font-size:.85rem">${bk ? 'Marked by you against Madas’ answer' : 'Marked by you against the official scheme'} – nothing is sent anywhere.</p></div>
     </div>
     <div class="row" style="justify-content:space-between;margin-top:24px">
       ${prev ? `<a class="btn" href="#q-${prev.id}">← Previous</a>` : '<span></span>'}
       <div class="row"><button class="btn" id="qrand">Random</button>${next ? `<a class="btn primary" href="#q-${next.id}">Next →</a>` : inSet ? `<a class="btn primary" href="#pset-done">Finish set →</a>` : `<a class="btn" href="#practice">Back to list</a>`}</div>
     </div>`;
   const box = $('#msbox'), sb = $('#showms');
-  const toggle = () => { if (!sb) return; box.hidden = !box.hidden; sb.setAttribute('aria-expanded', !box.hidden); sb.innerHTML = (box.hidden ? 'Show' : 'Hide') + ' mark scheme <kbd>M</kbd>'; if (!box.hidden) box.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+  const toggle = () => { if (!sb) return; box.hidden = !box.hidden; sb.setAttribute('aria-expanded', !box.hidden); sb.innerHTML = (box.hidden ? 'Show' : 'Hide') + (bk ? ' answer' : ' mark scheme') + ' <kbd>M</kbd>'; if (!box.hidden) box.scrollIntoView({behavior: 'smooth', block: 'start'}); };
   if (sb) sb.onclick = toggle;
   const rec = (m, of) => { S.prac[q.id] = Object.assign(S.prac[q.id] || {}, {m, of, t: Date.now()}); touchDay(); save(); toast(`Saved ${m}/${of}`); $$('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === m)); };
   $$('[data-m]').forEach(b => b.onclick = () => rec(+b.dataset.m, max));
