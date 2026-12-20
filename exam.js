@@ -44,14 +44,14 @@
   function onBack(fn) { if (!B()) return; if (bh) bh.onBack = fn; else bh = B().open(fn); }
 
   /* draw every page, lazily as you scroll */
-  function pages(box, url, page) {
+  function pages(box, url, page, force) {
     box.innerHTML = '<div class="tte-msg">Fetching the paper live…</div>';
     var fallback = function () { box.innerHTML = '<iframe src="' + esc(url) + '#navpanes=0&view=FitH" style="width:100%;height:calc(100vh - 60px);border:0;background:#fff;border-radius:4px" title="Paper"></iframe>'; };
     if (!window.ttCrop || (window.ttCrop.canFetch && !window.ttCrop.canFetch(url))) return fallback();
     window.ttCrop._open(url).then(function (doc) {
       if (!box.isConnected) return;
       // zoom, pen, highlighter, eraser and sticky notes (annotate.js); marks can be saved per paper
-      if (window.ttAnnot) { box.classList.add('tta-on'); ann = window.ttAnnot.mount(box, doc, { url: url, save: true, scroll: box.parentNode, page: page }); return; }
+      if (window.ttAnnot) { box.classList.add('tta-on'); ann = window.ttAnnot.mount(box, doc, { url: url, save: true, scroll: box.parentNode, page: page, force: force }); return; }
       box.innerHTML = '';
       var io = new IntersectionObserver(function (ents) {
         ents.forEach(function (en) {
@@ -76,7 +76,7 @@
     root.innerHTML = '<div class="tte-main"><div class="tte-pages"></div></div><aside class="tte-side"></aside>';
     document.body.appendChild(root); document.documentElement.style.overflow = 'hidden';
     // opens where you left off, unless a page was asked for (a question's "Whole paper" link, or page 1 for a new exam)
-    pages(root.querySelector('.tte-pages'), o.url, o.page || (exam && !o.resumeUsed ? 1 : 0));
+    pages(root.querySelector('.tte-pages'), o.url, o.page || (exam && !o.resumeUsed ? 1 : 0), exam && !o.resumeUsed);
     return root;
   }
 

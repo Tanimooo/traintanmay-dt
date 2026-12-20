@@ -323,7 +323,10 @@
 
     /* ---------- where you left off ---------- */
     var posKey = url + (o.pages && o.pages.length ? '|' + nums.join(',') : ''), was = o.remember === false ? null : posAll()[posKey];
-    if (was && !o.page && was.z) zoom = Math.max(0.5, Math.min(3, +was.z) || 1);
+    // a link that asks for a page (a question's "Whole paper") opens there, unless you were last in this PDF from that
+    // same link: then it's where you left off. A new timed exam (force) always starts where it's told.
+    var asked = o.page && !(was && was.from === o.page && !o.force) ? o.page : 0;
+    if (was && !asked && was.z) zoom = Math.max(0.5, Math.min(3, +was.z) || 1);
     var stTop = function () { return scroller === document.documentElement ? 0 : scroller.getBoundingClientRect().top; };
     // the page at the top of the view, and how far down it you are
     var here = function () {
@@ -336,10 +339,10 @@
       var r = w.el.getBoundingClientRect(), sb = scroller.style.scrollBehavior; scroller.style.scrollBehavior = 'auto'; // jump, don't glide
       scroller.scrollTop += r.top - stTop() + (f || 0) * r.height - (f ? 0 : 8); scroller.style.scrollBehavior = sb;
     };
-    var target = o.page ? { p: o.page, f: 0 } : was && was.p > 1 || was && was.f > 0 ? { p: was.p, f: was.f } : null, moved = false;
+    var target = asked ? { p: asked, f: 0 } : was && was.p > 1 || was && was.f > 0 ? { p: was.p, f: was.f } : null, moved = false;
     var mine = function () { moved = true; };
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { scroller.addEventListener(ev, mine, { passive: true }); });
-    var savePos = function () { if (dead || o.remember === false) return; var h = here(); if (h) posSet(posKey, { p: h.p, f: h.f, z: +zoom.toFixed(3), at: Date.now() }); };
+    var savePos = function () { if (dead || o.remember === false) return; var h = here(); if (h) posSet(posKey, { p: h.p, f: h.f, z: +zoom.toFixed(3), at: Date.now(), from: o.page || 0 }); };
     var pt = null, onScroll = function () { clearTimeout(pt); pt = setTimeout(savePos, 400); };
     scroller.addEventListener('scroll', onScroll, { passive: true });
     // pages above it change height as they render: until you scroll yourself, keep your place
