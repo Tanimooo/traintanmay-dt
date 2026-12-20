@@ -625,7 +625,7 @@ function buildPractice(){
   const D = window.PRACTICE; if (!D) return;
   PR = D; const PQC = {};
   // nth: a topic pack can hold two questions with the same exam number (two 7s); which one this is, for the cropper
-  PQ = D.q.map(([p, n, mk, qi, mi, qt, qc]) => { const pk = D.packs[p]; PQC[p] = (PQC[p] || 0) + 1; const nth = PQC[p + '|' + n] = (PQC[p + '|' + n] || 0) + 1; return {id: pk[0] + '-' + PQC[p], pk: pk[0], c: qc || pk[1], t: qt || pk[2], pn: pk[3], src: pk[4], yr: pk[5], n, mk, qi, mi, nth}; }).filter(q => !hid(q.c));
+  PQ = D.q.map(([p, n, mk, qi, mi, qt, qc]) => { const pk = D.packs[p]; PQC[p] = (PQC[p] || 0) + 1; const nth = PQC[p + '|' + n] = (PQC[p + '|' + n] || 0) + 1; return {id: pk[0] + '-' + PQC[p], pk: pk[0], pc: pk[1], c: qc || pk[1], t: qt || pk[2], pn: pk[3], src: pk[4], yr: pk[5], n, mk, qi, mi, nth}; }).filter(q => !hid(q.c));
   PQ.sort((a, b) => (CIDX[a.c] - CIDX[b.c]) || (PTIDX(a) - PTIDX(b)));
   PQBY = Object.fromEntries(PQ.map(q => [q.id, q]));
 }
@@ -733,7 +733,7 @@ function pageQ(id){
   const i = L.indexOf(q), prev = L[i - 1], next = L[i + 1], r = S.prac[q.id] || null, it = IBY[q.pk];
   /* legacy module papers aren't in the papers catalogue, so their PDFs come from plinks.js;
      past papers and IYGB papers are found in the catalogue by name */
-  const lk = (window.PLINKS || {})[q.pk] || (!it && packDocs(q.pn, q.c));
+  const lk = (window.PLINKS || {})[q.pk] || (!it && packDocs(q.pn, q.pc));
   const pdf = it ? (it.d.find(d => /QP/.test(d[0])) || it.d[0]) : lk && lk[0] ? ['QP', lk[0]] : null,
         // no mark scheme? worked solutions (Madas) or model answers do the same job
         mspdf = it ? (it.d.find(d => d[0] === 'MS') || it.d.find(d => d[0] === 'SOL') || it.d.find(d => d[0] === 'MA')) : lk && lk[1] ? [/_solutions\.pdf$/.test(lk[1]) ? 'SOL' : 'MS', lk[1]] : null;
