@@ -95,3 +95,7 @@ input[type=search]:focus,input[type=text]:focus,input[type=number]:focus,textare
   .btn:hover,.tcard:hover,.labcard:hover,.casecard:hover,.featlab:hover,.pack:hover,.ccard:hover,.viscard:hover,.qtile:hover,.doc:hover,.vid:hover,.vidt:hover,a.card:hover,.brand:hover svg{transform:none!important}
 }
 @media print{body::after{display:none}}
+
+/* Sticky footer: on short pages the footer sits at the bottom of the window instead of halfway up. */
+body:has(>main+footer),#app:has(>main+footer){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body:has(>main+footer)>main,#app:has(>main+footer)>main{flex:1 0 auto}
