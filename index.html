@@ -379,6 +379,7 @@ footer a{text-underline-offset:3px}
 
     <div class="dock">
       <a class="pill go" id="resume" href="dt.html" hidden><span id="resumeTxt">Continue</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="pill" href="maths/#daily" data-go="maths" data-name="Daily Integral" data-feature="daily" title="One integral a day at three levels"><span aria-hidden="true">∫</span>Daily integral<b data-daily-streak hidden></b></a>
       <button class="pill" type="button" id="btnInstall" hidden title="Install TrainTanmay as an app">Install app</button>
       <button class="pill" type="button" id="btnSubjects" title="Choose which subjects you take">Your subjects</button>
       <button class="pill" type="button" data-tt-league title="Weekly study leaderboard with friends"><svg viewBox="0 0 24 24" fill="none" stroke="#ffcf3f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 4l4.5 8L21 8l-1.8 10H4.8z"/><path d="M5 21h14"/></svg>Study league</button>
@@ -394,13 +395,14 @@ footer a{text-underline-offset:3px}
   </footer>
 </div>
 
-<script src="features.js?v=20261205b"></script>
+<script src="features.js?v=20261223a"></script>
 <script src="save.js?v=20261205a"></script>
 <script src="ttclock.js?v=20261124a"></script>
 <script src="league.js?v=20261124a" data-notrack></script>
 <script src="focusbar.js?v=20261124b"></script>
 <script src="online.js?v=20261205c"></script>
 <script src="promo.js?v=20261129a" defer></script>
+<script src="daily-pop.js?v=20261223a" defer></script>
 <script>
 (function(){
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
