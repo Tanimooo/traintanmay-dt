@@ -14,19 +14,19 @@
     setTimeout(function again() { // after the page has settled, and never on top of another box
       if (!due()) { asked = false; return; }
       if (busy()) return setTimeout(again, 800);
-      if (window.DAILY_BANK) return show(T.stats(T.load(), T.today()));
-      var s = document.createElement('script'); s.src = 'data/daily.js'; s.onload = function () { if (due() && !busy()) show(T.stats(T.load(), T.today())); else asked = false; }; document.head.appendChild(s);
+      if (window.DAILY_BANK) return show();
+      var s = document.createElement('script'); s.src = 'data/daily.js'; s.onload = function () { if (due() && !busy()) show(); else asked = false; }; document.head.appendChild(s);
     }, 1300);
   }
   if (document.readyState === 'complete') maybe(); else window.addEventListener('load', maybe);
   window.addEventListener('hashchange', maybe);
 
-  function show(st) {
+  function show() {
     var day = T.today(), css = document.createElement('style');
     css.textContent =
       '.ttd-back{position:fixed;inset:0;z-index:100002;display:grid;place-items:center;padding:16px;background:rgba(7,5,26,.72);overflow:auto;animation:ttdF .25s ease both}@keyframes ttdF{from{opacity:0}}' +
       '.ttd{position:relative;width:min(460px,100%);background:#f6f1e7;color:#07051a;border-radius:24px;padding:26px 24px 18px;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);animation:ttdU .35s cubic-bezier(.22,1,.36,1) both}@keyframes ttdU{from{opacity:0;transform:translateY(16px)}}' +
-      '.ttd h2{font-family:var(--f-display);font-size:1.6rem;letter-spacing:-.02em;line-height:1.1;margin:0 32px 6px}.ttd p{margin:0;color:#4a4560}' +
+      '.ttd h2{font-family:var(--f-display);font-size:1.6rem;letter-spacing:-.02em;line-height:1.1;margin:0 32px 6px}' +
       '.ttd .eq{margin:18px 0;padding:18px 8px;border-radius:16px;background:#d8f5e3;font-size:1.35rem;overflow-x:auto;overflow-y:hidden}' +
       '.ttd .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ttd .lv a{display:block;padding:12px 6px;border-radius:14px;background:#0f6b36;color:#fff;text-decoration:none;font-weight:700;line-height:1.25}.ttd .lv a:hover{background:#0b5229}.ttd .lv small{display:block;font-weight:500;font-size:.78rem}' +
       '.ttd .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#07051a;font:400 28px/1 system-ui,sans-serif;cursor:pointer}.ttd .x:hover{background:rgba(7,5,26,.08)}' +
@@ -35,7 +35,7 @@
     document.head.appendChild(css);
     var back = document.createElement('div'); back.className = 'ttd-back';
     back.innerHTML = '<div class="ttd" role="dialog" aria-modal="true" aria-labelledby="ttd-h"><button class="x" type="button" aria-label="Close">&times;</button><h2 id="ttd-h">Daily Integral #' + T.number(day) + '</h2>' +
-      '<p>' + (st.streak ? '🔥 ' + st.streak + '-day streak. Solve one today to keep it going.' : 'Everyone gets the same one. Can you solve today’s?') + '</p><div class="eq"></div>' +
+      '<div class="eq"></div>' +
       '<div class="lv">' + T.LEVELS.map(function (l) { return '<a href="#daily-' + l.id + '">' + l.name + '<small>' + l.sub + '</small></a>'; }).join('') + '</div><button type="button" class="off">Don’t show again</button></div>';
     katex.render('\\displaystyle ' + T.pick(day, 'E').q, back.querySelector('.eq'), { throwOnError: false });
     var last = document.activeElement, root = document.documentElement;
