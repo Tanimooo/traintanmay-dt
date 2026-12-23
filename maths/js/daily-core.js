@@ -6,7 +6,7 @@
   var KEY = 'tt-maths-daily-v1', START = '2026-12-23', N = 60, TRIES = 5;
   var LEVELS = [
     { id: 'E', name: 'Easy', sub: 'AS level', dot: '\uD83D\uDFE2', step: 7, off: 0 },
-    { id: 'M', name: 'Medium', sub: 'Full A level', dot: '\uD83D\uDFE1', step: 11, off: 0 },
+    { id: 'M', name: 'Medium', sub: 'A level', dot: '\uD83D\uDFE1', step: 11, off: 0 },
     { id: 'H', name: 'Hard', sub: 'Core Pure', dot: '\uD83D\uDD34', step: 13, off: 0 }
   ];
 
