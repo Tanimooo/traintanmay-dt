@@ -1,27 +1,26 @@
-/* Daily Integral pop-up on the start screen: today's easy one, with a button for each level (maths/#daily).
+/* Daily Integral pop-up on the Maths home page: today's easy one, with a button for each level (#daily).
    Comes up until you close it, open the page or solve one, then not again until tomorrow. "Don't show again" turns it off on
-   this device; the button under the worlds stays. It waits for the how-to video (promo.js) to close first.
-   Turn it off for everyone in features.js (daily: false). */
+   this device; the Daily Integral card on the Maths home page stays. */
 (function () {
-  if (window.top !== window || !window.ttFeature || !ttFeature('daily')) return;
-  var SEEN = 'ttdaily-pop', T, BASE = 'maths/'; // not a "tt-" key, so it stays on this device and out of saves
+  if (window.top !== window || !window.TTDaily) return;
+  var SEEN = 'ttdaily-pop', T = window.TTDaily, asked = false; // not a "tt-" key, so it stays on this device and out of saves
   function get() { try { return localStorage.getItem(SEEN); } catch (e) { return null; } }
   function put(v) { try { localStorage.setItem(SEEN, v); } catch (e) {} }
-  function js(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-
-  js(BASE + 'js/daily-core.js?v=20261223a').then(function () {
-    T = window.TTDaily;
-    var st = T.stats(T.load(), T.today()), b = document.querySelector('[data-daily-streak]');
-    if (b && st.streak) { b.textContent = '🔥 ' + st.streak; b.hidden = false; }
-    if (st.today || get() === 'off' || get() === T.today()) return;
-    var wait = function () { setTimeout(function again() { if (document.documentElement.classList.contains('ttp-on') || document.querySelector('.tts-back')) return setTimeout(again, 500); build(st); }, 1300); };
-    if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait);
-  }).catch(function () {});
-
-  function build(st) {
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'katex/katex.min.css'; document.head.appendChild(l);
-    Promise.all([js(BASE + 'data/daily.js'), js(BASE + 'katex/katex.min.js'), new Promise(function (ok) { l.onload = l.onerror = ok; })]).then(function () { show(st); }).catch(function () {});
+  function home() { return /^(#(home)?)?$/.test(location.hash); }
+  function due() { return home() && !T.stats(T.load(), T.today()).today && get() !== 'off' && get() !== T.today(); }
+  function busy() { return document.querySelector('.tts-back,.tte,[role=dialog][aria-modal=true],.drawer:not([hidden])'); }
+  function maybe() {
+    if (asked || !due()) return; asked = true;
+    setTimeout(function again() { // after the page has settled, and never on top of another box
+      if (!due()) { asked = false; return; }
+      if (busy()) return setTimeout(again, 800);
+      if (window.DAILY_BANK) return show(T.stats(T.load(), T.today()));
+      var s = document.createElement('script'); s.src = 'data/daily.js'; s.onload = function () { if (due() && !busy()) show(T.stats(T.load(), T.today())); else asked = false; }; document.head.appendChild(s);
+    }, 1300);
   }
+  if (document.readyState === 'complete') maybe(); else window.addEventListener('load', maybe);
+  window.addEventListener('hashchange', maybe);
+
   function show(st) {
     var day = T.today(), css = document.createElement('style');
     css.textContent =
@@ -37,20 +36,21 @@
     var back = document.createElement('div'); back.className = 'ttd-back';
     back.innerHTML = '<div class="ttd" role="dialog" aria-modal="true" aria-labelledby="ttd-h"><button class="x" type="button" aria-label="Close">&times;</button><h2 id="ttd-h">Daily Integral #' + T.number(day) + '</h2>' +
       '<p>' + (st.streak ? '🔥 ' + st.streak + '-day streak. Solve one today to keep it going.' : 'Everyone gets the same one. Can you solve today’s?') + '</p><div class="eq"></div>' +
-      '<div class="lv">' + T.LEVELS.map(function (l) { return '<a href="' + BASE + '#daily-' + l.id + '">' + l.name + '<small>' + l.sub + '</small></a>'; }).join('') + '</div><button type="button" class="off">Don’t show again</button></div>';
+      '<div class="lv">' + T.LEVELS.map(function (l) { return '<a href="#daily-' + l.id + '">' + l.name + '<small>' + l.sub + '</small></a>'; }).join('') + '</div><button type="button" class="off">Don’t show again</button></div>';
     katex.render('\\displaystyle ' + T.pick(day, 'E').q, back.querySelector('.eq'), { throwOnError: false });
     var last = document.activeElement, root = document.documentElement;
     document.body.appendChild(back); root.classList.add('ttd-on');
-    function close() { if (get() !== 'off') put(day); back.remove(); root.classList.remove('ttd-on'); document.removeEventListener('keydown', key, true); if (last && last.focus) last.focus(); }
+    function close() { if (get() !== 'off') put(day); window.removeEventListener('hashchange', close); back.remove(); root.classList.remove('ttd-on'); document.removeEventListener('keydown', key, true); if (last && last.focus) last.focus(); }
+    window.addEventListener('hashchange', close); // a level was picked, or Back was pressed
     function key(e) {
       if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
       if (e.key === 'Tab') {
         var f = back.querySelectorAll('button,a'), a = f[0], z = f[f.length - 1];
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (document.activeElement === z || !back.contains(document.activeElement))) { e.preventDefault(); a.focus(); }
-      } else e.stopPropagation(); // the start screen's 1-8 shortcuts stay out of the way
+      } else e.stopPropagation(); // the page's own shortcuts stay out of the way
     }
     document.addEventListener('keydown', key, true);
-    back.addEventListener('click', function (e) { if (e.target === back) close(); if (e.target.closest('.lv a')) put(day); });
+    back.addEventListener('click', function (e) { if (e.target === back) close(); });
     back.querySelector('.x').onclick = close;
     back.querySelector('.off').onclick = function () { put('off'); close(); };
     back.querySelector('.lv a').focus();

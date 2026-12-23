@@ -1,5 +1,5 @@
 /* Daily Integral, the parts with no page of their own: which question is today's, reading and marking a typed answer,
-   and what has been saved. Used by the Maths page (js/daily.js), the start screen pop-up (../../daily-pop.js)
+   and what has been saved. Used by the Maths page (js/daily.js), the Maths home pop-up (js/daily-pop.js)
    and the checks in tools/. No network, no sign-in: the page decides who may open a solution. */
 (function (root) {
   'use strict';
