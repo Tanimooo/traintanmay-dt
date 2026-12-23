@@ -34,7 +34,7 @@
 
   function banner() {
     var day = T.today(), o = T.load(), s = T.stats(o, day), d = o.d[day], n = d ? T.LEVELS.filter(function (l) { return T.solved(d[l.id]); }).length : 0;
-    return '<a class="pbanner" href="#daily" style="margin:14px 0"><span class="ic" aria-hidden="true" style="font-size:1.5rem;font-weight:700">∫</span><span><b>Daily Integral #' + T.number(day) + (s.streak ? ' · 🔥 ' + s.streak : '') + '</b><span>' +
+    return '<a class="pbanner" href="#daily" style="margin:14px 0"><span class="ic" aria-hidden="true" style="font-size:1.5rem;font-weight:700">∫</span><span><b>Daily Integral' + (s.streak ? ' · 🔥 ' + s.streak : '') + '</b><span>' +
       (n === 3 ? 'All three solved today. New ones at midnight.' : n ? n + ' of 3 solved today' : 'AS, A level or Core Pure: can you get today’s?') + '</span></span><span class="go">' + (n === 3 ? 'View' : 'Play') + ' →</span></a>';
   }
 
@@ -48,7 +48,7 @@
     function keepTime() { if (secs && open(rec())) upd(function () {}); }
     if (!want) try { history.replaceState(history.state, '', '#daily-' + lv); } catch (e) {}
 
-    app.innerHTML = '<p class="eyebrow">Same question for everyone</p><h1>Daily Integral <span class="muted">#' + T.number(day) + '</span></h1>' +
+    app.innerHTML = '<p class="eyebrow">Same question for everyone</p><h1>Daily Integral</h1>' +
       '<div class="dl-top"><span>' + new Date(day + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) + '</span><span id="dlnext"></span></div>' +
       '<nav class="dl-lv" id="dllv" aria-label="Level"></nav><div class="card" id="dlcard"></div><section id="dlstats"></section>';
 
@@ -110,7 +110,7 @@
     }
     function share() {
       var o = T.load(), d = o.d[day] || {}, s = T.stats(o, day);
-      var txt = 'TrainTanmay Daily Integral #' + T.number(day) + '\n' + T.LEVELS.map(function (l) { var r = d[l.id] || {}, w = (r.w || []).length; return l.dot + ' ' + l.name + ': ' + (T.solved(r) ? clock(r.s) + (w ? ', try ' + (w + 1) : ', first try') + (r.h ? ', hint' : '') : '–'); }).join('\n') + (s.streak > 1 ? '\n🔥 ' + s.streak + ' days' : '') + '\n' + location.href.split('#')[0] + '#daily';
+      var txt = 'TrainTanmay Daily Integral, ' + new Date(day + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + '\n' + T.LEVELS.map(function (l) { var r = d[l.id] || {}, w = (r.w || []).length; return l.dot + ' ' + l.name + ': ' + (T.solved(r) ? clock(r.s) + (w ? ', try ' + (w + 1) : ', first try') + (r.h ? ', hint' : '') : '–'); }).join('\n') + (s.streak > 1 ? '\n🔥 ' + s.streak + ' days' : '') + '\n' + location.href.split('#')[0] + '#daily';
       var copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { H.toast('Result copied'); }, function () { window.prompt('Copy your result', txt); }); else window.prompt('Copy your result', txt); };
       if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: txt }).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); else copy();
     }

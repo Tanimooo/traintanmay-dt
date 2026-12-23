@@ -34,7 +34,7 @@
       '.ttd :focus-visible{outline:3px solid #0f6b36;outline-offset:2px}html.ttd-on .tts-nudge{visibility:hidden}@media (prefers-reduced-motion:reduce){.ttd,.ttd-back{animation:none}}';
     document.head.appendChild(css);
     var back = document.createElement('div'); back.className = 'ttd-back';
-    back.innerHTML = '<div class="ttd" role="dialog" aria-modal="true" aria-labelledby="ttd-h"><button class="x" type="button" aria-label="Close">&times;</button><h2 id="ttd-h">Daily Integral #' + T.number(day) + '</h2>' +
+    back.innerHTML = '<div class="ttd" role="dialog" aria-modal="true" aria-labelledby="ttd-h"><button class="x" type="button" aria-label="Close">&times;</button><h2 id="ttd-h">Daily Integral</h2>' +
       '<div class="eq"></div>' +
       '<div class="lv">' + T.LEVELS.map(function (l) { return '<a href="#daily-' + l.id + '">' + l.name + '<small>' + l.sub + '</small></a>'; }).join('') + '</div><button type="button" class="off">Don’t show again</button></div>';
     katex.render('\\displaystyle ' + T.pick(day, 'E').q, back.querySelector('.eq'), { throwOnError: false });
