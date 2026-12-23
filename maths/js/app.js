@@ -64,11 +64,12 @@ const IC = {
  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
  play:'<path d="M7 4l13 8-13 8z"/>',
  sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+ daily:'<path d="M15.5 4.2c-2.2-1.4-4 .1-4.2 2.6L10.6 17c-.2 2.7-2 4.2-4.2 2.8"/><path d="M15 13l5 5M20 13l-5 5"/>',
  game:'<path d="M3 19c4-1 5-13 9-13s4 7 9 6"/><circle cx="20" cy="5" r="1.7"/>'
 };
 const ic = (k, w = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || ''}</svg>`;
 /* third entry is the short label used in the top bar; the drawer always spells it out */
-const NAV = [['home', 'Home'], ['practice', 'Practice'], ['papers', 'Papers'], ['courses', 'Courses'], ['drills', 'Skill drills', 'Drills'], ['vis', 'Visualisers', 'Visuals'], ['videos', 'Videos'], ['game', 'Sketch game', 'Game', 'game.html'], ['progress', 'Progress']];
+const NAV = [['home', 'Home'], ['daily', 'Daily integral', 'Daily'], ['practice', 'Practice'], ['papers', 'Papers'], ['courses', 'Courses'], ['drills', 'Skill drills', 'Drills'], ['vis', 'Visualisers', 'Visuals'], ['videos', 'Videos'], ['game', 'Sketch game', 'Game', 'game.html'], ['progress', 'Progress']];
 function renderNav(active){
   $('#nav').innerHTML = NAV.map(([k, l, short, page]) => `<a href="${page || '#' + k}" ${!page && k === active ? 'aria-current="page"' : ''} title="${esc(l)}">${ic(k)}<span>${esc(short || l)}</span></a>`).join('');
   $('#drawerpanel').innerHTML =
@@ -204,6 +205,7 @@ function pageHome(){
     </div>
     ${HEROART}
   </div>
+  ${window.TTDailyPage ? TTDailyPage.banner() : ''}
   <section class="go3">
     <a class="gtile main" href="${setOn ? '#q-' + PSET.ids[PSET.i] : '#practice'}"><span class="ic">${ic('practice')}</span><span><b>${setOn ? 'Carry on your set' : 'Practice questions'}</b><span>${setOn ? `Question ${PSET.i + 1} of ${PSET.ids.length}` : `${nq} exam questions, one at a time, with the mark scheme`}</span></span><span class="go">→</span></a>
     <a class="gtile" href="#papers"><span class="ic">${ic('papers')}</span><span><b>Past papers</b><span>Full papers, timed, with mark schemes</span></span><span class="go">→</span></a>
@@ -821,6 +823,7 @@ function needsOf(h){
   if (/^cx-pure$/.test(h)) n.push('drills');
   if (/^q-/.test(h)) n.push('plinks');   // PDF fallbacks for packs that aren't in the papers catalogue
   if (/^drills?$/.test(h) || /^drill-/.test(h)) n.push('drills');
+  if (/^daily(-|$)/.test(h)) n.push('daily');
   const t = h.match(/^t-(\w+?)-/);
   if (t) { n.push('notes', 'nx-' + t[1]); if (t[1] === 'pure') n.push('drills'); }  // only Pure has skill drills; nx-<course> = full notes
   return n;
@@ -849,6 +852,7 @@ function draw(h){
   clearInterval(TIMER);
   let m, nav = 'home';
   if (h === 'home') pageHome();
+  else if ((m = h.match(/^daily(?:-([EMH]))?$/))) { nav = 'daily'; unmount = TTDailyPage.page(app, m[1], {math, esc, toast, touchDay: () => { touchDay(); save(); }}); }
   else if (h === 'courses') { nav = 'courses'; pageCourses(); }
   else if ((m = h.match(/^(?:c|cp|cx|cd|cr|t|px)-(\w+?)(?:-|$)/)) && hid(m[1])) pageMyCourses();
   else if ((m = h.match(/^(c|cp|cx|cd|cr)-(\w+)$/))) { nav = m[1] === 'cp' ? 'papers' : m[1] === 'cx' ? 'practice' : 'courses'; pageCourse(m[2], {c: 'topics', cp: 'papers', cx: 'practice', cd: 'pdfs', cr: 'resources'}[m[1]]); }
