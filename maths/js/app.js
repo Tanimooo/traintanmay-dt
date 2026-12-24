@@ -5,7 +5,7 @@ const HIDE = (() => { try { const h = JSON.parse(localStorage.getItem('tt-maths-
 const hid = c => HIDE.includes(c);
 const CAT = window.CAT, VIS = window.VIS || {};
 let DR = [];
-function buildDrills(){ DR = hid('pure') ? [] : (window.DRILLS || []); DBY = Object.fromEntries(DR.map(d => [d.key, d])); }
+function buildDrills(){ DR = (window.DRILLS || []).filter(d => !hid(drillCourse(d.key))); DBY = Object.fromEntries(DR.map(d => [d.key, d])); }
 { const M = {'pure/diff': ['p1_12', 'p2_9'], 'pure/integ': ['p1_13', 'p2_11'], 'pure/num': ['p2_10'], 'pure/trig': ['p1_9', 'p1_10', 'p2_5', 'p2_7'], 'pure/vec': ['p1_11', 'p2_12'], 'pure/seq': ['p2_3'],
   'mech/forces': ['m1_10', 'm2_5', 'm2_7'], 'mech/mom': ['m2_4'], 'mech/kin': ['m1_9', 'm1_11', 'm2_6', 'm2_8'], 'stats/data': ['s1_2', 's1_3', 's1_4'], 'stats/hyp': ['s1_7', 's2_1', 's2_3'],
   'pure/alg': ['p1_4', 'p2_2'], 'pure/exp': ['p1_14'], 'stats/dist': ['s1_6', 's2_3'], 'stats/prob': ['s1_5', 's2_2']};
@@ -27,7 +27,8 @@ const tname = (c, t) => (TOP[c] || []).find(x => x[0] === t)?.[1] || t;
    topic ids, so no drill ever showed up on a topic page) */
 const DRILL_TOPIC = {chain:'p2_9', product:'p2_9', quotient:'p2_9', implicit:'p2_9', parametric:'p2_9',
   revchain:'p2_11', parts:'p2_11', subst:'p2_11', pfint:'p2_11', pf:'p2_1',
-  binomial:'p2_4', harmonic:'p2_7', trigeq:'p1_10', explog:'p1_14'};
+  binomial:'p2_4', harmonic:'p2_7', trigeq:'p1_10', explog:'p1_14', desep:'p2_11', deif:'de', desecond:'de'};
+const drillCourse = k => k === 'deif' || k === 'desecond' ? 'cp2' : 'pure';   // the rest are all Pure
 let DBY = {};   // rebuilt by buildDrills() once drills.js has loaded
 
 /* ---------------- storage ---------------- */
@@ -220,7 +221,7 @@ function pageHome(){
     <div class="grid g4">${fm.map(courseCard).join('')}</div></section>`
   : `<p class="muted" style="margin-top:14px">${HIDE.length ? `Showing ${COURSES.length} of ${ALLC.length} courses.` : 'Not doing every module?'} <a href="#mycourses">Choose your courses</a> to hide the rest everywhere.</p>`}
   <section><div class="sec-head"><h2>More ways to revise</h2></div><div class="quick">
-    <a class="qtile" href="#drills"><span class="ic">${ic('drills')}</span><span><b>Skill drills</b><span>700 worked questions</span></span></a>
+    <a class="qtile" href="#drills"><span class="ic">${ic('drills')}</span><span><b>Skill drills</b><span>850 worked questions</span></span></a>
     <a class="qtile" href="#vis"><span class="ic">${ic('vis')}</span><span><b>Visualisers</b><span>Matrices, 3D vectors, polar…</span></span></a>
     <a class="qtile" href="#videos"><span class="ic">${ic('videos')}</span><span><b>Videos</b><span>Topic videos & revision</span></span></a>
     <a class="qtile" href="game.html"><span class="ic">${ic('game')}</span><span><b>Sketch game</b><span>Draw the curve, get scored</span></span></a>
@@ -316,7 +317,7 @@ function pageCourse(cid, tab){
     body = (pcount(cid) ? `<a class="pbanner" href="#px-${cid}"><span class="ic">${ic('practice')}</span><span><b>Practise all of ${esc(c.name)}</b><span>${pcount(cid)} exam questions${PR ? ` · ${done()} done` : ''} – or pick a topic below</span></span><span class="go">Start →</span></a>
       <section><h2>By topic</h2><div class="grid g4">${tops.map(([t, nm]) => { const a = pcount(cid, t), d = done(t); return `<a class="tcard" href="#px-${cid}-${t}"><div class="top"><h4>${esc(nm)}</h4></div>${PR ? `<div class="bar"><i style="width:${Math.round(100 * d / a)}%"></i></div>` : ''}<span class="muted" style="font-size:.8rem">${PR ? `${d}/` : ''}${a} questions</span></a>`; }).join('')}</div></section>`
       : `<div class="empty">No cut-out practice questions for this module yet. Try the <a href="#cp-${cid}">past papers</a> or the <a href="#cd-${cid}">topic PDFs</a>.</div>`) +
-      (cid === 'pure' && DR.length ? `<section><h2>Skill drills</h2><div class="grid g4">${DR.map(d => drillCard(d)).join('')}</div></section>` : '');
+      (drillsIn(cid).length ? `<section><h2>Skill drills</h2><div class="grid g4">${drillsIn(cid).map(drillCard).join('')}</div></section>` : '');
   } else if (tab === 'pdfs') {
     const packs = L.filter(x => (x.s === 'exam' || x.s === 'prac') && x.t), mixed = L.filter(x => x.s === 'prac' && !x.t);
     const tord = t => (TOP[cid] || []).findIndex(x => x[0] === t);
@@ -338,6 +339,7 @@ function pageCourse(cid, tab){
   bindItems(app);
 }
 
+const drillsIn = cid => DR.filter(d => drillCourse(d.key) === cid);
 function drillCard(d){
   const g = d.items.filter(it => D.res[it.id] === 'g').length;
   return `<a class="tcard" href="#drill-${d.key}"><div class="top"><h4>${esc(d.name)}</h4></div><div class="bar"><i style="width:${Math.round(100 * g / d.items.length)}%"></i></div><span class="muted" style="font-size:.8rem">${g}/${d.items.length} correct</span></a>`;
@@ -387,7 +389,7 @@ function pageTopic(cid, tid){
   const exam = list.filter(x => x.s === 'exam'), prac = list.filter(x => x.s === 'prac');
   const v = S.conf[cid + '/' + tid] || '';
   const vis = visFor(cid, tid);
-  const drills = cid === 'pure' ? DR.filter(d => DRILL_TOPIC[d.key] === tid) : [];
+  const drills = drillsIn(cid).filter(d => DRILL_TOPIC[d.key] === tid);
   const idx = (TOP[cid] || []).findIndex(x => x[0] === tid);
   const prev = TOP[cid][idx - 1], next = TOP[cid][idx + 1];
   const order = g => /2021/.test(g) ? 0 : /2018/.test(g) ? 1 : /Mr Further/.test(g) ? 2 : /chapter/.test(g) ? 0 : /Older/.test(g) ? 4 : 3;
@@ -802,7 +804,7 @@ function pageMyCourses(){
 /* ---------------- router ---------------- */
 
 /* ---------------- on-demand data ----------------
-   catalog.js is needed everywhere, but practice (860 KB), drills (460 KB) and notes
+   catalog.js is needed everywhere, but practice (860 KB), drills (560 KB) and notes
    (330 KB) are only needed on some pages, so they are fetched the first time a page
    actually needs them instead of on every visit. */
 const LOADED = {}, LOADING = {};
@@ -820,12 +822,12 @@ function needsOf(h){
   const n = [];
   if (/^(practice|pset-done)$/.test(h) || /^(px|q|cx)-/.test(h) || h === 'progress') n.push('practice');
   else if (/^(c|t)-/.test(h) && hasPrac()) n.push('practice');   // topic cards show how many you've done
-  if (/^cx-pure$/.test(h)) n.push('drills');
+  if (/^cx-(pure|cp2)$/.test(h)) n.push('drills');
   if (/^q-/.test(h)) n.push('plinks');   // PDF fallbacks for packs that aren't in the papers catalogue
   if (/^drills?$/.test(h) || /^drill-/.test(h)) n.push('drills');
   if (/^daily(-|$)/.test(h)) n.push('daily');
   const t = h.match(/^t-(\w+?)-/);
-  if (t) { n.push('notes', 'nx-' + t[1]); if (t[1] === 'pure') n.push('drills'); }  // only Pure has skill drills; nx-<course> = full notes
+  if (t) { n.push('notes', 'nx-' + t[1]); if (t[1] === 'pure' || t[1] === 'cp2') n.push('drills'); }  // only Pure and Core Pure 2 have skill drills; nx-<course> = full notes
   return n;
 }
 function afterLoad(name){
