@@ -16,9 +16,9 @@ const hz=svg(1130,806,rect(40,560,1050,30,'#475569',{r:0}),
  g('data-b="3+0.4" data-fx="fade"',path('M130,455C160,460 215,440 215,380L215,215L960,215L960,552',{stroke:C.green,w:12}),[300,500,700,900].map(x=>rect(x,202,34,28,C.steel)).join(''),text(580,180,'Cable rerouted overhead',{size:32,color:C.green})),
  rect(900,500,130,60,'#334155'),text(965,540,'Tool',{size:28}),
  g('data-b="1"',g('data-out="3+0.4"',label(560,470,420,300,'Hazard: trailing cable',{size:32,color:C.red,side:'t'}))),
- g('data-b="2" data-fx="fade"',g('data-move="2:250,0,1.4;3+1:470,0,1.6"',g('data-rot="2+1.5:58,330,560,0.6;3+0.3:0,330,560,0.6"',person(300,560,230,C.cyan,{walk:1})))),
+ g('data-b="2+4.2" data-fx="fade"',g('data-move="2+4.2:250,0,1.4;3+1:470,0,1.6"',g('data-rot="2+5.6:58,330,560,0.6;3+0.3:0,330,560,0.6"',person(300,560,230,C.cyan,{walk:1})))),
  text(180,690,'Risk',{size:34,weight:800}),rect(270,660,740,44,'#0F1D38',{stroke:C.steel,r:22}),
- g('data-b="1"',`<path d="M292,664L420,664L420,700L292,700A18,18 0 0 1 292,664Z" fill="${C.amber}" data-morph="2+1:M292,664L960,664L960,700L292,700A18,18 0 0 1 292,664Z;3+1:M292,664L350,664L350,700L292,700A18,18 0 0 1 292,664Z" data-fill="2+1:${C.red};3+1:${C.green}"/>`),
+ g('data-b="1"',`<path d="M292,664L420,664L420,700L292,700A18,18 0 0 1 292,664Z" fill="${C.amber}" data-morph="2+5:M292,664L960,664L960,700L292,700A18,18 0 0 1 292,664Z;3+1:M292,664L350,664L350,700L292,700A18,18 0 0 1 292,664Z" data-fill="2+5:${C.red};3+1:${C.green}"/>`),
  g('data-b="2+1"',text(640,756,'Likelihood of harm combined with severity',{size:30,color:C.mute})));
 
 // ---------- 2 safe workshop ----------
@@ -48,7 +48,7 @@ const shop=svg(1800,806,
 const panel=(i,b,h,ic,ls)=>{const x=24+i*592;return g(`data-b="${b}"`,`<rect x="${x}" y="40" width="568" height="726" rx="20" fill="#16213A" stroke="#33476F" stroke-width="2"/>`,`<g transform="translate(${x+59} 64) scale(1.5)">${ic}</g>`,text(x+284,410,h,{size:40,weight:800,color:C.cyan}),ls.map((l,j)=>g(`data-b="${b}+${(.8+j*1.1).toFixed(1)}" data-fx="left"`,tick(x+44,478+j*72),text(x+96,488+j*72,l,{size:31,anchor:'start'}))).join(''))};
 const use=svg(1800,806,
  panel(0,1,'Before',rect(30,60,90,100,'#475569')+rect(50,20,50,40,'#64748B')+circ(75,110,20,C.red)+path('M120,130C170,130 160,60 210,60',{stroke:C.amber,w:8})+rect(210,44,44,32,C.ink)+rect(180,100,96,60,C.green,{r:8})+text(228,141,'PAT',{size:30,color:C.dark}),['Right tool for the material','Guards and cables checked','Hair back, no loose sleeves','Work clamped, speed set']),
- panel(1,2,'During',g('',rect(20,130,260,30,'#475569'),rect(140,96,120,34,C.wood),path('M96,30L112,30L112,130L96,130Z',{fill:C.steel}),path('M112,40l12,8l-12,8l12,8l-12,8l12,8l-12,8l12,8l-12,8l12,8l-12,8',{stroke:C.steel,w:4}),g('data-move="2+1:-22,0,1.2"',path('M210,96L280,30',{stroke:C.amber,w:14}))),['Guard set close to the work','Push stick, fingers clear','Extraction on, PPE worn','One user, no distractions']),
+ panel(1,2,'During',g('',rect(20,130,260,30,'#475569'),path('M96,30L112,30L112,130L96,130Z',{fill:C.steel}),path('M112,40l12,8l-12,8l12,8l-12,8l12,8l-12,8l12,8l-12,8l12,8l-12,8',{stroke:C.steel,w:4}),g('data-move="2+1:-14,0,1.2"',rect(140,96,120,34,C.wood),path('M210,96L280,30',{stroke:C.amber,w:14}))),['Guard set close to the work','Push stick, fingers clear','Extraction on, PPE worn','One user, no distractions']),
  panel(2,3,'After',rect(60,20,180,150,'#334155',{r:12})+circ(110,95,30,'#14532D')+circ(190,95,38,C.red)+text(190,106,'OFF',{size:30}),['Switch off and isolate','Wait until it stops','Clear swarf with a brush','Report any damage']));
 
 // ---------- 4 bandsaw ----------
@@ -59,9 +59,9 @@ const band=svg(1130,806,
  g('data-b="1"',arrow(560,260,560,380,{color:C.red}),text(480,330,'Blade',{size:30,color:C.red})),
  g('data-move="2:0,190,1.4"',rect(612,130,56,130,C.amber),rect(592,250,96,46,C.amber)),
  g('data-move="3+0.6:-40,0,1.4"',rect(700,496,230,64,C.wood),text(815,540,'Work',{size:28,color:C.dark})),
- g('data-b="1" data-out="2"',label(660,400,760,340,'Exposed blade',{size:30,color:C.red})),
+ g('data-b="1" data-out="2"',label(646,400,760,340,'Exposed blade',{size:30,color:C.red})),
  g('data-b="2+1.2"',label(690,460,780,400,'Guard just above work',{size:30,color:C.green})),
- g('data-b="3" data-fx="fade"',g('data-move="3+0.6:-40,0,1.4"',path('M972,520L1080,430',{stroke:C.green,w:22}),path('M950,500H980V545',{stroke:C.green,w:16}))),
+ g('data-b="3" data-fx="fade"',g('data-move="3+0.6:-40,0,1.4"',path('M938,496L1050,444',{stroke:C.green,w:22}),path('M905,487H939V540',{stroke:C.green,w:16}))),
  g('data-b="3+1"',text(960,650,'Push stick, not fingers',{size:30,color:C.green})),
  circ(290,690,34,C.red,{stroke:'#FACC15',w:10}),g('data-b="3+2.4"',label(320,705,420,725,'Emergency stop',{size:30})));
 
@@ -70,22 +70,23 @@ const ppl=svg(1130,806,
  g('data-b="3" data-fx="pop"',circ(500,420,365,'#172747',{stroke:C.cyan,w:4})),g('data-b="2" data-fx="pop"',circ(500,420,245,'#3B2F14',{stroke:C.amber,w:4})),g('data-b="1" data-fx="pop"',circ(500,420,125,'#4A1D2B',{stroke:C.red,w:4})),
  rect(520,400,70,80,'#64748B'),gear(555,385,26,10),
  g('data-b="1"',person(465,480,140,C.red),label(478,346,890,120,'Operator',{size:32,color:C.red})),
- g('data-b="2"',person(330,400,130,C.amber),person(500,640,130,C.amber),person(680,545,130,C.amber),label(716,480,875,480,'Others\nnearby',{size:32,color:C.amber})),
- g('data-b="3"',person(210,560,125,C.cyan),person(330,230,125,C.cyan),person(700,690,125,C.cyan),label(736,645,875,645,'Visitors,\ncleaners',{size:32,color:C.cyan})));
+ g('data-b="2"',person(330,400,130,C.amber),person(500,661,112,C.amber),person(680,545,130,C.amber),label(716,480,875,480,'Others\nnearby',{size:32,color:C.amber})),
+ g('data-b="3"',person(210,560,125,C.cyan),person(322,222,115,C.cyan),person(712,695,115,C.cyan),label(736,645,875,645,'Visitors,\ncleaners',{size:32,color:C.cyan})));
 
 // ---------- 6 matrix ----------
 const mx=210,my=60,cs=124,lv=p=>p>=15?C.red:p>=6?C.amber:C.green;
 const cell=(l,s)=>[mx+(l-1)*cs*1.35,my+(5-s)*cs];
 const matrix=svg(1130,806,
+ g('data-b="1" data-fx="fade"',[1,2,3,4,5].flatMap(l=>[1,2,3,4,5].map(s=>{const [x,y]=cell(l,s);return rect(x+4,y+4,cs*1.35-8,cs-8,C.panel,{stroke:C.line,r:12})}))),
  [1,2,3,4,5].flatMap(l=>[1,2,3,4,5].map(s=>{const [x,y]=cell(l,s),p=l*s;return g(`data-b="2+${((l+s-2)*.16).toFixed(2)}" data-fx="pop"`,rect(x+4,y+4,cs*1.35-8,cs-8,shade(lv(p),.42),{stroke:lv(p),r:12}),text(x+cs*.675,y+cs/2+12,p,{size:34,weight:800,color:lv(p)}))})).join(''),
  g('data-b="1"',[1,2,3,4,5].map(n=>text(mx+(n-.5)*cs*1.35,my+5*cs+38,n,{size:30,weight:800})+text(mx-32,my+(5.5-n)*cs+10,n,{size:30,weight:800})).join(''),text(630,770,'Likelihood: 1 highly unlikely, 5 almost certain',{size:28,color:C.mute}),
  `<text transform="translate(96 370) rotate(-90)" font-size="28" font-weight="600" text-anchor="middle" style="fill:${C.mute}">Severity: 1 negligible, 5 fatal</text>`),
- g('data-b="3+1.2" data-fx="pop"',(()=>{const [x,y]=cell(3,4);return `<rect x="${x-2}" y="${y-2}" width="${cs*1.35+4}" height="${cs+4}" rx="16" fill="none" stroke="#fff" stroke-width="9"/>`})()));
+ g('data-b="3+6.6" data-fx="pop"',(()=>{const [x,y]=cell(3,4);return `<rect x="${x-2}" y="${y-2}" width="${cs*1.35+4}" height="${cs+4}" rx="16" fill="none" stroke="#fff" stroke-width="9"/>`})()));
 
 // ---------- 7 hierarchy ----------
 const tier=[['Eliminate','Buy sheet pre-cut: no sawing at all',C.green],['Substitute','Water-based adhesive, not solvent','#A3E635'],['Engineering controls','Guards, extraction, interlocks',C.amber],['Administrative controls','Training, signs, safe systems','#FB923C'],['PPE','Goggles, mask, ear defenders',C.red]];
 const hier=svg(1800,806,tier.map(([h,e,c],i)=>{const w=[860,760,660,560,460][i],n=w-100,y=50+i*142,cx=500;return g(`data-b="${i+1}"`,path(`M${cx-w/2},${y}H${cx+w/2}L${cx+n/2},${y+126}H${cx-n/2}Z`,{fill:shade(c,.45),stroke:c,w:4}),text(cx,y+76,h,{size:i==3?32:38,weight:800,color:C.ink}),line(cx+w/2-14,y+63,1010,y+63,C.line,3),text(1040,y+74,e,{size:33,anchor:'start',color:c}))}).join(''),
- g('data-b="1"',arrow(40,740,40,60,{color:C.green,w:8})),g('data-b="5+1"',text(180,776,'Up: more effective',{size:28,color:C.green})),g('data-b="5+1"',text(1370,776,'PPE only protects the wearer',{size:30,color:C.red})));
+ g('data-b="1"',arrow(40,740,40,60,{color:C.green,w:8})),g('data-b="1"',text(180,776,'Up: more effective',{size:28,color:C.green})),g('data-b="5+1"',text(1370,776,'PPE only protects the wearer',{size:30,color:C.red})));
 
 // ---------- 8 and 9 pillar drill ----------
 const drill=(safe)=>[rect(250,730,440,46,'#334155'),rect(300,90,54,640,'#64748B'),rect(240,60,420,130,'#1E40AF',{r:18}),rect(290,540,360,34,'#64748B'),
@@ -93,9 +94,9 @@ const drill=(safe)=>[rect(250,730,440,46,'#334155'),rect(300,90,54,640,'#64748B'
  rect(520,190,60,90,C.steel),path('M512,280H588L574,340H526Z',{fill:'#CBD5E1'}),path('M540,340H560V486L550,502L540,486Z',{fill:C.steel}),path('M541,370L559,356M541,400L559,386M541,430L559,416M541,460L559,446',{stroke:'#334155',w:4})].join('');
 const haz=svg(1130,806,drill(),
  g('data-scale="2+0.4:0.25,1,550,520,0.35;2+0.75:-0.9,1,550,520,0.35;2+1.1:0.25,1,550,520,0.35;2+1.45:1,1,550,520,0.35"',rect(420,502,240,38,C.wood)),
- g('data-b="1"',path('M600,300C650,310 640,350 690,340M596,322C640,350 650,380 700,372',{stroke:'#7C4A21',w:7}),label(690,340,770,310,'Hair caught in chuck',{size:30,color:C.red})),
+ g('data-b="1"',path('M572,296C650,306 640,350 690,340M568,316C640,342 650,380 700,372',{stroke:'#7C4A21',w:7}),label(690,340,770,310,'Hair caught in chuck',{size:30,color:C.red})),
  g('data-b="2"',path('M690,490C730,470 730,580 684,560',{stroke:C.red,w:7}),label(714,515,790,470,'Unclamped\nwork spins',{size:30,color:C.red})),
- g('data-b="3"',[[0,0],[1,-30],[2,14]].map(([i,d])=>path(`M${500-i*34},${470+d}c-10,-14 -30,-4 -22,10c6,10 -8,18 -20,8`,{stroke:'#CBD5E1',w:6})).join(''),label(390,470,215,400,'Swarf in\neyes',{size:30,color:C.red,side:'l'})),
+ g('data-b="3"',[[0,0],[1,-30],[2,14]].map(([i,d])=>path(`M${500-i*34},${470+d}c-10,-14 -30,-4 -22,10c6,10 -8,18 -20,8`,{stroke:'#CBD5E1',w:6})).join(''),label(410,494,215,400,'Swarf in\neyes',{size:30,color:C.red,side:'l'})),
  g('data-b="4"',box(745,560,350,170,'4 × 4 = 16\nHIGH risk',{size:44,weight:800,stroke:C.red,fill:'#4A1D2B'})));
 const ctl=svg(1130,806,drill(1),rect(420,484,240,36,C.wood),
  g('data-b="1"',g('data-move="1+0.4:30,0,0.9"',rect(360,466,36,58,'#1D4ED8')),g('data-move="1+0.4:-30,0,0.9"',rect(684,466,36,58,'#1D4ED8')),rect(370,520,340,20,'#1D4ED8'),label(676,496,790,470,'Clamped in a vice',{size:30,color:C.green})),
