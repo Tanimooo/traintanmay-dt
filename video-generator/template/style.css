@@ -48,7 +48,7 @@ td:first-child{border-radius:14px 0 0 14px;font-weight:800;color:var(--cyan)}td:
 .qtag{display:flex;gap:16px;align-items:center;margin-bottom:14px}
 .qtag span{font-size:25px;font-weight:800;border-radius:40px;padding:7px 24px;background:var(--amber);color:#0F172A}
 .qtag span+span{background:transparent;color:var(--amber);border:2px solid var(--amber)}
-.qtop p{font-size:39px;line-height:51px;font-weight:650}
+.qtop p{font-size:39px;line-height:51px;font-weight:600}
 .qarea{flex:1;position:relative;min-height:0}
 .qlayer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:50px}
 .qfig{height:100%;width:1000px;background:#0c1426cc;border:2px solid var(--line);border-radius:20px;overflow:hidden}.qfig svg{width:100%;height:100%;display:block}
