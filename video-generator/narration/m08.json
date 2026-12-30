@@ -1,0 +1,197 @@
+{
+ "0": [
+  "How do factories make things quickly, get them right, and still keep them cheap? Topic eight takes you from a single handmade boat all the way to a fully automated plant."
+ ],
+ "1": [
+  "We'll start with scale, because how many you make decides everything else."
+ ],
+ "2": [
+  "One-off production means making a single product, built to one client's brief. It might be a custom speedboat like this one, a wedding dress or a prototype.",
+  "The people building it are highly skilled, and they use general-purpose tools. That means almost any change is possible.",
+  "The catch is that one customer has to pay for every hour of that work, so the unit cost is very high."
+ ],
+ "3": [
+  "Batch production makes a set quantity. The orange jig under the drill holds each part, so nobody has to mark out twice.",
+  "That's why fifty identical parts can come off quickly, even on fairly general machines.",
+  "Then the jig gets swapped for the next product. That changeover is downtime, because nothing's being made, and it costs money."
+ ],
+ "4": [
+  "With high volume, the product travels along a moving line, and each station does just one job, again and again.",
+  "The tooling costs a fortune, but that cost is shared across thousands or even millions of products.",
+  "Ford cut a chassis from twelve hours to about one and a half. The price was repetitive work, and very little choice."
+ ],
+ "5": [
+  "One-off follows the client. You take the brief, design it, make it, test the actual item, and then hand it over.",
+  "Batch adds a tooling stage. You make the jigs first, run the batch, check a sample, then change over and repeat.",
+  "High volume puts the effort up front. Months go into the tooling and the trials, but once that's done, the line simply runs."
+ ],
+ "6": [
+  "Let's plot what each product costs to make. The green line for one-off stays high all the way along, because the labour never shrinks.",
+  "Batch drops quickly, because the cost of the jigs is shared out across more and more parts.",
+  "High volume starts off terribly, but once you get past the break-even point, it wins. That's what we mean by economies of scale."
+ ],
+ "7": [
+  "A small workshop has an order for sixty identical oak stools. Explain one reason why batch production is suitable.",
+  "First, jigs and templates can be made once and then reused for all sixty stools.",
+  "So the parts don't need to be marked out individually.",
+  "And that cuts the labour time, which lowers the unit cost.",
+  "Here's a tip. Use the context, so mention the small workshop and the sixty stools."
+ ],
+ "8": [
+  "Next up is quality. There are three systems, and examiners love to see you mix them up."
+ ],
+ "9": [
+  "Quality control means inspecting and testing. Here, we pull a shaft off the line and drop it in a gauge.",
+  "It passes through the go gap at the top, but it stops at the no go gap below. So we know it's inside tolerance.",
+  "This red one falls straight through both. It's undersized, so we reject it. But if you only check a sample, other bad ones can slip past."
+ ],
+ "10": [
+  "Computer-aided testing replaces the human eye. A probe touches the part and logs exact positions.",
+  "The software compares every point with the CAD model in seconds, and it never gets tired.",
+  "So if a hole starts to drift, the machine can be corrected before the scrap piles up."
+ ],
+ "11": [
+  "A shaft runs in a hole, sized as shown. Calculate the **minimum** and **maximum** clearance.",
+  "For the minimum clearance, take the smallest hole and the largest shaft.",
+  "Subtract them, and you get nought point nought four millimetres.",
+  "For the maximum, take the largest hole and the smallest shaft.",
+  "And that gives you nought point two millimetres."
+ ],
+ "12": [
+  "Quality assurance covers the whole journey. It runs from design and development, through manufacture, right up to how happy the customer is at the end.",
+  "Quality control is just one gate inside that journey. Control detects faults, while assurance stops them happening.",
+  "Customer feedback goes back into the design, which means each version improves on the last. The cost is time, training and paperwork."
+ ],
+ "13": [
+  "Total Quality Management goes a step further. Every employee, at every stage, is responsible for quality.",
+  "So if an operator spots a fault, they can stop the line themselves. That brings training, trust and job satisfaction.",
+  "It brings pressure as well, though, and it fails unless the managers commit too."
+ ],
+ "14": [
+  "How do you tell them apart, then? Quality control inspects the product.",
+  "Quality assurance plans the process.",
+  "T Q M changes the people.",
+  "And then there's ISO 9000, which is the international family of standards. Outside auditors certify your system, which helps you win big contracts."
+ ],
+ "15": [
+  "A tool manufacturer introduces T Q M. Explain two ways this could affect its production staff.",
+  "First, staff become responsible for checking their own work.",
+  "That makes them feel trusted, which improves their motivation.",
+  "Second, staff need training in problem solving and quality methods.",
+  "So they gain new skills, but they also spend time away from production.",
+  "Remember, two ways means two separate point-and-link pairs."
+ ],
+ "16": [
+  "Now for the big one. These are the systems that make modern factories so accurate and efficient."
+ ],
+ "17": [
+  "A production schedule books each job onto each machine. Here there's a problem, because two jobs both want the folder on Tuesday.",
+  "Shift job B by half a day, and the clash disappears. Now each machine finishes one job before it starts the next.",
+  "Scheduling software can also link to your sales data and order materials to match. It does need accurate data, though, because bad data in means a bad plan out."
+ ],
+ "18": [
+  "Logistics organises the whole supply chain, from the suppliers on the left, through the factory, and out to the customers.",
+  "Materials and products move forward along it. The aim is to get the right quantity to the right place at the right time.",
+  "Information moves the other way, back to the suppliers. And if it's wrong, the lorry will be wrong too."
+ ],
+ "19": [
+  "An industrial robot is really just a programmable arm. The tool on its wrist is called the end effector, and on this one it's a welding torch.",
+  "It puts the same weld in the same place on every car, all night, in fumes no person should breathe.",
+  "Change the tool and program, and it can do a new job. But it's expensive, and one breakdown can stop the whole line."
+ ],
+ "20": [
+  "In an A S R S, nobody walks the aisles. That means the racks can go right up to the roof.",
+  "The computer knows where every bin is. The crane drives and lifts at the same time, then brings it back.",
+  "Each bin is scanned, so stock records stay accurate. What you're taking on is a big investment, and trouble if it breaks down."
+ ],
+ "21": [
+  "An A G V is a driverless vehicle, and its job is to move parts between the stores and the machines.",
+  "It finds its way using a buried wire, magnetic tape, lasers or cameras.",
+  "If someone steps out in front of it, the sensors make it stop. That means fewer accidents, and it works round the clock."
+ ],
+ "22": [
+  "A furniture factory replaces its forklift trucks with A G Vs. Explain two benefits to the manufacturer.",
+  "First, A G Vs need no driver, and they can run day and night.",
+  "So labour costs fall, and the machines are never short of parts.",
+  "Second, their sensors detect people and obstacles.",
+  "So there are fewer collisions, fewer injuries, and fewer damaged panels."
+ ],
+ "23": [
+  "A flexible manufacturing system links C N C machines, robots and A G Vs to one computer.",
+  "The robot in the middle loads the lathe, then the mill, then inspection, and nothing has to queue.",
+  "When a new order comes in, you load a new program, swap the tool, and carry on. That makes small, varied batches affordable."
+ ],
+ "24": [
+  "If you group machines by type, your parts end up zigzagging across the factory, like the red line here, and they queue at every stop.",
+  "Modular, or cell, production puts everything that one product family needs in one place. So the route shrinks to a U.",
+  "One multi-skilled team owns the whole product, so both quality and motivation go up. The price is training, and duplicated machines."
+ ],
+ "25": [
+  "Lean manufacturing comes from Toyota. Follow one product's journey, and most of it, shown in red, adds nothing.",
+  "There are seven wastes. They're transport, inventory, motion, waiting, over-production, over-processing and defects. Just remember TIMWOOD.",
+  "Strip those wastes out, and you get the same product in a fraction of the time.",
+  "You do it with five principles, which are value, value stream, flow, pull and perfection."
+ ],
+ "26": [
+  "Traditional factories hold weeks of stock, just in case. But that's just money sitting on shelves.",
+  "With just in time, using a part sends a kanban card back, and that card pulls in the next delivery.",
+  "The result is less storage, less damage, and more cash in the business.",
+  "But all it takes is one strike or one storm, and the line stops, because there's no buffer."
+ ],
+ "27": [
+  "What does a kanban signal do?",
+  "It's B. It triggers more parts only when some are used, so demand pulls production."
+ ],
+ "28": [
+  "Let's pull an office chair apart. This maker only makes the two purple parts, the shell and the base.",
+  "The bolts are standardised, which means they come in agreed sizes. The gas lift and the castors are bought in from specialists.",
+  "They turn up tested and cheap, because the supplier makes millions of them.",
+  "So what's the downside? You depend on that supplier, and your rivals can fit the same parts."
+ ],
+ "29": [
+  "Lead time runs from the order to the delivery, and in most firms, the product spends it waiting.",
+  "Quick response manufacturing cuts the waiting everywhere, even in the office. That suits custom, low-volume products.",
+  "Flexible cells pass cards between them to control the flow of work. Zara uses quick response to get new styles into its shops within weeks."
+ ],
+ "30": [
+  "A garden furniture maker holds large stocks of timber and finished goods. It plans to change to lean manufacturing with just in time. Discuss the likely effects on the manufacturer.",
+  "First, less stock means less storage space, so costs fall.",
+  "Less money is tied up as well, so cash flow improves.",
+  "The timber isn't left to warp or rot, so there's less waste.",
+  "And kanban matches output to orders, so furniture isn't left unsold.",
+  "However, demand is seasonal, so a sudden warm spell could leave nothing to sell.",
+  "And one late timber delivery stops the line.",
+  "Staff will need training too, and that costs time at first.",
+  "So overall, it should pay off, as long as the suppliers are reliable and a small buffer covers the summer peak.",
+  "This one's levels marked, so balance both sides, and keep tying your points back to this maker."
+ ],
+ "31": [
+  "Product data management keeps everything about a product in one secure vault. That means drawings, parts lists, costs and test results.",
+  "So if you change a drawing to revision C, every department gets revision C.",
+  "Nobody cuts metal from an old drawing, which means fewer expensive mistakes."
+ ],
+ "32": [
+  "P D M looks after the product, but E R P runs the whole business. Say one order goes in at sales.",
+  "Instantly, stock drops, parts are ordered, production is booked, the invoice is raised and the van is arranged.",
+  "But it's costly and complex. Hershey rushed its system in, and ended up unable to ship its Halloween chocolate."
+ ],
+ "33": [
+  "In sequential manufacturing, each department finishes its part and then passes the work on. The trouble is, a late problem sends it all the way back.",
+  "Concurrent manufacturing overlaps those tasks instead. It's the same amount of work, but the time to market is much shorter.",
+  "One team spots problems early, while they're cheap to fix. It does need excellent communication and shared data, though."
+ ],
+ "34": [
+  "Explain **one** way concurrent manufacturing can reduce the cost of developing an electric scooter.",
+  "Production engineers work alongside the designers from the very start.",
+  "So any parts that are hard to make get spotted while they're still on screen.",
+  "And that avoids paying to rework expensive mould tools later on."
+ ],
+ "35": [
+  "Let's pull all of that together. The quantity you need picks the method.",
+  "Quality control finds faults, assurance prevents them, and T Q M gets everyone involved.",
+  "Automation gives you speed and accuracy, but it comes at a price.",
+  "Lean strips out the waste, although it does lean hard on your suppliers.",
+  "Q R M and concurrent working both buy you time.",
+  "And it's shared data that holds the whole thing together. That's topic eight done."
+ ]
+}
