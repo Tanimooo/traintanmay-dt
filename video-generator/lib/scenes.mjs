@@ -1,0 +1,21 @@
+import {esc,C} from './draw.mjs';
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const br=(o,i)=>o.b??i+1;
+const head=s=>`<div class="head"><div class="kick">${esc(s.kicker||'')}</div><h2 class="fit">${esc(s.title)}</h2></div>`;
+const pts=p=>`<div class="pts">${p.map((x,i)=>`<div class="pt b${x.tip?' tip':''}" data-box data-fx="left" data-b="${br(x,i)}"><h4>${esc(x.h)}</h4>${x.t?`<p>${md(x.t)}</p>`:''}</div>`).join('')}</div>`;
+const R={
+ title:(s,m)=>`<div class="center"><div class="bignum">${esc(s.badge)}</div><h1>${esc(s.title)}</h1><div class="rule"></div><div class="chips">${s.chips.map((c,i)=>`<div class="chip b" data-fx="pop" data-b="1+${(0.5+i*.25).toFixed(2)}">${esc(c)}</div>`).join('')}</div></div>`,
+ section:s=>`<div class="center"><div class="bignum">${esc(s.ref)}</div><h1>${esc(s.title)}</h1><div class="rule"></div>${s.sub?`<div class="sub">${esc(s.sub)}</div>`:''}</div>`,
+ diagram:s=>head(s)+`<div class="body"><div class="fig" style="width:${s.points?1130:1800}px">${s.svg}</div>${s.points?pts(s.points):''}</div>`,
+ cards:s=>{const n=s.cards.length,c=s.cols||(n<=3?n:n==4?(s.cards.some(x=>x.svg)?4:2):n<=6?3:4);return head(s)+`<div class="body"><div class="cards${n>4?' dense':''}${s.cards.some(x=>x.svg)?'':' noico'}${n<4?' few':''}" style="grid-template-columns:repeat(${c},1fr)">${s.cards.map((x,i)=>`<div class="card b" data-box data-b="${br(x,i)}">${x.svg?`<div class="ico">${x.svg}</div>`:''}<h4>${esc(x.h)}</h4><p>${md(x.t||'')}</p>${x.eg?`<div class="eg">${esc(x.eg)}</div>`:''}</div>`).join('')}</div></div>`},
+ table:s=>head(s)+`<div class="body"><table>${s.widths?`<colgroup>${s.widths.map(w=>`<col style="width:${w}%">`).join('')}</colgroup>`:''}<tr>${s.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${s.rows.map((r,i)=>{const c=r.cells||r;return `<tr class="b" data-fx="fade" data-b="${br(r,i)}">${c.map(x=>`<td>${md(x)}</td>`).join('')}</tr>`}).join('')}</table></div>`,
+ flow:s=>head(s)+`<div class="body"><div class="flow">${s.steps.map((x,i)=>`${i?`<svg class="arr b" data-b="${br(x,i)}" viewBox="0 0 34 34"><path d="M3,17H20M14,6L30,17L14,28" fill="none" stroke="${C.amber}" stroke-width="6"/></svg>`:''}<div class="step b" data-box data-fx="pop" data-b="${br(x,i)}"><i>${i+1}</i>${x.svg?`<div class="ico">${x.svg}</div>`:''}<h4>${esc(x.h)}</h4><p>${md(x.t||'')}</p></div>`).join('')}</div></div>`,
+ question:s=>{const n=s._think,two=s.model.length>5||s.two;return head({kicker:s.kicker||'Your turn',title:s.title||(s.options?'Quick check':'Exam-style question')})+`<div class="qtop b" data-box data-b="0"><div class="qtag"><span>${esc(s.command)}</span><span>${s.marks} mark${s.marks>1?'s':''}</span></div><p>${md(s.q)}</p></div>
+<div class="qarea"><div class="qlayer tlayer">${s.svg?`<div class="qfig b" data-b="0">${s.svg}</div>`:''}${s.options?`<div class="opts">${s.options.map((o,i)=>`<div class="opt b" data-box data-fx="left" data-b="1+${(.3+i*.25).toFixed(2)}"><b>${'ABCD'[i]}</b>${esc(o)}</div>`).join('')}</div>`:''}<div class="think" style="opacity:0"><div class="ps">PAUSE AND ANSWER</div><div class="ring"><svg viewBox="0 0 290 290"><circle cx="145" cy="145" r="128" fill="none" stroke="#24365a" stroke-width="18"/><circle class="rg" cx="145" cy="145" r="128" fill="none" stroke="${C.amber}" stroke-width="18" pathLength="1" stroke-dasharray="1 1" transform="rotate(-90 145 145)"/></svg>${Array.from({length:n},(_,i)=>`<div class="n" style="opacity:0">${n-i}</div>`).join('')}</div><div class="ps2">Pause the video if you need longer</div></div></div>
+<div class="qlayer ans${two?' two':''}"><div class="ansh b" data-b="2">Model answer</div><div class="anl">${s.model.map((a,i)=>`<div class="an b" data-box data-fx="left" data-b="${i+2}">${a.mark?`<span>${esc(a.mark)}</span>`:''}<p>${md(a.t)}</p></div>`).join('')}</div>${s.tip?`<div class="atip b" data-b="${s.model.length+2}">Exam tip: ${esc(s.tip)}</div>`:''}</div></div>`},
+};
+R.recap=s=>R.cards({...s,cards:s.cards});
+export function beatsOf(s){
+ if(s.type=='question')return [{say:s.say||s.q,voice:'q'},...s.model.map(a=>({say:a.say||a.t})),...(s.tip?[{say:s.tipSay||('Exam tip. '+s.tip)}]:[])];
+ return (Array.isArray(s.say)?s.say:[s.say]).map(b=>typeof b=='string'?{say:b}:b)}
+export const render=(s,m)=>{if(!R[s.type])throw Error('unknown scene type '+s.type);return R[s.type](s,m)};
