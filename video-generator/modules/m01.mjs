@@ -18,7 +18,7 @@ const cream='#E0B27A',red2='#A65A3A';
 const I={
  barrel:p('M95,18Q62,95 95,172H205Q238,95 205,18Z',C.wood,C.dark)+[122,150,178].map(x=>p(`M${x},18Q${150+(x-150)*1.35},95 ${x},172`,'none',shade(C.wood,.6),3)).join('')+[[40,87],[78,79],[120,79],[158,89]].map(([y,x])=>p(`M${x},${y-4}H${300-x}`,'none',C.steel,10)).join('')+el(150,18,55,10,shade(C.wood,1.25),{st:C.dark}),
  leg:(()=>{const q=[[0,34],[36,34],[40,20],[52,28],[62,14],[88,30],[112,17],[122,26],[132,14],[172,11],[180,20],[188,20]],y=v=>v;return p(poly(q.map(a=>[150+a[1],y(a[0])]).concat(q.slice().reverse().map(a=>[150-a[1],y(a[0])])))+'Z',red2,C.dark)+p('M138,8V30M134,76V102M144,136V166','none',shade(red2,1.4),6)})(),
- spoon:el(80,70,44,56,'#E9C9A0',{st:C.dark})+el(80,66,29,39,'#C9A274')+p('M108,104L236,176','none',C.dark,24)+p('M108,104L236,176','none','#E9C9A0',18)+r(176,24,58,58,'#E9C9A0',{r:6,st:C.dark})+r(234,40,40,42,'#D9B384',{r:4,st:C.dark}),
+ spoon:p('M96,97L236,176','none',C.dark,24)+el(80,70,44,56,'#E9C9A0',{st:C.dark})+p('M96,97L236,176','none','#E9C9A0',18)+el(80,66,29,39,'#C9A274')+r(176,24,58,58,'#E9C9A0',{r:6,st:C.dark})+r(234,40,40,42,'#D9B384',{r:4,st:C.dark}),
  car:p('M30,130Q32,96 76,92L112,54Q122,44 146,44H186Q204,44 216,58L240,92Q274,98 274,130V142H30Z','#F0DDBB',C.dark)+p('M122,88L142,60H164V88ZM174,60H192L212,88H174Z','#CDB48A')+el(86,144,25,25,'#D8BE94',{st:C.dark})+el(220,144,25,25,'#D8BE94',{st:C.dark})+p('M44,112H258','none','#CDB48A',4),
  plane:p('M22,108Q150,86 280,98L280,108Q150,128 22,118Z','#F3E6CB',C.dark)+p('M96,104L150,22H190L166,104ZM100,114L140,178H176L166,114Z','#E2CFA6',C.dark)+p('M244,98L262,50H284L278,98Z','#E2CFA6',C.dark)+el(20,113,5,34,C.steel),
  frame:[40,95,150,205,260].map(x=>r(x-9,34,18,122,cream,{st:C.dark})).join('')+r(28,18,244,20,cream,{st:C.dark})+r(28,154,244,20,cream,{st:C.dark})+r(104,86,37,16,cream,{st:C.dark})+r(159,86,37,16,cream,{st:C.dark})+el(150,60,4,6,'#8A5A2B')+el(95,120,4,6,'#8A5A2B'),
@@ -28,7 +28,7 @@ const I={
  can:cyl(150,38,44,116,'#C3CEDD')+r(106,70,88,56,C.cyan)+p('M106,70a44,15 0 0 0 88,0V126a44,15 0 0 1 -88,0Z',C.cyan)+el(150,34,30,9,'#8FA0B8')+el(156,34,10,4,C.dark),
  wire:[0,1,2,3,4,5].map(i=>el(120+i*12,95,28,70,'none',{st:i%2?'#D97742':'#B85C2C',sw:9})).join('')+p('M196,130Q230,170 276,150','none','#D97742',10)+el(278,149,6,6,'#F6B48A'),
  bucket:p('M84,58L106,174H194L216,58Z','#A9B8CC',C.dark)+el(150,58,66,17,'#5C6B82',{st:'#D5DEEA',sw:5})+p('M84,58Q150,-34 216,58','none','#D5DEEA',6)+p('M92,96Q150,114 208,96M98,130Q150,146 202,130','none','#7D8DA5',5)+p('M116,88l10,30M170,92l-8,32M140,126l12,26','none','#CFD9E6',5),
- tin:cyl(110,40,56,112,'#D5DEEA')+p('M54,72a56,19 0 0 0 112,0V122a56,19 0 0 1 -112,0Z',C.green)+[58,140].map(y=>p(`M54,${y}a56,19 0 0 0 112,0`,'none','#8FA0B8',3)).join('')+p('M196,60H270M196,60l0,20M210,150Q250,140 246,110T280,96','none','#D5DEEA',7),
+ tin:cyl(110,40,56,112,'#D5DEEA')+p('M54,72a56,19 0 0 0 112,0V122a56,19 0 0 1 -112,0Z',C.green)+[58,140].map(y=>p(`M54,${y}a56,19 0 0 0 112,0`,'none','#8FA0B8',3)).join('')+p('M192,128Q208,64 232,98T284,72','none','#D5DEEA',8),
  sign:r(48,26,204,104,C.cyan,{r:12,st:'#CFF1FF',sw:5,x:'fill-opacity=".35"'})+p('M76,112L128,44M104,118L156,50','none','#E8FAFF',8,'opacity=".7"')+p('M188,60V100M170,80H206','none','#F1F5F9',12)+r(96,130,10,46,C.steel)+r(194,130,10,46,C.steel)+el(62,40,5,5,C.dark)+el(238,40,5,5,C.dark),
  hdpe:p('M70,60Q70,44 88,42V22H118V42Q150,46 150,72V166Q150,176 140,176H80Q70,176 70,166Z',C.cyan,C.dark)+r(84,8,38,16,C.amber,{r:4})+p('M128,68V112H140V74Q138,68 128,68Z',C.bg)+p('M186,70Q186,54 200,54H246Q260,54 260,70V166Q260,176 250,176H196Q186,176 186,166Z','#7DD3FC',C.dark)+p('M212,54L217,20H229L234,54Z',C.amber),
  pet:p('M136,14H164V34Q186,54 186,82V164Q186,178 174,178H126Q114,178 114,164V82Q114,54 136,34Z','#BAE9FF',C.dark,4,'fill-opacity=".55"')+p('M114,96H186V164Q186,178 174,178H126Q114,178 114,164Z','#D97742','none',0,'opacity=".75"')+r(132,6,36,16,C.red,{r:4})+[[130,150],[146,128],[164,156],[172,120],[138,112]].map(([x,y])=>el(x,y,4,4,'#FDE9D9')).join('')+p('M126,64V88','none','#ffffff',7),
@@ -53,8 +53,9 @@ const rings=(cx,cy,R,n,c)=>el(cx,cy,R+12,R+12,'#5B3B1E',{st:C.dark})+el(cx,cy,R,
 const oak=(x,y)=>r(x-20,y-210,40,210,'#7A5230')+p(`M${x},${y-190}L${x-66},${y-270}M${x},${y-170}L${x+70},${y-260}`,'none','#7A5230',20)+[[-90,-290,72],[80,-290,76],[-50,-370,76],[50,-380,80],[0,-290,84],[0,-430,60]].map(([a,b,q],i)=>el(x+a,y+b,q,q*.86,['#2E8B57','#2A7C4E','#35A066'][i%3])).join('');
 const fir=(x,y)=>r(x-15,y-120,30,120,'#7A5230')+[[-90,150],[-190,126],[-290,98],[-380,66]].map(([b,w],i)=>p(`M${x-w},${y+b}L${x},${y+b-150}L${x+w},${y+b}Q${x},${y+b-26} ${x-w},${y+b}Z`,['#1F6B53','#24785D','#2A8768','#309673'][i],C.dark,3)).join('');
 const dTrees=svg(1800,806,panel(30,24,858,758),panel(912,24,858,758),
- B(2,g('transform="translate(240 532) scale(.9)"',oak(0,0)),T(640,72,'HARDWOOD',34,C.cyan,'',{weight:800}),rings(640,230,125,20,'#C99A66'),T(640,414,'Tight rings: dense',28)),
- B(3,g('transform="translate(1140 532) scale(.86)"',fir(0,0)),T(1530,72,'SOFTWOOD',34,C.cyan,'',{weight:800}),rings(1530,230,125,7,'#EBCB97'),T(1530,414,'Wide rings: fast growth',28)),
+ B(1,g('transform="translate(240 532) scale(.9)"',oak(0,0)),g('transform="translate(1140 532) scale(.86)"',fir(0,0))),
+ B(2,T(640,72,'HARDWOOD',34,C.cyan,'',{weight:800}),rings(640,230,125,20,'#C99A66'),T(640,414,'Tight rings: dense',28)),
+ B(3,T(1530,72,'SOFTWOOD',34,C.cyan,'',{weight:800}),rings(1530,230,125,7,'#EBCB97'),T(1530,414,'Wide rings: fast growth',28)),
  B(2,T(459,590,'Broad leaves, mostly deciduous\nSlow: 80 to 150+ years, so it costs more',30,C.ink,'',{lh:46})),
  B(3,T(1341,590,'Needles and cones, mostly evergreen\nFast: about 30 years, long cheap lengths',30,C.ink,'',{lh:46})),
  B(4,T(459,726,'Trick fact: balsa is a hardwood',32,C.amber),T(1341,726,'Trick fact: larch drops its needles',32,C.amber)));
@@ -89,7 +90,7 @@ const dCarbon=svg(1800,806,
 const lattice=(x,y,odd,c)=>range(4).map(j=>g(odd?'':`data-move="1+1.5:${j<2?58:0},0,1.6"`,range(6).map(i=>{const o=odd&&[[1,1],[3,2],[4,0],[0,3],[4,3]].some(q=>q[0]==i&&q[1]==j);return ball(x+i*58+(j%2)*29,y+j*52,o?(j%2?19:34):27,o?C.violet:c)}))).join('');
 const comp=(y,b,name,parts)=>B(b,T(30,y+42,name,28,C.ink,'',{anchor:'start'}),parts.map(([x,w,c,t,out])=>r(x,y,w,62,c,{st:C.dark})+(out?'':T(x+w/2,y+41,t,26,C.dark,'',{weight:800}))));
 const dAlloy=svg(1130,806,
- B(1,T(240,52,'Pure metal',32,C.cyan),lattice(70,120,false,C.cyan),arrow(330,340,450,340,{attr:'data-b="1+1.5"'}),T(230,390,'Rows slide easily: soft',28)),
+ B(1,T(240,52,'Pure metal',32,C.cyan),lattice(70,120,false,C.cyan),arrow(492,148,590,148,{attr:'data-b="1+1.5"'}),T(230,390,'Rows slide easily: soft',28)),
  B(2,T(840,52,'Alloy',32,C.violet),lattice(670,120,true,C.cyan),T(850,390,'Odd-sized atoms jam the rows: strong',27)),
  p('M30,436H1100','none',C.line,3),
  comp(476,3,'Stainless',[[230,600,C.steel,'Iron'],[830,170,C.amber,'Chromium'],[1000,96,C.green,'Ni']]),
@@ -109,7 +110,8 @@ const dRust=(()=>{const X=[30,615,1200],W=570;const pan=(i,t,c)=>panel(X[i],24,W
 const link2=(x,y1,y2)=>p(`M${x},${f(y1)}V${f(y2)}`,'none',C.violet,11);
 const coil=(x1,x2,y,n,R,N=70)=>range(N+1).map(k=>{const t=k/N,a=2*PI*n*t;return [x1+(x2-x1)*t+R*Math.sin(a),y+R*Math.cos(a)]});
 const wave=(x1,x2,y,n,R,N=70)=>range(N+1).map(k=>{const t=k/N;return [x1+(x2-x1)*t,y+R*Math.cos(2*PI*n*t)]});
-const bead=(a,c,m)=>{const d=poly(a),q=m?`data-morph="${m.map(([b,v])=>`${b}:${poly(v)}`).join(';')}"`:'';return p(d,'none',shade(c,.55),7,q)+p(d,'none',c,22,`stroke-dasharray="0.1 29" ${q}`)};
+const cap=a=>{const[x,y]=a.at(-1);return `M${f(x)},${f(y)}L${f(x+.1)},${f(y)}`};
+const bead=(a,c,m)=>{const d=poly(a),q=m?`data-morph="${m.map(([b,v])=>`${b}:${poly(v)}`).join(';')}"`:'';return p(d,'none',shade(c,.55),7,q)+p(d,'none',c,22,`stroke-dasharray="0.1 29" ${q}`)+p(cap(a),'none',c,22,m?`data-morph="${m.map(([b,v])=>`${b}:${cap(v)}`).join(';')}"`:'')};
 const dChains=(()=>{const X=[30,615,1200],pan=(i,t,c)=>panel(X[i],24,570,758,c)+T(X[i]+285,82,t,36,c,'',{weight:800});
  const ys=[180,260,340,420],sy=i=>Math.sin(i*.9)*16;
  return svg(1800,806,
@@ -121,9 +123,9 @@ const dChains=(()=>{const X=[30,615,1200],pan=(i,t,c)=>panel(X[i],24,570,758,c)+
  B(5,[170,285,400].map(x=>flame(X[1]+x,660,.9)),T(X[1]+285,706,'Never re-softens: it chars\nCannot be remelted',28,C.red,'',{lh:38})),
  B(6,arrow(X[2]+200,610,X[2]+80,610),arrow(X[2]+370,610,X[2]+490,610),T(X[2]+285,706,'Stretches, then the links\npull it back to shape',28,C.green,'',{lh:38})))})();
 const dRubber=(()=>{const c1=coil(330,780,130,6,40),c2=coil(330,780,310,6,40),s1=wave(110,1010,160,6,8),s2=wave(110,1010,280,6,8);
- const L=[14,35,56].map(k=>{const d=(a,b)=>`M${f(a[k][0])},${f(a[k][1])}L${f(b[k][0])},${f(b[k][1])}`;return p(d(c1,c2),'none',C.violet,12,`data-morph="2:${d(s1,s2)};3:${d(c1,c2)}"`)});
+ const L=[12,35,58].map(k=>{const d=(a,b)=>`M${f(a[k][0])},${f(a[k][1])}L${f(b[k][0])},${f(b[k][1])}`;return p(d(c1,c2),'none',C.violet,12,`data-morph="2:${d(s1,s2)};3:${d(c1,c2)}"`)});
  return svg(1130,806,F(1,L,bead(c1,C.green,[[2,s1],[3,c1]]),bead(c2,C.green,[[2,s2],[3,c2]])),
- B('1+1.5',T(555,410,'Sulfur cross-links (violet)',28,C.violet)),
+ B('3+.4',T(555,410,'Sulfur cross-links (violet)',28,C.violet)),
  g('data-b="2" data-fx="fade" data-out="3"',arrow(100,220,24,220),arrow(1030,220,1106,220)),
  p('M30,446H1100','none',C.line,3),hatch('m1-rb',C.steel),
  F(4,
@@ -149,7 +151,7 @@ const dBoards=(()=>{const X=[245,682,1118,1555],PP=X.map(x=>iso(x,226,1)),s=-105
  B(1,range(5).map(i=>g(`data-move="1+1.5:0,${i*8},1.4"`,lay(PP[0],i*28-48,20,i))),tx(0,'Plywood','Odd number of veneers,\ngrain at 90°','Strong both ways,\nresists warping','Costs more than\nother boards','skateboards, boats,\nshelving')),
  B(2,isoBox(PP[1],s,s,-30,w,w,80,'#C99A5E'),speck(PP[1],[s,s,-30,w,w,80],260,30,['#E8C891','#A8773F','#D9AE6E','#8A5F32'],3),tx(1,'Chipboard','Wood chips bonded\nwith resin','Cheap, flat,\nuses waste wood','Edges crumble,\nswells if damp','faced worktops,\nflat-pack carcasses')),
  B(3,isoBox(PP[2],s,s,-30,w,w,80,'#B98E5F'),speck(PP[2],[s,s,-30,w,w,80],320,6,['#CFA878','#9C754A'],5),tx(2,'MDF','Fine fibres + urea\nformaldehyde, pressed','Smooth, no grain,\npaints well','Swells if wet,\nharmful dust','painted furniture,\nmodel bases')),
- B(4,isoBox(PP[3],s,s,-10,w,w,16,'#7B5230'),speck(PP[3],[s,s,-10,w,w,16],150,6,['#8F6440','#6A4526'],9),p(poly([PP[3](s,s+w,-22),PP[3](s+w,s+w,-22),PP[3](s+w,s,-22)]),'none','#A97B50',6,'stroke-dasharray="3 9"'),tx(3,'Hardboard','Compressed fibres,\nthin sheet','Very cheap, one\nsmooth face','Weak, and\nswells if wet','cabinet backs,\ndrawer bottoms')))})();
+ B(4,isoBox(PP[3],s,s,-10,w,w,16,'#7B5230'),speck(PP[3],[s,s,-10,w,w,16],150,6,['#8F6440','#6A4526'],9),p(poly([PP[3](s,s+w,-14),PP[3](s+w,s+w,-14),PP[3](s+w,s,-14)]),'none','#A97B50',6,'stroke-dasharray="3 9"'),tx(3,'Hardboard','Compressed fibres,\nthin sheet','Very cheap, one\nsmooth face','Weak, and\nswells if wet','cabinet backs,\ndrawer bottoms')))})();
 // ---------- 1.5 ----------
 const gx=v=>380+(v-40)*4.1;
 const dPapers=svg(1800,806,F(1,range(5).map(i=>p(`M${gx(40+i*50)},64V716`,'none','#24365A',3)+T(gx(40+i*50),762,40+i*50,28,C.mute)),T(1450,762,'grams per square metre (gsm)',28,C.mute)),
@@ -187,13 +189,13 @@ const dWeave=(()=>{const W=420,X=range(4).map(i=>24+i*(W+24)),q=rng(21);
 const dPTFE=(()=>{const bl=[0,150,300,450,600,750,900];return svg(1130,806,
  F(1,r(40,250,1050,60,C.violet,{x:'opacity=".55"'}),r(40,440,1050,60,'#64748B',{x:'opacity=".6"'}),bl.map((x,i)=>p(`M${60+x},322H${165+x}q12,26 0,52t0,54H${60+x}q-12,-26 0,-52t0,-54Z`,'#F8FAFC',C.dark)),T(265,290,'outer fabric',26,C.ink,'',{weight:700}),T(265,480,'inner lining',26,C.ink,'',{weight:700}),label(700,350,850,590,'PTFE membrane',{side:'b',size:28,attr:'data-out="3"'}),r(40,716,1050,64,'#C98F6B',{r:10}),T(565,758,'warm skin',28,C.dark,'',{weight:800})),
  F(2,T(200,56,'Rain: droplets far too big',28,C.cyan,'',{anchor:'middle'}),[130,420,710,980].map((x,i)=>g(`data-move="2+${.4+i*.15}:0,${110-i%2*20},.9;2+${1.6+i*.15}:${i%2?40:-40},60,.7"`,drop(x,118,2.1)))),
- F(3,range(18).map(i=>g(`data-move="3+${(.3+(i%6)*.25).toFixed(2)}:${(i%3-1)*8},${-404-(i%4)*22-Math.floor(i/6)*26},3.4"`,el(190+(i%6)*150,560+Math.floor(i/6)*30,8,8,C.amber))),T(565,690,'Sweat vapour: tiny molecules slip through the pores',28,C.amber)),
+ F(3,range(18).map(i=>{const k=i%6,j=Math.floor(i/6),d=.3+k*.2;return g(`data-move="3+${d.toFixed(2)}:0,${-360-j*12},2.4;3+${(d+2.4).toFixed(2)}:${[0,0,36,-36,0,0][k]+(j-1)*(k%2?-20:20)},${-446+j*8+(k%2)*10},1"`,el(190+k*150,560+j*30,8,8,C.amber))}),T(565,690,'Sweat vapour: tiny molecules slip through the pores',28,C.amber)),
  T(960,56,'not to scale',24,C.mute))})();
 const dFlame=svg(1130,806,
- B(1,T(280,64,'Untreated cotton',32,C.red),r(130,110,300,500,'#E8DCC4',{r:6,st:C.dark}),range(9).map(i=>p(`M130,${160+i*50}H430`,'none','#CDBE9E',3))),
+ B(1,T(280,64,'Untreated cotton',32,C.red),r(130,110,300,500,'#E8DCC4',{r:6,st:C.dark}),range(9).map(i=>p(`M134,${160+i*50}H426`,'none','#CDBE9E',3))),
  g('data-b="1+0.8" data-fx="fade"',g('data-scale="1+1:1.5,2.2,280,620,2.6"',flame(210,620,1.5),flame(290,620,1.9),flame(360,620,1.4))),
  F('1+2.4',T(280,744,'Catches, and flame climbs',28)),
- B(2,T(850,64,'Flame resistant finish',32,C.green),r(700,110,300,500,'#E8DCC4',{r:6,st:C.dark}),range(9).map(i=>p(`M700,${160+i*50}H1000`,'none','#CDBE9E',3)),g('data-out="2+3.5"',flame(850,690,1.3))),
+ B(2,T(850,64,'Flame resistant finish',32,C.green),r(700,110,300,500,'#E8DCC4',{r:6,st:C.dark}),range(9).map(i=>p(`M704,${160+i*50}H996`,'none','#CDBE9E',3)),g('data-out="2+3.5"',flame(850,690,1.3))),
  g('data-b="2+1.5" data-fx="fade"',p('M720,610V540Q760,470 850,476Q940,470 980,540V610Z','#1F2937','#64748B',4),T(850,560,'char barrier',26,C.ink)),
  F('2+2',T(850,744,'Chars, then goes out by itself',28)),
  F(3,p('M690,100H1010V620H690Z','none',C.green,7,'stroke-dasharray="18 12"')));
@@ -216,7 +218,7 @@ const dQTC=(()=>{const top=230,bot=490,h=bot-top,sq=110;const P=[];for(let j=0;j
  F(1,g(`data-scale="2:1,${f(100*(h-sq)/h)/100},0,${bot},1.6"`,r(60,top,440,h,'#7C5CC4',{x:'opacity=".55"'})),P.map(([x,y])=>g(`data-move="2:0,${mv(y)},1.6"`,star(x,y,27))),r(60,bot,440,26,'#D97742'),g(`data-move="2:0,${sq},1.6"`,r(60,top-26,440,26,'#D97742')),
   `<path d="M500,${top-13}H610V330" fill="none" stroke="#D97742" stroke-width="7" data-morph="2:M500,${top-13+sq}H610V330"/>`,p(`M610,410V446M610,466V${bot+13}H500`,'none','#D97742',7),p('M580,446H640','none',C.ink,7),p('M594,464H626','none',C.ink,12)),
  F(1,`<circle cx="610" cy="370" r="40" fill="#24365A" stroke="${C.steel}" stroke-width="5" data-fill="3:#FDE047"/>`,p('M590,378l10,-20l10,20l10,-20l10,20','none',C.steel,4),label(96,470,110,590,'Nickel particles in an elastomer',{side:'r'}),T(280,64,'Relaxed: insulator',30,C.red,'data-out="2"')),
- F(2,arrow(280,90,280,250,{w:14,head:34}),T(280,64,'Squeezed: conductor',30,C.green)),
+ F(2,g('data-move="2:0,110,1.6"',arrow(280,90,280,196,{w:14,head:34})),T(280,64,'Squeezed: conductor',30,C.green)),
  g('data-b="3" data-fx="draw"',p(poly([[188,350],[138,400],[188,436],[216,460],[188,488]].map(([x,y])=>[x,y])),'none',C.amber,8)),
  F('3+0.8',T(280,672,'Electrons tunnel across the tiny gaps',28,C.amber),[-3.4,-2.75,-2.1,-1,-.4,.25].map(a=>p(`M${f(610+56*Math.cos(a))},${f(370+56*Math.sin(a))}l${f(20*Math.cos(a))},${f(20*Math.sin(a))}`,'none','#FDE047',6))),
  F(4,p('M770,190V560H1090','none',C.ink,5),T(930,604,'Force applied',26,C.mute),T(930,150,'Electrical resistance',26,C.mute)),
@@ -253,12 +255,12 @@ const dChromic=(()=>{const lens=(x)=>`<ellipse cx="${x}" cy="330" rx="125" ry="1
  g('data-b="3+1.2" data-fx="fade" data-out="4"',[1240,1310,1380].map(x=>p(`M${x},164q-20,-20 0,-34t0,-28`,'none',C.mute,7))),
  F('3+1.6',T(1341,580,'Pigment switches colour at a set temperature',28)),
  F(4,T(1341,634,'Cools: colour returns',28,C.green),T(1341,690,'baby spoons, kettles, battery testers',27,C.amber),T(1341,736,'fades with use, shows a band not a reading',27,C.red)))})();
-const dSinter=(()=>{const P=[];for(let j=0;j<4;j++)for(let i=0;i<6;i++)P.push([126+i*56+(j%2)*26,236+j*72,i,j]);const to=([x,y,i,j])=>[-(i-2.5)*4,(3-j)*28+46];
+const dSinter=(()=>{const P=[];for(let j=0;j<4;j++)for(let i=0;i<6;i++)P.push([126+i*56+(j%2)*26,317+j*62,i,j]);const to=([x,y,i,j])=>[-(i-2.5)*4,(3-j)*18];
  const pos=q=>{const[a,b]=to(q);return[q[0]+a,q[1]+b]};
  return svg(1130,806,hatch('m1-di',C.steel),r(30,170,60,360,'url(#m1-di)',{st:C.dark}),r(470,170,60,360,'url(#m1-di)',{st:C.dark}),r(30,530,500,50,'url(#m1-di)',{st:C.dark}),
  F(3,P.flatMap((a,i)=>P.slice(i+1).map(b=>{const u=pos(a),v=pos(b);return Math.hypot(u[0]-v[0],u[1]-v[1])<58?p(`M${f(u[0])},${f(u[1])}L${f(v[0])},${f(v[1])}`,'none','#F59E0B',26):''}))),
  F(1,P.map(q=>g(`data-move="2:${to(q).map(f).join()},1.4"`,ball(q[0],q[1],25,(q[2]+q[3]*2)%3?C.cyan:C.steel)))),
- F(2,g('data-move="2:0,128,1.4"',r(94,120,372,84,'#5C6B82',{st:C.dark}),r(220,40,120,84,'#5C6B82',{st:C.dark})),arrow(280,24,280,104,{w:10,head:28})),
+ F(2,g('data-move="2:0,142,1.4"',r(94,120,372,84,'#5C6B82',{st:C.dark}),r(220,40,120,84,'#5C6B82',{st:C.dark})),arrow(280,24,280,104,{w:10,head:28})),
  F(3,[90,190,370,470].map(x=>flame(x,692,1)),T(280,742,'Heat just below melting: grains fuse',27,C.amber)),
  F(1,T(280,628,'Ceramic + metal powder',28,C.cyan,'data-out="3"')),
  F(4,T(830,70,'Turbine blade at about 1000 °C',28),p('M700,590H960V520H920Q1000,300 900,130Q820,110 780,140Q850,320 740,520H700Z',C.amber,C.dark,5),p('M790,510Q890,330 830,150','none','#FDE68A',12),r(680,590,300,60,'#B45309',{st:C.dark}),T(830,706,'Still hard, still in shape',28,C.green)))})();

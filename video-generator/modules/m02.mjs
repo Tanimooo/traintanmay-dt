@@ -11,8 +11,8 @@ const ghost=(x,y,w,h,attr)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" 
 const flame=(x,y,k=1,attr='')=>g(attr,path(`M${x},${y}C${x-46*k},${y-20*k} ${x-34*k},${y-70*k} ${x-6*k},${y-104*k}C${x},${y-76*k} ${x+44*k},${y-64*k} ${x+34*k},${y-22*k}C${x+28*k},${y-4*k} ${x+12*k},${y} ${x},${y}Z`,{fill:C.amber,stroke:'#B45309'}),path(`M${x},${y-2}C${x-22*k},${y-14*k} ${x-12*k},${y-36*k} ${x},${y-56*k}C${x+6*k},${y-38*k} ${x+22*k},${y-26*k} ${x+12*k},${y-8*k}Z`,{fill:'#FDE68A',w:0}));
 // dog-bone tensile specimen, centre x, top y, total length L, half-width at the neck nw
 const bone=(cx,y,L,nw,s=1)=>{const m=y+L/2,W=52*s,w=28*s;return `M${cx-W},${y}L${cx+W},${y}L${cx+W},${y+46}C${cx+W},${y+78} ${cx+w},${y+70} ${cx+w},${y+104}L${cx+w},${m-60}C${cx+w},${m-26} ${cx+nw},${m-22} ${cx+nw},${m}C${cx+nw},${m+22} ${cx+w},${m+26} ${cx+w},${m+60}L${cx+w},${y+L-104}C${cx+w},${y+L-70} ${cx+W},${y+L-78} ${cx+W},${y+L-46}L${cx+W},${y+L}L${cx-W},${y+L}L${cx-W},${y+L-46}C${cx-W},${y+L-78} ${cx-w},${y+L-70} ${cx-w},${y+L-104}L${cx-w},${m+60}C${cx-w},${m+26} ${cx-nw},${m+22} ${cx-nw},${m}C${cx-nw},${m-22} ${cx-w},${m-26} ${cx-w},${m-60}L${cx-w},${y+104}C${cx-w},${y+70} ${cx-W},${y+78} ${cx-W},${y+46}Z`};
-const jaw=(cx,y,up)=>g('',rect(cx-120,y,240,64,'#475569',{r:8}),[...Array(7)].map((_,i)=>line(cx-102+i*34,y+10,cx-86+i*34,y+54,C.steel,4)).join(''));
-const dent=(x,y,w,h,a,d)=>`M${x},${y}L${x+w/2-a},${y}C${x+w/2-a*.7},${y+d*1.3} ${x+w/2+a*.7},${y+d*1.3} ${x+w/2+a},${y}L${x+w},${y}L${x+w},${y+h}L${x},${y+h}Z`;
+const jaw=(cx,y,up)=>g('',rect(cx-120,y,240,64,'#475569',{r:8}),[...Array(7)].map((_,i)=>line(cx-110+i*34,y+10,cx-94+i*34,y+54,C.steel,4)).join(''));
+const dent=(x,y,w,h,a,d,q=.7)=>`M${x},${y}L${x+w/2-a},${y}C${x+w/2-a*q},${y+d*1.3} ${x+w/2+a*q},${y+d*1.3} ${x+w/2+a},${y}L${x+w},${y}L${x+w},${y+h}L${x},${y+h}Z`;
 
 // ---------- 1 five forces ----------
 const X=[190,545,900,1255,1610];
@@ -22,19 +22,19 @@ const forces=svg(1800,806,hatch('m02-h1',C.steel),hatch('m02-h2',C.violet),
  // tension: steel cable
  g('data-b="1"',g('data-scale="1+1:0.86,1.22,190,340,1.6"',rect(160,220,60,240,C.steel,{r:6}),[0,1,2,3,4,5].map(i=>line(162,250+i*36,218,234+i*36,shade(C.steel,.6),4)).join('')),arrow(190,176,190,84),arrow(190,504,190,596)),nameUnder(0,1,'Tension','Crane cable: steel'),
  // compression: concrete column
- g('data-b="2"',g('data-scale="2+0.8:1.16,0.8,545,480,1.5"',rect(485,200,120,280,'#A8A29E',{r:4}),[[510,240],[570,270],[530,320],[580,360],[508,400],[560,440]].map(([x,y])=>circ(x,y,9,'#78716C',{w:0})).join('')),rect(440,480,210,26,'#475569'),arrow(545,90,545,190),arrow(545,596,545,512)),nameUnder(1,2,'Compression','Column: concrete'),
+ g('data-b="2"',g('data-scale="2+0.8:1.16,0.8,545,480,1.5"',rect(485,200,120,280,'#A8A29E',{r:4}),[[510,240],[570,270],[530,320],[580,360],[508,400],[560,440]].map(([x,y])=>circ(x,y,9,'#78716C',{w:0})).join('')),rect(440,480,210,26,'#475569'),g('data-move="2+0.8:0,56,1.5"',arrow(545,90,545,190)),arrow(545,596,545,512)),nameUnder(1,2,'Compression','Column: concrete'),
  // shear: riveted plates
  g('data-b="3"',g('data-move="3+1:-24,0,1.2"',rect(764,276,184,64,'url(#m02-h1)'),rect(872,250,56,90,'url(#m02-h2)',{r:0}),path('M856,276C856,226 944,226 944,276Z',{fill:'url(#m02-h2)'})),g('data-move="3+1:24,0,1.2"',rect(852,340,184,64,'url(#m02-h1)'),rect(872,340,56,64,'url(#m02-h2)',{r:0}),path('M856,404C856,454 944,454 944,404Z',{fill:'url(#m02-h2)'})),arrow(860,190,760,190),arrow(940,490,1040,490)),nameUnder(2,3,'Shear','Rivet: aluminium'),
  // torsion: shaft
  g('data-b="3+3"',cyl(1255,200,56,280,C.steel),[-40,-14,14,40].map((d,i)=>`<path d="M${1255+d},${212+(1-Math.abs(d)/56)*8}L${1255+d},${490+(1-Math.abs(d)/56)*8}" stroke="${C.dark}" stroke-width="4" data-morph="3+4:M${1255+[-52,-38,-6,26][i]},${212+(1-Math.abs(d)/56)*8}L${1255+[-14,14,40,52][i]},${490+(1-Math.abs(d)/56)*8}"/>`).join(''),curl(1255,166,92,24,10,170),curl(1255,560,92,24,170,10)),nameUnder(3,'3+3','Torsion','Drive shaft: steel'),
  // bending
- g('data-b="4"',path('M1455,300L1610,300L1765,300L1765,346L1610,346L1455,346Z',{fill:'none',w:0}),`<path d="M1455,300Q1610,300 1765,300L1765,344Q1610,344 1455,344Z" fill="${C.wood}" stroke="${C.dark}" stroke-width="3" data-morph="4+0.8:M1455,300Q1610,400 1765,300L1765,344Q1610,444 1455,344Z"/>`,`<polygon points="1475,350 1448,420 1502,420" fill="#475569"/><polygon points="1745,350 1718,420 1772,420" fill="#475569"/>`,arrow(1610,190,1610,284)),
+ g('data-b="4"',path('M1455,300L1610,300L1765,300L1765,346L1610,346L1455,346Z',{fill:'none',w:0}),`<path d="M1455,300Q1610,300 1765,300L1765,344Q1610,344 1455,344Z" fill="${C.wood}" stroke="${C.dark}" stroke-width="3" data-morph="4+0.8:M1455,300Q1610,400 1765,300L1765,344Q1610,444 1455,344Z"/>`,`<polygon points="1475,350 1448,420 1502,420" fill="#475569"/><polygon points="1745,350 1718,420 1772,420" fill="#475569"/>`,g('data-move="4+0.8:0,50,1.4"',arrow(1610,190,1610,284))),
  g('data-b="4+2"',text(1610,466,'Top squashed',{size:26,color:C.amber}),text(1610,502,'underside stretched',{size:26,color:C.amber})),nameUnder(4,4,'Bending','Shelf: oak'));
 
 // ---------- 2 elastic / plastic ----------
 const strip=(y,L,neck)=>`M210,${y-34}L${210+L*.35},${y-34}Q${210+L/2},${y-34+neck} ${210+L*.65},${y-34}L${210+L},${y-34}L${210+L},${y+34}L${210+L*.65},${y+34}Q${210+L/2},${y+34-neck} ${210+L*.35},${y+34}L210,${y+34}Z`;
 const elast=svg(1130,806,hatch('m02-w',C.steel),
- g('data-b="1"',text(60,70,'Elastic: springs back',{size:34,weight:800,anchor:'start',color:C.green}),rect(150,140,60,190,'url(#m02-w)',{r:0}),`<path d="${strip(235,400,0)}" fill="${C.cyan}" stroke="${C.dark}" stroke-width="3" data-morph="1+1.5:${strip(235,640,0)};1+4:${strip(235,400,0)}"/>`,g('data-move="1+1.5:240,0,1.4;1+4:0,0,1.4"',arrow(630,235,740,235)),ghost(210,185,400,100)),
+ g('data-b="1"',text(60,70,'Elastic: springs back',{size:34,weight:800,anchor:'start',color:C.green}),rect(150,140,60,190,'url(#m02-w)',{r:0}),`<path d="${strip(235,400,0)}" fill="${C.cyan}" stroke="${C.dark}" stroke-width="3" data-morph="1+1.5:${strip(235,640,0)};1+4:${strip(235,400,0)}"/>`,g('data-move="1+1.5:240,0,1.4;1+4:0,0,1.4"',arrow(630,235,740,235,{attr:'data-out="1+4"'})),ghost(210,185,400,100)),
  g('data-b="1+5" data-fx="fade"',text(410,370,'Same length as before',{size:28,color:C.green})),
  line(40,405,1090,405,C.line,2),
  g('data-b="2"',text(60,460,'Plastic: stays stretched',{size:34,weight:800,anchor:'start',color:C.amber}),rect(150,525,60,190,'url(#m02-w)',{r:0}),`<path d="${strip(620,400,0)}" fill="${C.violet}" stroke="${C.dark}" stroke-width="3" data-morph="2+1:${strip(620,730,34)};2+4:${strip(620,690,32)}"/>`,g('data-out="2+4"',g('data-move="2+1:330,0,1.4"',arrow(630,620,740,620))),ghost(210,570,400,100)),
@@ -51,7 +51,7 @@ const ss=svg(1800,806,axes(sx,sy,980,590,'Strain (how far it stretches)','Stress
  g('data-b="2+1.5"',text(330,630,'Elastic region',{size:28,anchor:'start',color:C.cyan}),text(330,668,'steep = stiff',{size:26,anchor:'start',color:C.mute}),line(322,630,190,620,C.cyan,3)),
  g('data-b="3"',circ(290,330,12,C.amber),text(270,290,'Yield point',{size:28,color:C.amber})),
  g('data-b="4"',circ(740,176,12,C.ink),text(740,140,'Ultimate tensile strength',{size:28})),
- g('data-b="5+1"',`<path d="M974,274L1006,306M1006,274L974,306" stroke="${C.red}" stroke-width="8"/>`,text(1020,352,'Fracture',{size:28,color:C.red})),
+ g('data-b="5+1"',`<path d="M974,274L1006,306M1006,274L974,306" stroke="${C.red}" stroke-width="8"/>`,text(1064,352,'Fracture',{size:28,color:C.red})),
  // tensometer
  text(1490,56,'Mild steel in a tensometer',{size:30,weight:800}),
  rect(1310,82,360,30,'#334155'),rect(1310,762,360,26,'#334155'),rect(1310,100,24,670,'#334155',{w:0}),rect(1646,100,24,670,'#334155',{w:0}),
@@ -78,7 +78,7 @@ const roll=svg(1800,806,hatch('m02-die','#CBD5E1'),
  line(900,60,900,750,C.line,3),
  g('data-b="1"',text(450,70,'Malleability: squash it',{size:36,weight:800,color:C.cyan}),
   `<path d="M60,340L330,340L374,358L376,358L376,442L374,442L330,460L60,460Z" fill="#D97706" stroke="${C.dark}" stroke-width="3" data-morph="1+1.5:M60,340L330,340L450,382L820,382L820,418L450,418L330,460L60,460Z"/>`,
-  roller(450,262,1),roller(450,538,-1),arrow(110,400,230,400,{color:C.ink}),g('data-b="1+3"',arrow(660,400,790,400,{color:C.ink,w:5,head:16})),
+  roller(450,262,-1),roller(450,538,1),arrow(110,400,230,400,{color:C.ink}),g('data-b="1+3"',arrow(660,400,790,400,{color:C.ink,w:5,head:16})),
   g('data-b="1+2"',arrow(610,250,610,350),arrow(610,550,610,450),text(720,300,'Compression',{size:28,color:C.amber}))),
  g('data-b="2"',text(450,720,'Gold, copper, aluminium: sheet, foil, pressed panels',{size:28,color:C.mute})),
  g('data-b="3"',text(1350,70,'Ductility: draw it into wire',{size:36,weight:800,color:C.cyan}),
@@ -90,11 +90,11 @@ const roll=svg(1800,806,hatch('m02-die','#CBD5E1'),
  g('data-b="4"',text(1350,720,'Copper wire, mild steel wire. Cast iron just snaps.',{size:28,color:C.mute})));
 
 // ---------- 6 hardness ----------
-const hs=(x,col,a,d,b)=>`<path d="${dent(x,400,400,190,a,2)}" fill="${col}" stroke="${C.dark}" stroke-width="3" data-morph="1+1.8:${dent(x,400,400,190,a,d)}"/>`;
+const hs=(x,col,a,d,q)=>`<path d="${dent(x,400,400,190,a,2,q)}" fill="${col}" stroke="${C.dark}" stroke-width="3" data-morph="1+1.8:${dent(x,400,400,190,a,d,q)}"/>`;
 const hard=svg(1130,806,
- g('data-b="1"',hs(100,C.steel,44,16),hs(630,'#CBD5E1',96,62),text(300,520,'Tool steel',{size:32,weight:800,color:C.dark}),text(830,550,'Aluminium',{size:32,weight:800,color:C.dark})),
- g('data-b="1" data-fx="fade"',g('data-move="1+1:0,134,1.6;2:0,0,1"',rect(270,40,60,140,'#475569'),ball(300,215,62,C.amber),arrow(400,60,400,170)),g('data-move="1+1:0,180,1.6;2:0,0,1"',rect(800,40,60,140,'#475569'),ball(830,215,62,C.amber),arrow(930,60,930,170))),
- g('data-b="2+1"',line(256,404,256,350,C.green,4),line(344,404,344,350,C.green,4),text(300,335,'Small dent: hard',{size:30,color:C.green}),line(734,404,734,350,C.red,4),line(926,404,926,350,C.red,4),arrow(830,365,736,365,{color:C.red,w:4,head:14}),arrow(830,365,924,365,{color:C.red,w:4,head:14}),text(830,325,'Wide dent: soft',{size:30,color:C.red})),
+ g('data-b="1"',hs(100,C.steel,39,14,.41),hs(630,'#CBD5E1',60,46,.73),text(300,520,'Tool steel',{size:32,weight:800,color:C.dark}),text(830,550,'Aluminium',{size:32,weight:800,color:C.dark})),
+ g('data-b="1" data-fx="fade"',g('data-move="1+1:0,136,1.6;2:0,0,1"',rect(270,40,60,140,'#475569'),ball(300,215,62,C.amber),arrow(400,60,400,170,{attr:'data-out="2"'})),g('data-move="1+1:0,168,1.6;2:0,0,1"',rect(800,40,60,140,'#475569'),ball(830,215,62,C.amber),arrow(930,60,930,170,{attr:'data-out="2"'}))),
+ g('data-b="2+1"',line(261,404,261,350,C.green,4),line(339,404,339,350,C.green,4),text(300,335,'Small dent: hard',{size:30,color:C.green}),line(770,404,770,350,C.red,4),line(890,404,890,350,C.red,4),arrow(830,365,772,365,{color:C.red,w:4,head:14}),arrow(830,365,888,365,{color:C.red,w:4,head:14}),text(830,325,'Wide dent: soft',{size:30,color:C.red})),
  g('data-b="3"',box(100,650,930,110,'Hard is NOT the same as tough\nGlass and cast iron are hard, but they shatter',{size:28,stroke:C.amber})));
 
 // ---------- 7 impact ----------
@@ -106,7 +106,7 @@ const tough=svg(1130,806,
  g('data-b="3+2.7" data-fx="fade"',curl(px,py,500,500,84,70,C.green),text(935,540,'Barely rises:',{size:28,color:C.green}),text(935,576,'energy absorbed',{size:28,color:C.green})),
  // specimen brittle
  g('data-b="1" data-fx="fade" data-out="2+0.45"',path('M540,560L580,560L580,690L540,690L540,628L552,620L540,612Z',{fill:C.red})),
- g('data-b="2+0.45" data-fx="fade" data-out="3+0.6"',path('M540,630L556,622L564,634L580,624L580,690L540,690Z',{fill:C.red}),g('data-move="2+0.5:230,30,0.7"',path('M600,560L640,560L640,616L624,626L616,614L600,622Z',{fill:C.red}))),
+ g('data-b="2+0.45" data-fx="fade" data-out="3+0.6"',path('M540,630L556,622L564,634L580,624L580,690L540,690Z',{fill:C.red}),g('data-move="2+0.5:110,-30,0.35;2+0.85:150,64,0.45"',path('M600,560L640,560L640,616L624,626L616,614L600,622Z',{fill:C.red}))),
  // specimen tough
  g('data-b="3+0.7" data-fx="fade"',`<path d="M540,560L580,560L580,640L580,690L540,690L540,628L552,620L540,612Z" fill="${C.green}" stroke="${C.dark}" stroke-width="3" data-morph="3+2.1:M604,578L634,604L582,652L580,690L540,690L540,640L556,628L562,616Z"/>`),
  `<g transform="rotate(78 ${px} ${py})">`+g(`data-rot="2:-122,${px},${py},0.9;3:0,${px},${py},0.7;3+1.6:-94,${px},${py},0.9"`,rect(px-9,py,18,410,C.steel),path(`M${px-62},${py+400}L${px+62},${py+400}L${px+62},${py+470}Q${px},${py+500} ${px-62},${py+470}Z`,{fill:C.amber}))+'</g>',circ(px,py,24,'#CBD5E1'),

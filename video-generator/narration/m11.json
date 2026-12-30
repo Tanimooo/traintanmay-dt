@@ -1,0 +1,177 @@
+{
+ "0": [
+  "This is topic eleven. It's about how a company decides what to make, what it'll cost, and how to protect it."
+ ],
+ "1": [
+  "We'll start with the market, not the product."
+ ],
+ "2": [
+  "Our example is going to be a travel mug. The first thing to look at is the industry. Is it growing?",
+  "Next comes the target market. Who's going to buy the mug, and what do they need from it?",
+  "Then there's the competition. What do rival mugs do badly?",
+  "And finally you need a price, and a forecast of your sales."
+ ],
+ "3": [
+  "Primary research is new data that you collect yourself. It fits your exact question, but it's slow to gather.",
+  "Secondary research already exists. That makes it quicker, but it may be out of date.",
+  "Digital tools can reach a specific demographic group very fast. But that's personal data, so you have to handle it within data protection law."
+ ],
+ "4": [
+  "Raw data hasn't been processed yet. Here you've got twenty separate answers, and on their own they tell you very little.",
+  "But once you collate them into percentages, a pattern appears. Half of all the users are complaining about leaks.",
+  "And that's a gap in the market. So analysed data encourages enterprise, because it lowers the risk of investing in a new product."
+ ],
+ "5": [
+  "Explain **one** advantage of using analysed data rather than raw data when planning a new product.",
+  "Your point is that analysed data shows trends and percentages.",
+  "That makes gaps in the market easier to identify.",
+  "And so the company risks less money on a product that nobody wants.",
+  "Exam tip. Add two links after your point."
+ ],
+ "6": [
+  "Innovation doesn't just happen, it has to be managed. Management asks whether the idea is viable.",
+  "Designers ask a different question, which is whether anyone actually wants it.",
+  "Then the production engineers ask whether it can be made at the right cost.",
+  "The good ideas sit where all three overlap. So bring everyone together from day one, and you'll avoid expensive changes later."
+ ],
+ "7": [
+  "Creativity needs a culture where people feel safe to speak up. So brainstorm without criticism, reward suggestions, and rotate staff around so that thinking stays fresh.",
+  "Then you prototype fast, and treat any failure as learning, not as somebody's fault.",
+  "Ideas come from market pull, where users ask for something, or from technology push, where new technology looks for a use. Kodak built a digital camera in the nineteen seventies, but protected its film sales, and rivals took the market."
+ ],
+ "8": [
+  "A feasibility study tests whether a solution is practicable. First of all, can we actually make it?",
+  "Then you look at the money. Do the costs and the price work?",
+  "After that, is there real demand for it?",
+  "You also have to ask whether it's legal.",
+  "And do we have the time, people and resources?",
+  "Only then do you decide. Stopping now is far cheaper than stopping after you've cut the tooling."
+ ],
+ "9": [
+  "A small company plans to invest in tooling for an injection moulded travel mug. Discuss the value of carrying out a **feasibility study** first.",
+  "Tooling is a large cost, so mistakes are hard to reverse.",
+  "Technical checks would confirm the wall thickness, the material and the cycle time.",
+  "Costing would show the price, and the break-even quantity.",
+  "With that evidence, banks and investors are more likely to provide funds.",
+  "Market research tests the demand for the mug against its rivals.",
+  "Legal checks help the company avoid infringing patents, or failing standards.",
+  "On the other hand, it costs money and time, so rivals may launch first.",
+  "And forecasts are only estimates, so some risk always remains.",
+  "Here's a tip. Discuss means explore several sides, always applied to this company."
+ ],
+ "10": [
+  "Okay, now for the money."
+ ],
+ "11": [
+  "A budget plans the income and the spending. It starts with what you already know, which is past sales and past costs.",
+  "A financial forecast carries that line on, using market trends and government policy. Spreadsheets let you model the best and worst cases.",
+  "Your budget should cover everything from tooling to marketing, plus a contingency for surprises."
+ ],
+ "12": [
+  "Fixed costs stay the same however many you make. Think of the tooling, or the rent.",
+  "Variable costs rise with every unit you make. Think of the materials and the packaging.",
+  "So if you make one thousand mugs, each one costs sixteen pounds. Make three thousand and it's just eight, because there are more mugs sharing the same fixed cost."
+ ],
+ "13": [
+  "Let's build this graph up. Fixed costs come first, as a flat line at twelve thousand pounds.",
+  "Now add four pounds for every mug you make, and the total cost climbs from there.",
+  "If you sell each mug at ten pounds, revenue starts from zero, but it climbs more steeply than the cost does.",
+  "The point where they cross is where you break even. Twelve thousand, divided by ten minus four, gives you two thousand mugs. Beyond that, it's profit."
+ ],
+ "14": [
+  "A desk lamp has fixed costs of eighteen thousand pounds and variable costs of seven pounds per lamp. It sells for fifteen pounds. Calculate the break-even quantity, and the profit if three thousand lamps are sold.",
+  "Start with the contribution. Fifteen minus seven leaves eight pounds from every lamp.",
+  "Then divide eighteen thousand by eight, and you break even at two thousand, two hundred and fifty lamps.",
+  "The total cost of making three thousand lamps is thirty-nine thousand pounds.",
+  "Revenue is forty-five thousand pounds, so the profit is six thousand pounds.",
+  "Exam tip. Show every line, because each stage earns a mark."
+ ],
+ "15": [
+  "Say you've got an order for two thousand mugs. You plan the staff first. A tenth of an hour each means two hundred hours, and that's five people for one forty hour week.",
+  "Next you plan the materials, and add an allowance for waste.",
+  "Then you choose the scale. Whether it's one-off, batch or mass production decides how much tooling you can justify."
+ ],
+ "16": [
+  "Three D printing doesn't need a mould, so every unit costs the same.",
+  "Injection moulding needs an expensive mould, but after that every extra unit is cheap.",
+  "Above eight hundred units, moulding wins. Quantity matters, but so do material, accuracy, finish and lead time."
+ ],
+ "17": [
+  "Two hundred brackets each need nought point three kilograms of steel, at one pound twenty per kilogram, plus ten per cent for waste. Tooling is one hundred and fifty pounds. Labour is eight hours at sixteen pounds. Add twenty-five per cent profit. What is the selling price of one bracket?",
+  "The steel comes to sixty kilograms.",
+  "Add the waste, and that's sixty-six kilograms.",
+  "At one pound twenty per kilogram, that costs seventy-nine pounds twenty.",
+  "Labour is eight hours at sixteen pounds, so one hundred and twenty-eight pounds.",
+  "Add those to the tooling, and the total is three hundred and fifty-seven pounds twenty.",
+  "Finally, add the profit and divide by two hundred, which gives you two pounds twenty-three each.",
+  "Here's a quick tip. Only round at the very end."
+ ],
+ "18": [
+  "Next, how do you protect what you've created?"
+ ],
+ "19": [
+  "A patent protects how something works. On this mug, that's the new leakproof seal.",
+  "Design rights protect how it looks, so that covers the shape and the surface pattern.",
+  "Copyright protects original artwork, drawings, text and software. Here, that means the packaging and the manual.",
+  "And a trade mark protects the brand, which could be the name, the logo or a slogan."
+ ],
+ "20": [
+  "A patent can last up to twenty years, with renewal fees. You apply for it at the Intellectual Property Office.",
+  "A registered design lasts up to twenty-five years, and you renew it every five.",
+  "Unregistered design right is free and automatic, but it's shorter, and harder to prove.",
+  "Copyright is automatic too. It usually lasts for the creator’s life, plus another seventy years.",
+  "A registered trade mark can go on for ever, provided you renew it every ten years."
+ ],
+ "21": [
+  "Why bother? Because development is expensive and copying is cheap. So keep the idea secret until you've filed it.",
+  "Filing is slow and costly, and it makes the design public, which means rivals can try to work around it.",
+  "In return, you can sell without direct copies, or license the idea for royalties, as James Dyson did in Japan.",
+  "But you have to defend it yourself. Dyson took Hoover to court, and won."
+ ],
+ "22": [
+  "A company designs a folding stool with a **new locking hinge** and a **distinctive shape**. Explain **two** forms of intellectual property protection it should use.",
+  "The first form is a patent, for the locking hinge.",
+  "That's because a patent protects how a new invention works.",
+  "The second is a registered design, for the shape of the stool.",
+  "That's because it stops rivals copying its appearance.",
+  "Exam tip. It's patent for function, and design right for form."
+ ],
+ "23": [
+  "Which form of protection applies **automatically**?",
+  "The answer is C, copyright."
+ ],
+ "24": [
+  "Finally, let's look at standards, which are agreed rules that make products safe and compatible."
+ ],
+ "25": [
+  "The British Standards Institution publishes British Standards, and it also runs the Kitemark scheme.",
+  "One level up, CEN writes European standards, which national bodies such as BSI adopt.",
+  "ISO does the same job worldwide. ISO nine thousand and one covers quality management.",
+  "So when you see a number that starts with B S, E N, ISO, you know it's recognised at all three levels."
+ ],
+ "26": [
+  "The Kitemark is voluntary. BSI tests the product independently, audits the factory, and then keeps on checking.",
+  "The CE mark is different, because it's the manufacturer’s own declaration that a product meets EU safety, health and environmental rules. Higher-risk products also need an outside body to assess them.",
+  "After Brexit, Great Britain introduced the U K C A mark, although CE is still accepted for many goods."
+ ],
+ "27": [
+  "Take the British plug standard as an example. The fuse, the cord grip and the long earth pin are all specified, so designers have to work to the standard from the very start.",
+  "Manufacturers pay for testing and audits, but in return they gain access to markets, and suffer fewer recalls.",
+  "And consumers get products they can trust, that'll fit every socket in the country."
+ ],
+ "28": [
+  "Explain **one** benefit to a **manufacturer** of having the Kitemark on its smoke alarm.",
+  "The Kitemark shows that the alarm has been independently tested.",
+  "So consumers trust it more than a rival with no mark.",
+  "And that can increase sales, and support a higher price.",
+  "Here's a tip. Check who the benefit is for."
+ ],
+ "29": [
+  "To sum up, analyse the data to find the gap.",
+  "Check that the idea is feasible before you spend.",
+  "Know the break-even formula by heart.",
+  "Match each right to the part it protects.",
+  "The Kitemark is tested, while CE is declared.",
+  "And remember three bodies, at three levels."
+ ]
+}
