@@ -42,11 +42,11 @@ const I={
 };
 const PSWSET=new Set(['ripple','wave','string','superpose','stationary','resonance','absorb','p5-2','p10-2']);
 const PSW=lab=>`<div class="psw" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3zm0 6v6m0 3v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Photosensitivity warning.</b> This ${lab?'simulation':'practical'} contains moving patterns and animation that may affect people with photosensitive epilepsy. ${lab?'Use ❚❚ to pause or ×0.25 to slow it down.':'You can read the Method tab without running the animation.'}</p></div>`;
-const NAV=[['home','Home'],['topics','Topics'],['labs','Labs'],['pags','Practicals'],['bank','Practice questions'],['mock','Practice tests'],['flash','Flashcards'],['quiz','Quiz'],['videos','Videos'],['papers','Past papers'],['sheet','Data sheet'],['progress','Progress']];
+const NAV=[['home','Home'],['topics','Topics'],['labs','Labs'],['pags','Practicals'],['bank','Practice questions'],['mock','Practice tests'],['flash','Flashcards'],['defs','Definitions'],['daily','Daily definition'],['quiz','Quiz'],['videos','Videos'],['papers','Past papers'],['sheet','Data sheet'],['progress','Progress']];
 const NAVG=[
  {k:'home',l:'Home'},
  {l:'Learn',items:[['topics','Topics','Notes, equations, key terms and spec checklist'],['labs','Labs','Interactive simulations to experiment with'],['pags','Practicals','The PAG required practicals, simulated'],['videos','Videos','Video library and real-world examples']]},
- {l:'Practise',items:[['bank','Practice questions','Browse 3,000 exam questions by topic and mark them'],['mock','Practice tests','A timed mixed test with a score at the end'],['quiz','Quiz','Quick multiple-choice checks'],['flash','Flashcards','Learn definitions and equations with spaced repetition']]},
+ {l:'Practise',items:[['bank','Practice questions','Browse 3,000 exam questions by topic and mark them'],['mock','Practice tests','A timed mixed test with a score at the end'],['quiz','Quiz','Quick multiple-choice checks'],['flash','Flashcards','Learn definitions and equations with spaced repetition'],['defs','Definitions','Look up, cover or type every key definition'],['daily','Daily definition','One definition a day, written from memory']]},
  {k:'papers',l:'Past papers'},{k:'sheet',l:'Data sheet'},{k:'progress',l:'Progress'}];
 const THEMES='<option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option><option value="blush">Blush</option>';
 const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -60,6 +60,8 @@ const NI={
  bank:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9"/><path d="M10 13h4"/>',
  mock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M10 2h4"/>',
  flash:'<rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>',
+ defs:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h5"/>',
+ daily:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 15h6"/>',
  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/>',
  exam:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',
  videos:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
@@ -94,7 +96,7 @@ $$('.navmenu a').forEach(x=>x.addEventListener('click',()=>closeMenus()));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const open=document.querySelector('.navg.open'); closeMenus(); if(open) open.querySelector('.navgb').focus(); } });
 drawer.addEventListener('click',e=>{ if(e.target===drawer||e.target.closest('a')) closeDrawer(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!drawer.hidden) closeDrawer(); });
-function markNav(){ const r=(location.hash||'#home').slice(1); const k=r.startsWith('pq-')?'bank':r.startsWith('mockr')?'mock':r.startsWith('t-')?'topics':r.startsWith('lab-')?'labs':r.startsWith('pag-')?'pags':r.startsWith('q-')?'bank':r; $$('[data-k]').forEach(a=>{ if(a.dataset.k===k) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); $$('.navgb').forEach(b=>b.classList.toggle('cur',b.dataset.keys.split(' ').includes(k))); }
+function markNav(){ const r=(location.hash||'#home').slice(1); const k=r.startsWith('pq-')?'bank':r.startsWith('mockr')?'mock':r.startsWith('t-')?'topics':r.startsWith('lab-')?'labs':r.startsWith('pag-')?'pags':r.startsWith('q-')?'bank':/^defs?-/.test(r)?'defs':r; $$('[data-k]').forEach(a=>{ if(a.dataset.k===k) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); $$('.navgb').forEach(b=>b.classList.toggle('cur',b.dataset.keys.split(' ').includes(k))); }
 
 let cleanup=null;
 const FPUN=['Powered by caffeine and conservation of energy.','No electrons were harmed in the making of this site.','Built with constant acceleration.','Running at the speed of light (in a vacuum).','100% renewable revision.'];
@@ -102,7 +104,7 @@ function route(){ if(cleanup){ try{cleanup();}catch(e){} cleanup=null; } const d
   const r=(location.hash||'#home').slice(1)||'home'; const v=$('#view'); v.innerHTML=''; v.style.animation='none'; void v.offsetWidth; v.style.animation='';
   touchDay(); markNav();
   if(r==='home') viewHome(v); else if(r==='topics') viewTopics(v); else if(r.startsWith('t-')) viewTopic(v,r.slice(2)); else if(r==='labs') viewLabs(v); else if(r.startsWith('lab-')) viewLab(v,r.slice(4));
-  else if(r==='pags') viewPags(v); else if(r.startsWith('pag-')) viewPag(v,r.slice(4)); else if(r==='flash') viewFlash(v); else if(r==='quiz') viewQuiz(v); else if(r==='exam'){ sessionStorage.setItem('tt-bankf',JSON.stringify({src:'tt'})); location.replace('#bank'); return; } else if(r.startsWith('q-')){ location.replace('#pq-w_'+r.slice(2)); return; }
+  else if(r==='pags') viewPags(v); else if(r.startsWith('pag-')) viewPag(v,r.slice(4)); else if(r==='flash') viewFlash(v); else if(/^defs?(-|$)/.test(r)&&DF) DF.route(v,r); else if(r==='daily'&&DF) DF.daily(v); else if(r==='quiz') viewQuiz(v); else if(r==='exam'){ sessionStorage.setItem('tt-bankf',JSON.stringify({src:'tt'})); location.replace('#bank'); return; } else if(r.startsWith('q-')){ location.replace('#pq-w_'+r.slice(2)); return; }
   else if(r==='bank'&&BK) BK.viewBank(v); else if(r.startsWith('pq-')&&BK) BK.viewBankQ(v,r.slice(3)); else if(r==='mock'&&BK) BK.viewMock(v); else if(r.startsWith('mockrun-')&&BK) cleanup=BK.viewMockRun(v,r.slice(8)); else if(r.startsWith('mockres-')&&BK) BK.viewMockRes(v,r.slice(8)); else if(r==='videos'||r.startsWith('videos_')) viewVideos(v,r.split('_')[1]); else if(r==='papers') viewPapers(v); else if(r==='sheet') viewSheet(v); else if(r==='progress') viewProgress(v); else if(r==='search') viewSearch(v); else viewHome(v);
   if(BK&&!r.startsWith('mockrun-')) BK.resumeBar(v); const fp=document.getElementById('fpun'); if(fp) fp.textContent=pick(FPUN);
   window.scrollTo(0,0); }
@@ -155,6 +157,7 @@ function viewHome(v){
 </g></svg><span class="sh-cta">Explore lab: Apollo 11, Artemis II, Voyager 2 and more →</span></a>
   </div></section>
   <div class="statrow" style="margin-top:16px"><div class="stat"><b>${overall()}%</b><span>course progress</span></div><div class="stat"><b>${fcDue}</b><span>flashcards due</span></div><div class="stat"><b>${quizBest==null?'–':quizBest+'%'}</b><span>best quiz score</span></div><div class="stat"><b>${streak()}</b><span>day streak</span></div></div>
+  ${DF?DF.banner():''}
   <h2 style="margin:30px 0 12px">Modules</h2><div class="grid g3">${MODS.map(m=>{ const ts=T.filter(t=>t.mod===m.n); const p=Math.round(ts.reduce((a,t)=>a+topicPct(t),0)/ts.length); return `<a class="tcard" href="#topics" data-mod="${m.n}"><span class="id">Module ${m.n} · ${esc(m.papers)}</span><h4>${esc(m.title)}</h4><div class="bar"><i style="width:${p}%"></i></div><div class="meta"><span>${ts.length} topic${ts.length===1?'':'s'}${m.as?' · in AS':''}</span><span>${p}%</span></div></a>`; }).join('')}</div>
   <h2 style="margin:30px 0 12px">Jump into a lab</h2><div class="grid fit4">${['missions','circuit','collide2d','photoelectric'].filter(id=>LABS[id]).map(labCard).join('')}</div>
   <h2 style="margin:30px 0 12px">Exam papers at a glance</h2><div class="grid fit3">${SP.papers.slice(0,3).map(p=>`<div class="card"><span class="eyebrow">${esc(p.code)} · ${esc(p.time)} · ${p.marks} marks · ${esc(p.weight)}</span><h3 style="margin:4px 0 6px">${esc(p.name)}</h3><p class="muted" style="margin:0 0 8px;font-size:.9rem">${esc(p.mods)}. ${esc(p.fmt)}</p><a class="btn btn-sm" href="#papers">See papers</a></div>`).join('')}</div>`;
@@ -225,7 +228,7 @@ function viewTopic(v,id){
   const show=k=>{ if(sub){ try{sub();}catch(e){} sub=null; } $$('[data-tab]',v).forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k)); body.innerHTML=''; const lay=$('.tp-layout',v); lay.classList.toggle('solo',k!=='notes');
     if(k==='notes'){ body.innerHTML=`<article class="notes">${t.notes}</article>`; sub=weaveLabs($('article.notes',body),t); }
     if(k==='eqs') body.innerHTML=`<p class="muted">Equations for this topic. Most are in the OCR Data, Formulae and Relationships booklet, but you must know how and when to use them.</p><div class="eqlist">${t.eqs.map(([e,m])=>`<div class="eq"><b>${e}</b><span>${esc(m)}</span></div>`).join('')}</div>`;
-    if(k==='terms') body.innerHTML=`<p class="muted">Definitions examiners expect word for word. Learn the key phrases.</p><div class="terms">${t.terms.map(([a,b])=>`<div class="term"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div>`;
+    if(k==='terms') body.innerHTML=`<p class="muted">Definitions examiners expect word for word. Learn the key phrases, then <a href="#defs-${t.id}">type them from memory</a>.</p><div class="terms">${t.terms.map(([a,b])=>`<div class="term"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div>`;
     if(k==='fc') sub=flashDeck(body,CARDS.filter(c=>c.topic===t.id));
     if(k==='mcq') sub=runQuiz(body,t.mcq.slice(),t.id);
     if(k==='exam') body.innerHTML=`<p class="muted">Exam-style questions written in the style of OCR H556/H156 papers, with full mark schemes. For the real thing, open the past paper packs tab.</p><div class="ql">${t.exam.map(qItem).join('')}</div>`;
@@ -245,6 +248,7 @@ const packTile=(p,ctx,kind)=>`<div class="pack${S.pdone[p.url]?' done':''}"><but
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-pdone]'); if(!b) return; const u=b.dataset.pdone; if(S.pdone[u]) delete S.pdone[u]; else { S.pdone[u]=Date.now(); touchDay(); } save();
   const on=!!S.pdone[u]; b.setAttribute('aria-pressed',on); b.closest('.pack').classList.toggle('done',on);
   const grid=b.closest('.packgrid'); let c=grid&&grid.previousElementSibling; while(c&&c.tagName!=='H3') c=c.previousElementSibling; const cnt=c&&c.querySelector('.pcnt'); if(cnt){ const ids=$$('[data-pdone]',grid); cnt.textContent=`${ids.filter(x=>S.pdone[x.dataset.pdone]).length}/${ids.length} done`; } });
+const DF=window.PHYSDEFS?window.PHYSDEFS({S,save,esc,$,$$,byId,T,MODS,CARDS,dueCards,packTile,SP}):null;
 const qItem=q=>{ const r=S.exam[q.id]||{}; return `<a class="qitem" href="#q-${qKey(q.id)}"><span class="qid">${esc(q.id)}</span><span class="qt"><b>${esc(q.style)}</b> · ${esc(q.stem)}</span><span class="qm">${r.got!=null?`<span class="chip good">${r.got}/${q.marks}</span>`:q.marks+' marks'}</span></a>`; };
 
 /* ---------- FLASHCARDS ---------- */
@@ -458,7 +462,7 @@ function viewProgress(v){
 }
 
 /* ---------- SEARCH ---------- */
-const IDX=[]; T.forEach(t=>{ IDX.push({k:'Topic',t:t.id+' '+t.title,s:t.short+' '+strip(t.notes),h:'#t-'+t.id}); t.terms.forEach(([a,b])=>IDX.push({k:'Definition',t:a,s:b,h:'#t-'+t.id})); t.eqs.forEach(([e,d])=>IDX.push({k:'Equation',t:strip(e),s:d+' ('+t.id+')',h:'#t-'+t.id})); t.exam.forEach(q=>IDX.push({k:'Exam question',t:q.id+' '+q.style,s:q.stem+' '+q.parts.map(p=>p.q).join(' '),h:'#q-'+qKey(q.id)})); });
+const IDX=[]; T.forEach(t=>{ IDX.push({k:'Topic',t:t.id+' '+t.title,s:t.short+' '+strip(t.notes),h:'#t-'+t.id}); t.terms.forEach(([a,b],i)=>IDX.push({k:'Definition',t:a,s:b,h:'#def-'+t.id+'-t'+i})); t.eqs.forEach(([e,d])=>IDX.push({k:'Equation',t:strip(e),s:d+' ('+t.id+')',h:'#t-'+t.id})); t.exam.forEach(q=>IDX.push({k:'Exam question',t:q.id+' '+q.style,s:q.stem+' '+q.parts.map(p=>p.q).join(' '),h:'#q-'+qKey(q.id)})); });
 Object.entries(LABS).forEach(([id,L])=>IDX.push({k:'Lab',t:L.title,s:L.desc,h:'#lab-'+id})); if(window.BANK) window.BANK.q.forEach(q=>IDX.push({k:'Exam question',t:window.BANK.packs[q.p].title+' · Q'+q.n,s:q.t.join(' '),h:'#pq-'+q.id})); (window.MEDIA||{videos:[]}).videos.forEach(x=>IDX.push({k:'Video',t:x.title,s:(x.sec||'')+' '+(x.kind||''),h:'#videos_'+x.g})); PG.list.forEach(p=>IDX.push({k:'Practical',t:'PAG '+p.pag+': '+p.title,s:p.aim+' '+p.method.join(' '),h:'#pag-'+p.id}));
 function viewSearch(v){
   v.innerHTML=`<span class="eyebrow">Search everything</span><h1>Search</h1><div class="searchbox" style="margin:12px 0 16px">${I.search}<input type="search" id="sq" placeholder="Try ‘terminal velocity’ or ‘Kirchhoff’" aria-label="Search"></div><div id="sr"></div>`;

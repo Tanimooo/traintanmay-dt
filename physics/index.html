@@ -264,6 +264,16 @@ blockquote.tip p{margin:0}
 .term{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .term b{font-family:var(--f-display);font-size:1.12rem;display:block;margin-bottom:4px;color:var(--deep)}
 .term p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.df{scroll-margin-top:90px}.df.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.df-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.df-t{display:inline-block;margin-top:8px;font-size:.82rem}
+.df-show{width:100%;min-height:44px;border:1px dashed var(--line-strong);border-radius:10px;background:var(--surface-2);color:var(--ink-2);font:inherit;font-size:.88rem;cursor:pointer}.df-show:hover{border-color:var(--brand);color:var(--ink)}.df-g{margin-top:10px}
+.dq{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;color:inherit;text-decoration:none}.dq:hover{border-color:var(--brand)}.dq-t{display:grid;gap:2px;min-width:0}.dq-t b{font-family:var(--f-display);font-size:1.25rem}.dq .btn{flex:none}
+.dq-as{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:.88rem;color:var(--ink-2);cursor:pointer}.dq-mine{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dq-l{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}.dq-l a{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:11px 16px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}.dq-l a:first-child{border-top:0}.dq-l a:hover{background:var(--surface-2)}@media (max-width:520px){.dq-l a{grid-template-columns:1fr auto}.dq-l a .muted{grid-column:1/-1;margin-bottom:-8px;font-size:.82rem}}
+.df-sec{margin-top:24px}.df-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.df-head h2{margin:0;font-size:1.3rem}.df-head .btn{flex:none;white-space:nowrap}
+.df-sheet .fold{margin-top:10px}.df-sheet ul{margin:0;padding-left:20px;font-size:.93rem}.df-sheet li{margin:6px 0}.df-r{color:var(--good)}
+.dd textarea{width:100%;box-sizing:border-box}.dd-model{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--surface-2)}.dd-model p{margin:6px 0 8px;line-height:1.6}
+.kw.ok{color:var(--good)}.kw.miss{text-decoration:underline 2px var(--bad);text-underline-offset:3px}
 /* flashcards */
 .fc-stage{perspective:1400px;max-width:680px;margin:0 auto}
 .fc{position:relative;height:280px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -583,6 +593,7 @@ details.rv .rv-s{margin-left:auto}
 <script src="data/m4.js" charset="utf-8"></script>
 <script src="data/m5.js" charset="utf-8"></script>
 <script src="data/m6.js" charset="utf-8"></script>
+<script src="data/defs.js?v=20261230a" charset="utf-8"></script>
 <script src="data/notes-m12.js?v=20261121" charset="utf-8"></script>
 <script src="data/notes-m3.js?v=20261121" charset="utf-8"></script>
 <script src="data/notes-m4.js?v=20261121" charset="utf-8"></script>
@@ -608,11 +619,12 @@ details.rv .rv-s{margin-left:auto}
 <script src="../live.js?v=20261128y" charset="utf-8"></script>
 <script src="../crop.js?v=20261220a" charset="utf-8"></script>
 <script src="../annotate.js?v=20261220a" charset="utf-8"></script><script src="../exam.js?v=20261220a" charset="utf-8"></script>
-<script src="../jump.js?v=20261205e" charset="utf-8"></script>
+<script src="../jump.js?v=20261230a" charset="utf-8"></script>
 <script src="js/bank.js" charset="utf-8"></script>
 <script src="js/math.js" charset="utf-8"></script>
 <script src="../datasheet.js?v=20261205b" charset="utf-8"></script>
-<script src="js/app.js?v=20261205f" charset="utf-8"></script>
+<script src="js/defs.js?v=20261230a" charset="utf-8"></script>
+<script src="js/app.js?v=20261230a" charset="utf-8"></script>
 
 <script src="../switcher.js?v=20261205b"></script>
 </body></html>
