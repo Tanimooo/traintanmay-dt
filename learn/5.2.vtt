@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.449 --> 00:00:02.223
+Now we need to make it fit the body.
+
+00:00:03.453 --> 00:00:05.675
+Anthropometrics is the data itself.
+
+00:00:05.675 --> 00:00:08.453
+It just means measurements of the human body.
+
+00:00:08.453 --> 00:00:13.353
+Static data is taken while the body is at rest, so stature is a good example.
+
+00:00:13.353 --> 00:00:17.893
+Dynamic data is taken in movement, like how far this arm can reach.
+
+00:00:17.893 --> 00:00:23.020
+Ergonomics is where you apply that data, to give people comfort, efficiency and safety.
+
+00:00:24.250 --> 00:00:30.040
+If you plot a body measurement for lots of people, you get a bell curve, with the average sitting in the middle.
+
+00:00:30.040 --> 00:00:34.070
+A percentile tells you the share of people who are smaller than that size.
+
+00:00:34.070 --> 00:00:38.940
+So if you design from the fifth to the ninety-fifth, you'll fit ninety per cent of users.
+
+00:00:38.940 --> 00:00:44.978
+The extremes at each end get left out, and that's because a product that fits everyone would be bulky and expensive.
+
+00:00:46.208 --> 00:00:48.925
+Which percentile you choose depends on the job.
+
+00:00:48.925 --> 00:00:54.018
+For clearance, use the ninety-fifth, because if tall people can fit through, everyone can.
+
+00:00:54.018 --> 00:00:55.654
+For reach, it's the fifth.
+
+00:00:55.654 --> 00:01:00.258
+If people with short arms can get there, then people with long arms can too.
+
+00:01:00.258 --> 00:01:05.388
+And for anything adjustable, like a seat, you want to cover the whole range, from the fifth to the ninety-fifth.
+
+00:01:06.618 --> 00:01:12.542
+A rowing machine suits users from the fifth to the ninety-fifth percentile for leg length.
+
+00:01:12.542 --> 00:01:15.407
+A gym has twelve hundred and forty members.
+
+00:01:15.407 --> 00:01:19.118
+Calculate how many are likely to fall outside this range.
+
+00:01:29.148 --> 00:01:33.788
+Five per cent below the range, plus five per cent above it, makes ten per cent.
+
+00:01:33.788 --> 00:01:37.018
+Ten per cent of the members is one hundred and twenty-four.
+
+00:01:37.018 --> 00:01:40.136
+Do show your working here, as each line can earn you a mark.
+
+00:01:41.966 --> 00:01:44.176
+So where does all this data come from?
+
+00:01:44.176 --> 00:01:47.746
+Sources include British Standards, ISO, and government surveys.
+
+00:01:47.746 --> 00:01:52.906
+You can add World Health Organization data and sizing surveys, or take your own measurements.
+
+00:01:52.906 --> 00:01:57.916
+The data then sets things like worktop heights, handle diameters and seat sizes.
+
+00:01:57.916 --> 00:02:00.152
+In clothing, it helps you predict demand.
+
+00:02:00.152 --> 00:02:03.399
+Most people sit near the middle, so you'd stock more mediums.
+
+00:02:04.629 --> 00:02:06.303
+Physical factors come first.
+
+00:02:06.303 --> 00:02:10.749
+The screen is at eye level and the back is supported, so no strain builds up.
+
+00:02:10.749 --> 00:02:12.232
+Then there's the interface.
+
+00:02:12.232 --> 00:02:17.209
+The controls are grouped, within reach, and they give feedback that you can feel, see or hear.
+
+00:02:17.209 --> 00:02:21.839
+The environment matters as well, so think about lighting, glare, noise and temperature.
+
+00:02:22.119 --> 00:02:23.993
+Cognitive is about the mind.
+
+00:02:23.993 --> 00:02:27.999
+If something's easy to understand, people make fewer mistakes.
+
+00:02:27.999 --> 00:02:34.233
+And finally there's safety and inclusion, which you test with user trials, mock-ups and digital human models.
+
+00:02:35.463 --> 00:02:40.303
+Sam Farber saw his wife, who had arthritis, struggling with a thin metal peeler.
+
+00:02:40.303 --> 00:02:45.361
+So his OXO Good Grips range of nineteen-ninety used fat, soft rubber handles.
+
+00:02:45.361 --> 00:02:46.723
+They spread the load.
+
+00:02:46.723 --> 00:02:48.699
+That's what we call inclusive design.
+
+00:02:48.699 --> 00:02:51.872
+If you solve the hardest case, it works better for everybody.
+
+00:02:53.102 --> 00:03:00.284
+Explain two ergonomic factors to consider when designing the controls of a cooker hob for older users.
+
+00:03:09.314 --> 00:03:13.194
+The first factor is position, because the controls should be at the front edge.
+
+00:03:13.194 --> 00:03:16.214
+That way, users don't have to reach over hot pans.
+
+00:03:16.214 --> 00:03:21.554
+The second is feedback, so each dial should click between large, high-contrast settings.
+
+00:03:21.554 --> 00:03:26.224
+Then users with weaker sight or grip can tell the heat level, and avoid mistakes.
+
+00:03:26.224 --> 00:03:29.946
+So that's two separate factors, and each one has its own linked reason.

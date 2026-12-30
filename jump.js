@@ -13,7 +13,7 @@
 
   /* ---------------- what can be jumped to ---------------- */
   var PAGES = {
-    dt: [['home', 'Home'], ['topics', 'All topics'], ['exam', 'Exam questions'], ['papers', 'Past papers'], ['flashcards', 'Flashcards'], ['quiz', 'Quizzes'], ['labs', 'Labs'], ['videos', 'Videos'], ['downloads', 'Downloads'], ['progress', 'Progress'], ['search', 'Search the notes']],
+    dt: [['home', 'Home'], ['learn', 'Guided learning'], ['topics', 'All topics'], ['exam', 'Exam questions'], ['papers', 'Past papers'], ['flashcards', 'Flashcards'], ['quiz', 'Quizzes'], ['labs', 'Labs'], ['videos', 'Videos'], ['downloads', 'Downloads'], ['progress', 'Progress'], ['search', 'Search the notes']],
     physics: [['home', 'Home'], ['topics', 'All topics'], ['bank', 'Practice questions'], ['mock', 'Practice tests'], ['papers', 'Past papers'], ['flash', 'Flashcards'], ['defs', 'Definitions'], ['daily', 'Daily definition'], ['quiz', 'Quiz'], ['labs', 'Labs'], ['pags', 'Practicals (PAGs)'], ['videos', 'Videos'], ['sheet', 'Data sheet'], ['progress', 'Progress']],
     chemistry: [['home', 'Home'], ['topics', 'All topics'], ['drills', 'Calculation drills'], ['rxmap', 'Reaction map'], ['spec', 'Spectroscopy practice'], ['videos', 'Videos'], ['papers', 'Past papers'], ['flash', 'Flashcards'], ['quiz', 'Quiz'], ['pags', 'Practicals (PAGs)'], ['sheet', 'Data sheet'], ['progress', 'Progress']],
     biology: [['home', 'Home'], ['topics', 'All topics'], ['memo', 'Memory gym'], ['flash', 'Flashcards'], ['defs', 'Definitions drill'], ['cloze', 'Fill the gaps'], ['order', 'Put it in order'], ['sort', 'Sort it'], ['label', 'Label diagrams'], ['blurt', 'Blurt it'], ['mnem', 'Mnemonics'], ['videos', 'Videos'], ['bank', 'Practice questions'], ['mock', 'Practice tests'], ['quiz', 'Quiz'], ['papers', 'Past papers'], ['pags', 'Practicals (PAGs)'], ['sheet', 'Formulae'], ['progress', 'Progress']],
@@ -28,6 +28,7 @@
     try {
       if (app === 'dt' && window.DATA) {
         DATA.topics.forEach(function (t) { add(t.id + ' ' + t.title, 'Topic · ' + (DATA.groups[t.group] || ''), '#t-' + t.id, 'topic'); });
+        if (window.LEARN) DATA.topics.forEach(function (t) { add('Lesson: ' + t.title, 'Guided learning · ' + t.id, '#learn-' + t.id, 'lab'); });
         var ys = {}; DATA.pp.forEach(function (q) { ys[q.year] = 1; add(q.year + ' Q' + q.q, 'Past paper question · ' + q.marks + ' marks', '#q-' + q.id.replace(/[()]/g, ''), 'question'); });
         Object.keys(ys).forEach(function (y) { add('Paper 1 · ' + y, 'Sit the whole paper', '#paper-' + y, 'paper'); });
       }
@@ -143,7 +144,7 @@
   function recent() { return (ls(RK) || []).slice(0, 8); }
   function kindOf(h) {
     if (/^#(q|pq)-/.test(h)) return 'Question'; if (/^#(paper|run|cp)-/.test(h)) return 'Paper'; if (/^#(lab|pag)-/.test(h)) return 'Lab';
-    if (/^#(t|c)-/.test(h)) return 'Topic'; if (/^#(mockrun|mockres)-/.test(h)) return 'Practice test'; return 'Page';
+    if (/^#learn-/.test(h)) return 'Guided lesson'; if (/^#(t|c)-/.test(h)) return 'Topic'; if (/^#(mockrun|mockres)-/.test(h)) return 'Practice test'; return 'Page';
   }
   function remember() {
     var h = location.hash; if (!h || h === '#home' || h === '#' || /^#(search|q-x)$/.test(h)) return;

@@ -22,6 +22,12 @@ Also needs ffmpeg and Playwright (Chromium).
 - `gate.mjs` steps through every beat of every scene and fails on overflowing, overlapping, clipped or tiny text
 - `verify.mjs` checks each finished MP4 for length, sound level, black frames and silence
 
+## Lessons on the site
+    node scripts/lessons.mjs          # needs every module rendered; about 35 minutes
+    node scripts/lessons.mjs --data   # only chapters, captions and thumbnails
+
+Cuts the module videos into one short video per topic page in `../learn/` for the D&T app's Guided learning section, and writes their chapters and question pause points to `../data/learn.js`.
+
 ## Spoken lines
 
 `narration/<module>.json` holds the words the voice says, scene by scene, where they differ from the short lines in `modules/`. The writing rules are in `narration/STYLE.md`.

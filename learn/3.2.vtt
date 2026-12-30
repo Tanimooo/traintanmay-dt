@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.075
+We'll start with measuring tools, because everything else depends on them.
+
+00:00:05.305 --> 00:00:06.873
+Precision means repeatable.
+
+00:00:06.873 --> 00:00:13.145
+These shots land close together, but nowhere near the middle, so your readings can agree and still all be wrong.
+
+00:00:13.145 --> 00:00:15.565
+Accuracy means close to the true value.
+
+00:00:15.565 --> 00:00:20.055
+Tolerance is the variation you allow, so your tool must read finer than that.
+
+00:00:21.285 --> 00:00:26.905
+A marking gauge slides down the edge, and its pin scratches a parallel line along the grain.
+
+00:00:26.905 --> 00:00:29.554
+Across the grain, a pin rips the fibres.
+
+00:00:29.554 --> 00:00:32.655
+That's why a cutting gauge uses a blade instead.
+
+00:00:32.655 --> 00:00:37.086
+A mortise gauge has two pins, so you can mark both sides in one stroke.
+
+00:00:38.316 --> 00:00:43.136
+Odd-leg callipers hook over an edge, and the other leg scribes a line parallel to it.
+
+00:00:43.136 --> 00:00:47.976
+External callipers curve inwards, so they can reach around outside diameters.
+
+00:00:47.976 --> 00:00:50.962
+Internal callipers turn out at the ends, for bores.
+
+00:00:50.962 --> 00:00:54.176
+Neither has a scale, so you transfer the size to a rule.
+
+00:00:54.176 --> 00:00:57.949
+Dividers scribe circles, and they'll also step off equal spaces.
+
+00:00:59.179 --> 00:01:01.339
+Set squares are for drawing angles.
+
+00:01:01.339 --> 00:01:04.739
+A try square marks and checks ninety degrees on wood.
+
+00:01:04.739 --> 00:01:07.596
+An engineer’s square does the same job on metal.
+
+00:01:07.596 --> 00:01:10.569
+It's made from ground steel, so it's more accurate.
+
+00:01:10.569 --> 00:01:13.309
+And a mitre square is fixed at forty-five degrees.
+
+00:01:14.539 --> 00:01:19.849
+On a vernier calliper, the lower scale is the vernier, and it slides along as the jaws open.
+
+00:01:19.849 --> 00:01:22.689
+Take the last whole mark before the vernier zero.
+
+00:01:22.689 --> 00:01:24.109
+Here that's twenty-three.
+
+00:01:24.109 --> 00:01:27.888
+Now look for the vernier line that meets a main scale line exactly.
+
+00:01:27.888 --> 00:01:28.999
+It's the eighteenth.
+
+00:01:28.999 --> 00:01:34.065
+Each line is worth nought point nought two, so eighteen of them make nought point three six.
+
+00:01:34.065 --> 00:01:36.353
+The total is twenty-three point three six.
+
+00:01:37.583 --> 00:01:41.063
+A micrometer works by closing a fine screw onto the work.
+
+00:01:41.063 --> 00:01:42.330
+Read the sleeve first.
+
+00:01:42.330 --> 00:01:46.513
+There are seven whole millimetres above the line, plus a half showing below.
+
+00:01:46.513 --> 00:01:47.570
+Then the thimble.
+
+00:01:47.570 --> 00:01:50.973
+Twenty-two meets the line, so that's nought point two two.
+
+00:01:50.973 --> 00:01:53.490
+Add them up and you get seven point seven two.
+
+00:01:53.490 --> 00:01:56.221
+The ratchet keeps the pressure the same every time.
+
+00:01:57.451 --> 00:01:59.487
+What does this micrometer read?
+
+00:01:59.487 --> 00:02:01.460
+Show each part of your working.
+
+00:02:09.490 --> 00:02:13.820
+On the sleeve, there's twelve plus the half line, which is twelve point five.
+
+00:02:13.820 --> 00:02:16.380
+The thimble shows thirty-eight hundredths.
+
+00:02:16.380 --> 00:02:20.140
+Add them together, and you get twelve point eight eight millimetres.
+
+00:02:20.140 --> 00:02:23.986
+Always check for that half line, because missing it is the classic mistake.
+
+00:02:25.816 --> 00:02:28.287
+A jig holds the work and guides the tool.
+
+00:02:28.287 --> 00:02:32.936
+The drill can only go down through the bush, so every part comes out identical.
+
+00:02:32.936 --> 00:02:35.561
+A fixture only holds and locates the work.
+
+00:02:35.561 --> 00:02:38.736
+It's the machine that decides where the cutter goes.
+
+00:02:38.736 --> 00:02:42.902
+Both need less skill from the operator, and they make parts interchangeable.
+
+00:02:44.132 --> 00:02:46.792
+What if you've got thousands of holes to check?
+
+00:02:46.792 --> 00:02:48.842
+With this gauge, the go end must fit.
+
+00:02:48.842 --> 00:02:50.492
+The no-go end must not.
+
+00:02:50.492 --> 00:02:53.242
+So you get a pass or a fail, in seconds.
+
+00:02:53.242 --> 00:02:57.062
+A densitometer shines light onto a print and measures what comes back.
+
+00:02:57.062 --> 00:02:59.914
+That tells you the density of the ink, not the paper.
+
+00:03:01.144 --> 00:03:07.078
+Explain two benefits of checking five thousand holes a day with a go, no-go gauge.
+
+00:03:16.108 --> 00:03:20.228
+Firstly, there's no scale to read, because it's only pass or fail.
+
+00:03:20.228 --> 00:03:23.438
+That means anyone can check parts quickly on the line.
+
+00:03:23.438 --> 00:03:26.848
+Secondly, it tests both tolerance limits directly.
+
+00:03:26.848 --> 00:03:29.086
+So faulty brackets never reach assembly.
