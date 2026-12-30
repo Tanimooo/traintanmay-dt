@@ -177,7 +177,7 @@ const plc=svg(1800,806,
  ST.map(([n,a,b],i)=>g(`data-b="${i+1}" data-fx="fade"`,`<rect x="${a}" y="100" width="${b-a}" height="540" fill="${[C.amber,C.green,C.cyan,C.red][i]}" opacity=".09"/>`,text((a+b)/2,82,n,{size:34,weight:800,color:[C.amber,C.green,C.cyan,C.red][i]}))).join(''),
  ST.map(([n,a,b],i)=>g(`data-b="${i+1}+0.4" data-fx="draw" data-dur="2.4"`,pth(cur(Sal,a,b),C.cyan,10),pth(cur(Pro,a,b),C.green,8))).join(''),
  ['Launch costs\nLow sales, a loss','Economies of scale\nProfit climbs','Saturated market\nTop profit, then squeezed','Outdated product\nCut prices, withdraw'].map((s,i)=>text((ST[i][1]+ST[i][2])/2,700,s,{size:28,attr:`data-b="${i+1}+1"`})).join(''),
- label(1000,Y0-Sal(1000),930,140,'Sales',{size:30,color:C.cyan,side:'l',attr:'data-b="3+1.6"'}),label(1080,Y0-Pro(1080),1130,345,'Profit',{size:30,color:C.green,attr:'data-b="3+1.6"'}));
+ label(330,Y0-Sal(330),300,455,'Sales',{size:30,color:C.cyan,side:'t',attr:'data-b="1+1.8"'}),label(400,Y0-Pro(400),505,614,'Profit',{size:30,color:C.green,side:'r',attr:'data-b="1+1.8"'}));
 const mk=.62,mx=70,my=300,mp=x=>[mx+x*.96,my-Sal(x)*mk];
 const mini=(()=>{let d='M';for(let i=0;i<=60;i++){const [x,y]=mp(170+i*25);d+=(i?' L':'')+x.toFixed(1)+','+y.toFixed(1)}return d})();
 const mid=[320,680,1060,1480].map(mp),row=(y,arr,c,off)=>arr.map((s,i)=>box(245+i*385,y,370,132,s,{size:27,stroke:c,attr:`data-b="${i+1}+${off}"`})).join('');
@@ -191,11 +191,11 @@ const impl=svg(1800,806,
  text(970,772,'Profit from mature products pays for the next launch',{size:32,weight:800,color:C.green,attr:'data-b="4+3"'}));
 const ek=x=>[60+x*.6,600-Sal(x)*1.1];
 const ep=(a,b)=>{let d='M';for(let i=0;i<=30;i++){const [x,y]=ek(a+(b-a)*i/30);d+=(i?' L':'')+x.toFixed(1)+','+y.toFixed(1)}return d};
-const [sx,sy]=ek(1180);
-const ext=svg(1130,806,axes(160,610,900,500,'Time','Sales',{size:30}),pth(ep(170,1180),C.cyan,10),
- g('data-b="1" data-fx="draw"',pth(ep(1180,1670),C.red,8)),text(985,585,'Without action',{size:27,color:C.red,attr:'data-b="1+0.6"'}),
- g('data-b="2" data-fx="draw" data-dur="2"',pth(`M${sx},${sy}C${sx+70},${sy+22} ${sx+90},${sy-60} ${sx+160},${sy-62}C${sx+215},${sy-62} ${sx+250},${sy-20} ${sx+300},${sy+50}`,C.green,11)),
- text(850,78,'Extended maturity',{size:30,color:C.green,weight:800,attr:'data-b="2+1"'}),
+const [sx,sy]=ek(1000);
+const ext=svg(1130,806,axes(160,610,900,500,'Time','Sales',{size:30}),pth(ep(170,1000),C.cyan,10),
+ g('data-b="1" data-fx="draw"',pth(ep(1000,1670),C.red,8)),text(985,585,'Without action',{size:27,color:C.red,attr:'data-b="1+0.6"'}),
+ g('data-b="2" data-fx="draw" data-dur="2"',pth(`M${sx},${sy}C${sx+70},${sy-12} ${sx+110},${sy-52} ${sx+220},${sy-52}C${sx+320},${sy-52} ${sx+365},${sy-15} ${sx+405},${sy+50}`,C.green,11)),
+ text(870,70,'Extended maturity',{size:30,color:C.green,weight:800,attr:'data-b="2+1"'}),
  label(sx,sy,640,330,'Facelift\nlaunched here',{size:28,side:'b',attr:'data-b="2"'}),
  text(565,725,'Act before sales fall, not after',{size:34,weight:800,color:C.amber,attr:'data-b="4"'}));
 

@@ -30,15 +30,16 @@ const oneOff=svg(1130,806,
  path('M206,472Q560,470 905,440L880,470Q560,502 214,502Z',C.dark,0,{f:'#E8EEF8'}),
  path('M470,402L545,318H575L610,394Z',C.dark,3,{f:'#BFE3F7'}),
  T(1,doc(70,110,170,150,'Brief',C.amber),man(330,300,1,C.amber),text(330,342,'Client',{size:28,color:C.amber}),arrow(420,230,560,290)),
- T(2,man(120,640,1.15,C.green),man(1025,640,1.15,C.green),g('data-move="2:430,-14,2;2+2.2:0,0,2"',rect(240,440,76,34,C.wood,{r:6}),rect(262,424,32,18,'#8A5A2B'))),
+ T(2,man(120,640,1.15,C.green),man(1025,640,1.15,C.green),g('data-move="2+0.4:140,-9,0.9;2+1.4:0,0,0.9;2+2.4:140,-9,0.9;2+3.4:0,0,0.9"',rect(240,380,76,34,C.wood,{r:6}),rect(262,364,32,18,'#8A5A2B'))),
  T(3,box(180,686,770,74,'All the labour is paid for by one boat',{size:32,stroke:C.amber})),
  T(1,text(800,200,'Quantity: 1',{size:44,color:C.cyan,weight:800})));
 const partA=(x,y,s=1)=>g('',rect(x,y,130*s,56*s,C.cyan),circ(x+30*s,y+28*s,10*s,C.bg),circ(x+100*s,y+28*s,10*s,C.bg));
 const partB=(x,y,s=1)=>g('',path(`M${x},${y+56*s}V${y+20*s}Q${x+65*s},${y-20*s} ${x+130*s},${y+20*s}V${y+56*s}Z`,C.dark,2,{f:C.violet}),circ(x+100*s,y+32*s,10*s,C.bg));
 const batch=svg(1130,806,
  // pillar drill
- rect(110,90,44,430,'#64748B'),rect(70,515,360,36,'#475569'),rect(130,90,250,110,C.steel),text(255,155,'Drill',{size:30,color:C.dark}),
- g('data-move="1+1:0,62,0.6;1+1.8:0,0,0.6;2+0.6:0,62,0.5;2+1.3:0,0,0.5;2+2:0,62,0.5;2+2.7:0,0,0.5;3+2.6:0,62,0.5;3+3.3:0,0,0.5"',rect(302,200,36,90,C.steel),path('M320,290V352',C.ink,12)),
+ rect(110,90,44,430,'#64748B'),rect(70,515,360,36,'#475569'),
+ g('data-move="1+1:0,62,0.6;1+1.8:0,0,0.6;2+0.6:0,62,0.5;2+1.3:0,0,0.5;2+2:0,62,0.5;2+2.7:0,0,0.5;3+2.6:0,62,0.5;3+3.3:0,0,0.5"',rect(302,120,36,170,C.steel),path('M320,290V352',C.ink,12)),
+ rect(130,90,250,110,C.steel),text(255,155,'Drill',{size:30,color:C.dark}),
  rect(190,470,230,45,'#64748B'),
  g('data-out="3+0.8"',partA(220,414),path('M205,470V396H350V412',C.amber,12),path('M320,396V416',C.bg,14)),
  T('3+1.6',partB(220,414),path('M205,470V384H350V400',C.green,12)),
@@ -55,9 +56,9 @@ const prod=(s,attr)=>g(attr,isoBox(LP,70+240*s,28,50,64,54,40,C.amber));
 const line=svg(1130,806,
  [['Press',C.steel],['Weld',C.steel],['Paint',C.steel],['Test',C.green]].map(([n,c],i)=>g('',isoBox(LP,40+i*240,-140,0,125,115,165,c),label(...LP(100+i*240,-85,165),LP(100+i*240,-85,165)[0]+70,LP(100+i*240,-85,165)[1]-46,n,{size:30}))).join(''),
  isoBox(LP,0,0,0,960,110,50,'#5B6B85'),
- [-2,-1,0,1,2,3].map(s0=>{const t0=['1+0.8','2+0.4','3+0.4'],from=Math.max(0,-s0),mv=[],sl=Math.max(0,s0);let out='';
+ [-3,-2,-1,0,1,2,3].map(s0=>{const t0=['1+0.8','2+0.4','3+0.4'],from=Math.max(0,-s0),mv=[],sl=Math.max(0,s0);let out='';
   for(let n=from;n<3;n++){const c=s0+n;if(c>3)break;mv.push(`${t0[n]}:${dv(1,c==3?(3-sl)*240+150:(c+1-sl)*240,0)},1.4`);if(c==3)out=t0[n].replace(/\+.*/,m=>'+'+(+m.slice(1)+.8).toFixed(1))}
-  return prod(sl,`${from?`data-b="${from}+${from==1?2.1:1.7}" data-fx="fade" `:''}data-move="${mv.join(';')}"${out?` data-out="${out}"`:''}`)}).join(''),
+  return prod(sl,`${from?`data-b="${from}+${from==1?2.1:1.7}" data-fx="fade" `:''}${mv.length?`data-move="${mv.join(';')}"`:''}${out?` data-out="${out}"`:''}`)}).join(''),
  [0,1,2,3].map(i=>isoBox(LP,82+i*240,-26,128,34,100,20,i==3?C.green:C.steel)).join(''),
  T(3,text(50,590,'Ford Model T, time per chassis',{size:28,color:C.mute,anchor:'start'}),bar(50,614,410,56,C.red,'12 hours',{size:28}),text(50,740,'',{}),rect(50,686,51,56,C.green,{r:8}),text(116,724,'1.5 hours',{size:28,color:C.green,anchor:'start'})));
 const lanes=[['One-off',C.green,['Client brief','Design and\nmodel','Make by hand','Test the\nactual item','Fit and hand\nover']],['Batch',C.cyan,['Design and\nset quantity','Make jigs,\nmoulds','Make every\npart A, then B','Assemble\nand sample','Change over,\nnext batch']],['High volume',C.violet,['Design for\nmanufacture','Dedicated tools\nand dies','Set up and\ntrial the line','Run non-stop,\nauto checks','Pack and\ndistribute']]];
@@ -75,9 +76,9 @@ const gauge=svg(1130,806,conv(40,150,1050),text(60,60,'Finished shafts, end on: 
  // gap gauge
  g('',path('M480,310H523V470H527V640H480Z',C.dark,2,{f:C.amber}),path('M648,310H605V470H601V640H648Z',C.dark,2,{f:C.amber})),
  label(500,390,410,390,'GO gap: 50.1',{size:30}),label(500,560,410,560,'NO GO gap: 49.9',{size:30}),
- g('data-move="1+0.8:0,110,0.8;2+0.4:0,315,1.1;3:0,110,0.5;3+0.5:0,0,0.4"',disc(564,110,40,C.steel)),
+ g('data-move="1+0.8:0,140,0.8;2+0.4:0,315,1.1;3:0,140,0.5;3+0.5:0,0,0.4"',disc(564,110,40,C.steel)),
  T('2+1.6',tick(720,430,34),text(765,440,'Goes, then stops: pass',{size:28,color:C.green,anchor:'start'})),
- g('data-move="3+0.9:-348,110,0.8;3+1.7:-348,640,1.1"',disc(912,110,34,C.red)),
+ g('data-move="3+0.9:-348,140,0.8;3+1.7:-348,640,1.1"',disc(912,110,34,C.red)),
  T('3+2.6',text(765,560,'Falls through both: reject',{size:28,color:C.red,anchor:'start'}),cross(720,550,26)),
  path('M490,690V788H640V690',C.red,6),text(660,765,'Scrap',{size:28,color:C.red,anchor:'start'}));
 const MP=iso(370,300,.9);
@@ -206,12 +207,12 @@ const jit=svg(1130,806,
 const chair=svg(1130,806,
  path('M520,60V750',C.line,4,{dash:'14 12'}),
  g('data-move="1+0.4:0,-70,1.2"',path('M590,120Q640,130 632,210L610,330Q600,362 560,362H400Q380,362 380,344Q380,330 400,328H540Q566,328 572,300L584,210Z',C.dark,3,{f:C.violet})),
- g('data-move="1+0.4:0,-10,1.2"',[450,490,550,590].map(x=>g('',rect(x-10,372,20,12,C.amber,{r:2}),rect(x-5,384,10,28,C.amber,{r:1}))).join('')),
+ g('data-move="1+0.4:0,-10,1.2"',[450,490,550,590].map(x=>g('',rect(x-10,400,20,12,C.amber,{r:2}),rect(x-5,372,10,28,C.amber,{r:1}))).join('')),
  g('data-move="1+0.4:0,20,1.2"',cyl(520,440,24,110,C.cyan),rect(508,410,24,34,C.steel)),
  g('data-move="1+0.4:0,30,1.2"',path('M520,572L350,630M520,572L690,630M520,572V640M520,572L430,640M520,572L610,640',C.violet,20)),
  g('data-move="1+0.4:0,70,1.2"',[350,430,520,610,690].map((x,i)=>g('',circ(x,i==0||i==4?664:678,19,C.cyan),circ(x,i==0||i==4?664:678,6,C.dark))).join('')),
  T('1+1.6',label(620,190,730,150,'Seat shell: made\nin-house',{size:28,line:C.violet})),
- T(2,label(600,374,730,330,'M8 bolts:\nstandardised',{size:28,line:C.amber})),
+ T(2,label(594,396,730,330,'M8 bolts:\nstandardised',{size:28,line:C.amber})),
  T('2+1.8',label(544,520,730,500,'Gas lift:\nbought in',{size:28,line:C.cyan}),label(709,734,770,690,'Castors:\nbought in',{size:28,line:C.cyan})),
  T(3,box(40,300,280,110,'Tested, cheap,\nin stock',{size:30,stroke:C.green})),
  T(4,box(40,450,280,110,'Rivals can buy\nthem too',{size:30,stroke:C.red})));

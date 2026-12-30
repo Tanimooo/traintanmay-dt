@@ -23,7 +23,7 @@ const packs=svg(1130,806,
 const stool=(x,y,k)=>rect(x,y,150*k,14*k,C.wood,C.dark,4*k,2)+fil(`M${x+14*k},${y+14*k}h${14*k}l${-12*k},${136*k}h${-12*k}Z`,shade(C.wood,.75))+fil(`M${x+136*k},${y+14*k}h${-14*k}l${12*k},${136*k}h${12*k}Z`,shade(C.wood,.75))+rect(x+18*k,y+90*k,114*k,9*k,shade(C.wood,.9),C.dark,2,1);
 const ratio=svg(1800,806,ln(900,60,900,746,C.line,3),
  text(440,80,'Scale 1 : 5',{size:36,weight:800,color:C.cyan}),
- rect(80,440,240,220,'#F1F5F9',C.steel,4),stool(148,498,.7),dim(290,498,290,603,'',0,0),text(200,710,'Drawing: 90 mm',{size:30}),
+ rect(80,440,240,220,'#F1F5F9',C.steel,4),stool(148,498,.7),arrow(290,550,290,498,{color:'#334155',w:4,head:14}),arrow(290,550,290,603,{color:'#334155',w:4,head:14}),text(200,710,'Drawing: 90 mm',{size:30}),
  g('data-b="1+1.5" data-fx="fade"',arrow(345,520,445,520),text(395,490,'× 5',{size:34,weight:800,color:C.amber}),stool(490,265,2.55),dim(465,265,465,650,'',0,0),text(690,710,'Real: 450 mm',{size:32,weight:800,color:C.green})),
  g('data-b="2" data-fx="fade"',text(1350,80,'Resin : hardener = 5 : 1',{size:36,weight:800,color:C.cyan}),text(1350,130,'900 g needed',{size:30,color:C.mute})),
  [0,1,2,3,4].map(i=>g(`data-b="2+${.4+i*.2}"`,cyl(1150,560-i*74,95,62,C.cyan))).join(''),g('data-b="2+1.6"',cyl(1500,560,95,62,C.amber)),
@@ -106,14 +106,14 @@ const graphs=svg(1800,806,ln(900,60,900,746,C.line,3),text(430,80,'Pie chart: 12
  [0,10,20,30,40,50].map(m=>text(gx(m),654,m,{size:26,color:C.mute})).join(''),text(1390,696,'Minutes',{size:28,color:C.mute}),
  text(1390,752,'Falls 10 every 10 minutes: extend the line',{size:30,color:C.amber,attr:'data-b="3+1"'}));
 // ---------- coordinates ----------
-const cx=v=>170+v*6,cy=v=>680-v*5;
-const coord=svg(1130,806,rect(cx(0),cy(120),6*140,5*120,shade(C.steel,.35),C.steel,0,5),
+const cx=v=>215+v*5,cy=v=>680-v*5;
+const coord=svg(1130,806,rect(cx(0),cy(120),5*140,5*120,shade(C.steel,.35),C.steel,0,5),
  Array.from({length:6},(_,i)=>ln(cx(20+i*20),cy(0),cx(20+i*20),cy(120),C.line,2)).join(''),Array.from({length:5},(_,i)=>ln(cx(0),cy(20+i*20),cx(140),cy(20+i*20),C.line,2)).join(''),
- g('data-b="1"',`<circle cx="${cx(0)}" cy="${cy(0)}" r="16" fill="${C.amber}"/>`,arrow(cx(0),cy(0),cx(24),cy(0),{w:8}),arrow(cx(0),cy(0),cx(0),cy(29),{w:8}),text(cx(0)+10,742,'Datum (0, 0)',{size:30,weight:800,color:C.amber}),text(cx(22),732,'X',{size:30,color:C.amber}),text(cx(0)-32,cy(24),'Y',{size:30,color:C.amber})),
+ g('data-b="1"',`<circle cx="${cx(0)}" cy="${cy(0)}" r="16" fill="${C.amber}"/>`,arrow(cx(0),cy(0),cx(24),cy(0),{w:8}),arrow(cx(0),cy(0),cx(0),cy(29),{w:8}),text(cx(0)+10,742,'Datum (0, 0)',{size:30,weight:800,color:C.amber}),text(cx(27),732,'X',{size:30,color:C.amber}),text(cx(0)-32,cy(24),'Y',{size:30,color:C.amber})),
  g('data-b="2" data-fx="pop"',`<circle cx="${cx(20)}" cy="${cy(20)}" r="24" fill="${C.bg}" stroke="${C.cyan}" stroke-width="6"/>`),text(cx(20)+2,cy(20)+62,'(20, 20)',{size:30,weight:800,attr:'data-b="2"'}),
  g('data-b="2+0.8" data-fx="pop"',`<circle cx="${cx(80)}" cy="${cy(100)}" r="24" fill="${C.bg}" stroke="${C.cyan}" stroke-width="6"/>`),g('data-b="2+0.8"',rect(cx(80)+29,cy(100)-48,134,40,shade(C.steel,.35),'none',0,0)),text(cx(80)+96,cy(100)-18,'(80, 100)',{size:30,weight:800,attr:'data-b="2+0.8"'}),
  g('data-b="3" data-fx="fade"',ln(cx(20)+26,cy(20),cx(80),cy(20),C.mute,4,'stroke-dasharray="12 10"'),ln(cx(80),cy(20),cx(80),cy(100)+26,C.mute,4,'stroke-dasharray="12 10"'),text(cx(50),cy(20)+38,'60',{size:30}),text(cx(80)+36,cy(60),'80',{size:30})),
- g('data-b="3+1.2" data-fx="fade"',ln(cx(20)+15,cy(20)-19,cx(80)-15,cy(100)+19,C.green,7),rect(cx(40)-72,cy(68)-32,144,42,shade(C.steel,.35),'none',0,0),text(cx(40),cy(68),'100 mm',{size:34,weight:800,color:C.green})));
+ g('data-b="3+1.2" data-fx="fade"',ln(cx(20)+15,cy(20)-19,cx(80)-15,cy(100)+19,C.green,7),rect(cx(35)-72,cy(68)-32,144,42,shade(C.steel,.35),'none',0,0),text(cx(35),cy(68),'100 mm',{size:34,weight:800,color:C.green})));
 
 // ---------- paper 1 ----------
 const Q=[9,7,12,20,8,19,6,9,9,9,12],QC=[0,0,0,0,1,0,2,3,3,0,3].map(i=>[C.cyan,C.amber,C.violet,C.green][i]);let ac=0;
@@ -132,7 +132,7 @@ const explain=svg(1800,806,
  g('data-b="4"',rect(60,560,1680,170,'#2a1624',C.red,20,4),text(100,625,'0 marks:',{anchor:'start',size:34,weight:900,color:C.red}),text(280,625,'“It is cheap, strong and easy to use.”',{anchor:'start',size:34}),text(100,690,'Vague words, no link, and three half-ideas when one was asked for.',{anchor:'start',size:30,color:C.mute})));
 // ---------- levels ----------
 const stair=svg(1130,806,
- [['Level 1','Basic points,\nnot linked',C.steel,110],['Level 2','Some links to\nthe product',C.cyan,270],['Level 3','A range of linked\npoints, applied\nthroughout',C.green,430]].map(([a,b,c,h],i)=>{const x=60+i*335,y=700-h;return g(`data-b="${i+1}"`,fil(`M${x},${y}l34,-34h335l-34,34Z`,c),i==2?fil(`M${x+335},${y}l34,-34V${666}l-34,34Z`,shade(c,.45)):'',rect(x,y,335,h,shade(c,.55),C.dark,0,3),text(x+167,y+48,a,{size:34,weight:900}),i?text(x+167,y+100,b,{size:29}):text(x+167,y+82,'Isolated points',{size:29}))}).join(''),
+ [['Level 1','Basic points,\nnot linked',C.steel,110],['Level 2','Some links to\nthe product',C.cyan,270],['Level 3','A range of linked\npoints, applied\nthroughout',C.green,430]].map(([a,b,c,h],i)=>{const x=60+i*335,y=700-h;return g(`data-b="${i+1}"`,fil(`M${x},${y}l34,-34h335l-34,34Z`,c),fil(`M${x+335},${y}l34,-34V${666}l-34,34Z`,shade(c,.45)),rect(x,y,335,h,shade(c,.55),C.dark,0,3),text(x+167,y+48,a,{size:34,weight:900}),i?text(x+167,y+100,b,{size:29}):text(x+167,y+82,'Isolated points',{size:29}))}).join(''),
  g('data-move="2:335,-160,1.1;3:670,-320,1.1"',ball(245,505,42,C.amber)),
  text(330,100,'Depth and links\nmove you up',{size:36,weight:800,color:C.amber,attr:'data-b="3+1.5"'}),text(565,762,'6 or 9 marks: 3 levels.  12 marks: 4 levels.',{size:30,weight:700,attr:'data-b="3+1.5"'}));
 

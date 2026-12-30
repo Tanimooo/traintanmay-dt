@@ -122,16 +122,18 @@ const cost=svg(1130,806,axes(150,680,900,600,'Years of use','Total spent by the 
 const weight=(x,y,w,s,c)=>g('',rect(x,y,w,64,c,{r:10}),text(x+w/2,y+43,s,{size:28,color:C.dark,weight:700}));
 const bal=svg(1800,806,
  path('M900,180V690M740,700H1060',C.steel,22),
- g('data-rot="1+0.8:-7,900,190,1.4;2+2:5,900,190,1.6"',path('M400,190H1400',C.steel,18),path('M400,190L230,520H570ZM1400,190L1230,520H1570Z',C.line,5),path('M190,520H610M1190,520H1610',C.steel,16),
-  T(1,weight(210,448,380,'New machines, R and D',C.red),weight(240,376,320,'Staff training',C.red),weight(260,304,280,'Certification',C.red)),
-  g('data-b="2" data-fx="fade"',weight(1210,448,380,'Less energy and waste',C.green),weight(1230,376,340,'Lower landfill tax',C.green)),g('data-b="2+1.3" data-fx="fade"',weight(1250,304,300,'New customers',C.green),weight(1270,232,260,'Fewer fines',C.green))),
+ g('data-rot="1+0.8:-7,900,190,1.4;2+2:5,900,190,1.6"',path('M400,190H1400',C.steel,18),
+  g('data-rot="1+0.8:7,400,190,1.4;2+2:-5,400,190,1.6"',path('M400,190L230,520H570Z',C.line,5),path('M190,520H610',C.steel,16),
+  T(1,weight(210,448,380,'New machines, R and D',C.red),weight(240,376,320,'Staff training',C.red),weight(260,304,280,'Certification',C.red))),
+  g('data-rot="1+0.8:7,1400,190,1.4;2+2:-5,1400,190,1.6"',path('M1400,190L1230,520H1570Z',C.line,5),path('M1190,520H1610',C.steel,16),
+  g('data-b="2" data-fx="fade"',weight(1210,448,380,'Less energy and waste',C.green),weight(1230,376,340,'Lower landfill tax',C.green)),g('data-b="2+1.3" data-fx="fade"',weight(1250,304,300,'New customers',C.green),weight(1270,232,260,'Fewer fines',C.green)))),
  circ(900,190,24,C.amber),text(400,80,'Costs now',{size:36,color:C.red}),text(1400,80,'Savings later',{size:36,color:C.green}),
  T(3,box(480,726,840,68,'Costs passed on, until economies of scale cut prices',{size:28,stroke:C.amber})));
 // ---------- pillars ----------
 const pil=(x,c,n,s,out)=>g(`data-b="2" data-fx="up"`,g(out?'data-out="3+0.5"':'',rect(x,300,200,330,shade(c,.75),{r:4}),[40,80,120,160].map(d=>path(`M${x+d},316V614`,shade(c,.55),6)).join(''),rect(x-16,284,232,26,c,{r:4}),rect(x-16,622,232,26,c,{r:4}),g('data-box',rect(x-14,420,228,108,C.bg,{r:8,s:c}),text(x+100,466,n,{size:28,color:c,weight:800}),text(x+100,506,s,{size:26}))));
 const pillars=svg(1800,806,rect(120,650,900,40,C.steel,{r:4}),
  pil(170,C.green,'Environmental','Planet'),pil(470,C.cyan,'Social','People'),pil(770,C.amber,'Economic','Profit',1),
- g('data-b="2+0.8" data-fx="fade"',g('data-rot="3+0.6:14,560,280,1"',path('M130,280H1010L570,110Z',C.dark,3,{f:C.violet}),text(570,240,'Sustainability',{size:38,color:C.dark,weight:800}))),
+ g('data-b="2+0.8" data-fx="fade"',g('data-rot="3+0.6:14,686,282,1"',path('M130,280H1010L570,110Z',C.dark,3,{f:C.violet}),text(570,240,'Sustainability',{size:38,color:C.dark,weight:800}))),
  T(1,text(1400,110,'Meet our needs today…',{size:36,color:C.cyan}),man(1250,330,1.1,C.cyan),man(1350,330,1.1,C.violet),man(1450,330,.8,C.amber),man(1540,330,.6,C.green)),
  T('1+2',arrow(1400,360,1400,450,{color:C.green,w:10,head:28}),text(1400,510,'…and leave enough for theirs',{size:36,color:C.green}),man(1250,730,1.1,C.green),man(1350,730,1.1,C.green),man(1450,730,.8,C.green),man(1540,730,.6,C.green)),
  T(3,text(570,752,'Remove one and it falls',{size:34,color:C.red})));

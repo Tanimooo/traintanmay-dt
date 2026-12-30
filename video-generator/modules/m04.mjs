@@ -24,7 +24,7 @@ const cad=svg(1800,806,line(900,50,900,756,C.line,3),
  g('data-b="2"',box(400,170,360,80,'Edit: drag the hole',{stroke:C.amber,size:30}),arrow(580,258,560,390)),
  g('data-b="1"',text(450,700,'Drawings, nets, laser and vinyl profiles',{size:30,color:C.mute})),
  g('data-b="3"',text(1350,70,'3D CAD',{size:38,weight:800,color:C.cyan})),slices,
- g('data-b="3+2.6" data-fx="fade"',path(hx(165,34),{fill:C.dark,w:2}),path(pts(Q(0,180,0),Q(260,180,0),Q(260,180,50),Q(50,180,50),Q(50,180,220),Q(0,180,220))+'Z',{stroke:C.dark,w:3}),path(pts(Q(260,180,50),Q(260,0,50)),{stroke:C.dark,w:3}),path(pts(Q(50,180,220),Q(50,0,220),Q(50,0,50)),{stroke:C.dark,w:3})),
+ g('data-b="3+2.6" data-fx="fade"',path(hx(205,24),{fill:C.dark,w:2}),path(pts(Q(0,180,0),Q(260,180,0),Q(260,180,50),Q(50,180,50),Q(50,180,220),Q(0,180,220))+'Z',{stroke:C.dark,w:3}),path(pts(Q(260,180,50),Q(260,0,50)),{stroke:C.dark,w:3}),path(pts(Q(50,180,220),Q(50,0,220),Q(50,0,50)),{stroke:C.dark,w:3})),
  g('data-b="3+0.8"',arrow(...Q(-60,0,120),...Q(-60,170,120)),text(1080,380,'Extrude',{size:30,color:C.amber})),
  g('data-b="3+2.6"',text(1350,700,'One model: any view, drawings, parts list',{size:30,color:C.mute})));
 
@@ -45,7 +45,7 @@ const NX=12,x0=230,Lx=680,defl=(x,a)=>a*(x/Lx)**2*(3-x/Lx)/2;
 const heat=t=>t>.8?'#EF4444':t>.6?'#F97316':t>.42?'#FACC15':t>.24?'#4ADE80':'#38BDF8';
 const quad=(i,j,a)=>{const w=Lx/NX,xs=[i*w,(i+1)*w],h=[-60,-20,20,60];return pts([x0+xs[0],320+h[j]+defl(xs[0],a)],[x0+xs[1],320+h[j]+defl(xs[1],a)],[x0+xs[1],320+h[j+1]+defl(xs[1],a)],[x0+xs[0],320+h[j+1]+defl(xs[0],a)])+'Z'};
 const fea=svg(1130,806,hatch('m04-wall',C.steel),rect(130,150,100,520,'url(#m04-wall)',{r:0}),
- g('data-b="3" data-fx="fade"',path('M230,380L230,620L640,392Z',{fill:'#38BDF8',stroke:C.dark}),path('M230,500L440,382M230,440L340,380M300,380L300,580M400,384L400,524M500,388L500,468',{stroke:C.dark,w:2}),label(330,520,560,600,'Rib added',{color:C.green,size:30})),
+ g('data-b="3" data-fx="fade"',path('M230,370L230,620L650,386Z',{fill:'#38BDF8',stroke:C.dark}),path('M230,500L440,382M230,440L340,380M300,380L300,580M400,384L400,524M500,388L500,468',{stroke:C.dark,w:2}),label(330,520,560,600,'Rib added',{color:C.green,size:30})),
  [...Array(NX)].flatMap((_,i)=>[0,1,2].map(j=>{const t=(1-(i+.5)/NX)*(j==1?.35:1);return `<path d="${quad(i,j,0)}" fill="#38BDF8" stroke="${C.dark}" stroke-width="2" data-morph="2:${quad(i,j,130)};3+0.8:${quad(i,j,24)}" data-fill="2+0.6:${heat(t)};3+1.2:${heat(t*.38)}"/>`})).join(''),
  g('data-b="1+1" data-fx="fade"',g('data-move="2:0,120,1.4;3+0.8:0,22,1.4"',arrow(885,110,885,250,{w:9,head:28}),text(885,90,'Load',{size:32,color:C.amber}))),
  g('data-b="2+1.4" data-out="3"',label(262,270,360,190,'Red = weak point',{color:C.red,size:30})),
@@ -80,10 +80,10 @@ const router=svg(1130,806,isoBox(R,-20,-20,0,520,420,Z0,'#475569'),isoBox(R,20,2
  g('data-b="2" data-fx="fade"',cut('2+0.4',A1,A2),cut('2+1.9',A2,A3),cut('2+3.4',A3,A4),cut('2+4.9',A4,A1)),
  g('data-move="1+1:'+mv(220,0,0)+',1.2;2+0.4:0,0,1.4;2+3.4:'+mv(220,0,0)+',1.4"',
   isoBox(R,60,-40,Z0,50,20,190,'#64748B'),
+  isoBox(R,60,400,0,50,20,Z0+190,'#64748B'),
   isoBox(R,60,-40,Z0+190,50,460,50,'#94A3B8'),
   g('data-move="1+2.6:'+mv(0,180,0)+',1.2;2+1.9:0,0,1.4;2+4.9:'+mv(0,180,0)+',1.4"',g('data-move="1+4.2:0,46,0.9"',
-   path(pts([tip(110,80)[0]-5,tip(110,80)[1]-46-60],[tip(110,80)[0]+5,tip(110,80)[1]-46-60],[tip(110,80)[0]+5,tip(110,80)[1]-46],[tip(110,80)[0]-5,tip(110,80)[1]-46])+'Z',{fill:C.amber}),cyl(tip(110,80)[0],tip(110,80)[1]-236,26,130,C.cyan))),
-  isoBox(R,60,400,Z0,50,20,190,'#64748B')),
+   path(pts([tip(110,80)[0]-5,tip(110,80)[1]-46-60],[tip(110,80)[0]+5,tip(110,80)[1]-46-60],[tip(110,80)[0]+5,tip(110,80)[1]-46],[tip(110,80)[0]-5,tip(110,80)[1]-46])+'Z',{fill:C.amber}),cyl(tip(110,80)[0],tip(110,80)[1]-236,26,130,C.cyan)))),
  triad(160,640,['X','Y','Z'],['data-b="1+1"','data-b="1+2.6"','data-b="1+4.2"']),
  label(...R(480,200,15),930,690,'Vacuum bed\nholds sheet',{size:28,side:'b',attr:'data-b="2"'}));
 
@@ -93,13 +93,13 @@ const slot=x=>pts(M(0,70,120),M(x,70,120),M(x,110,120),M(0,110,120))+'Z';
 const slotIn=x=>pts(M(0,70,120),M(x,70,120),M(x,70,92),M(0,70,92))+'Z';
 const MT=([x,y])=>[140+.75*x,110+.75*y];
 const mill=svg(1130,806,'<g transform="translate(140 110) scale(.75)">',
- isoBox(M,-190,-120,-60,120,120,480,'#334155'),isoBox(M,-190,-120,420,260,240,60,'#475569'),
+ isoBox(M,-190,-120,-60,120,120,480,'#334155'),
  g('data-move="1+1:'+mv(80,0,0)+',0.9;1+2:'+mv(80,40,0)+',0.8;1+3:0,0,0.8;2+1:'+mv(-W,0,0)+',1.4"',
   isoBox(M,-120,-30,-30,520,240,40,'#64748B'),isoBox(M,-20,-10,10,280,40,70,'#1E40AF'),
   isoBox(M,0,30,10,W,120,110,C.steel),
   `<path d="${slot(1)}" fill="#1E293B" data-morph="2+1:${slot(W)}"/><path d="${slotIn(1)}" fill="#64748B" data-morph="2+1:${slotIn(W)}"/>`,
   isoBox(M,-20,150,10,280,30,70,'#1E40AF')),
- (()=>{const [a,b]=M(0,90,92);return g('data-move="1+4:0,-60,0.7;1+5:0,0,0.7"',rect(a-16,b-150,32,150,C.amber),path(`M${a-16},${b-110}L${a+16},${b-130}M${a-16},${b-70}L${a+16},${b-90}M${a-16},${b-30}L${a+16},${b-50}`,{stroke:'#92400E',w:4}),cyl(a,b-250,44,100,C.cyan),cyl(a,b-330,62,80,'#475569'))})(),
+ (()=>{const [a,b]=M(0,90,92);return g('data-move="1+4:0,-60,0.7;1+5:0,0,0.7"',rect(a-16,b-150,32,150,C.amber),path(`M${a-16},${b-110}L${a+16},${b-130}M${a-16},${b-70}L${a+16},${b-90}M${a-16},${b-30}L${a+16},${b-50}`,{stroke:'#92400E',w:4}),cyl(a,b-250,44,100,C.cyan),cyl(a,b-360,62,110,'#475569'))})(),isoBox(M,-190,-120,420,260,240,60,'#475569'),
  curl(M(0,90,92)[0],M(0,90,92)[1]-170,86,24,150,30,C.amber),'</g>',
  triad(980,560,['X','Y','Z'],['data-b="1+1"','data-b="1+2"','data-b="1+4"'],90),
  g('data-b="2+2.6"',label(...MT(M(-130,90,110)),230,300,'Slot cut to depth',{size:30,side:'t'})));
@@ -122,7 +122,7 @@ const laser=svg(1130,806,
 const vk=(x)=>x;
 const vinyl=svg(1130,806,rect(90,560,950,46,'#E7D7B5',{r:0}),text(565,650,'Backing paper: not cut',{size:30,color:'#E7D7B5'}),
  g('data-move="3+0.6:-40,-230,1.4"',g('',rect(90,506,280,54,C.violet,{r:0}))),rect(370,506,370,54,C.violet,{r:0}),g('data-move="3+0.6:40,-230,1.4"',g('',rect(740,506,300,54,C.violet,{r:0}))),
- `<rect x="362" y="506" width="386" height="54" fill="${C.violet}" data-b="0" data-out="1+2" data-fx="fade"/>`,text(555,543,'Vinyl film',{size:30,color:C.dark}),
+ [[362,'1+1.8'],[732,'2+2.4']].map(([x,o])=>`<rect x="${x}" y="507.5" width="16" height="51" fill="${C.violet}" data-b="0" data-out="${o}" data-fx="fade"/>`).join(''),text(555,543,'Vinyl film',{size:30,color:C.dark}),
  g('data-out="3"',g('data-move="1+1:0,60,0.8;2:0,0,0.5;2+0.6:370,0,1;2+1.7:370,60,0.8"',rect(310,120,120,200,'#475569'),rect(340,320,60,60,C.steel),path('M352,380H388V450L370,500L352,456Z',{fill:'#CBD5E1'}),label(420,230,500,190,'Drag knife',{size:30}))),
  g('data-b="3+1.6"',text(555,440,'Finished shape stays on the backing',{size:30,color:C.green}),arrow(555,455,555,500,{color:C.green}),text(565,240,'Waste vinyl weeded away',{size:30,color:C.mute})));
 

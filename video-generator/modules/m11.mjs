@@ -21,7 +21,7 @@ let sN=0;const slips=cols.flatMap(([n,c],j)=>Array.from({length:n},(_,i)=>{const
 /* break-even graph: fixed 12k, variable 4, price 10. x: 4000 units = 860px, y: 14px per thousand */
 const bx=u=>170+u*.215,by=v=>680-v*14;
 /* unit cost curve */
-const ux=n=>150+n*.43,uy=v=>680-v*24,cur='M'+[340,400,500,600,700,800,1000,1200,1400,1700,2000].map(n=>`${ux(n).toFixed(1)},${uy(8000/n+2).toFixed(1)}`).join('L');
+const ux=n=>150+n*.43,uy=v=>680-v*24,cur='M'+[370,400,500,600,700,800,1000,1200,1400,1700,2000].map(n=>`${ux(n).toFixed(1)},${uy(8000/n+2).toFixed(1)}`).join('L');
 const F=iso(330,560,1);
 
 export default {num:11,title:'Information handling, modelling and planning',chips:['Market research','Innovation','Feasibility','Costing','Intellectual property','Standards'],
@@ -40,7 +40,7 @@ intro:'Topic eleven: how a company decides what to make, what it will cost, and 
  g('data-b="3"',rc(1400,90,160,290,'#334155',22),rc(1412,112,136,236,'#0EA5E9',8),ln('M1430,310 V260 M1462,310 V220 M1494,310 V240 M1526,310 V170',W,14),p('M1590,235 Q1640,185 1690,235 Q1640,285 1590,235Z',W),ci(1640,235,18,C.amber),ci(1640,235,8,K),tag(1480,460,'Digital',{size:42,weight:800,color:C.amber}),tag(1480,515,'Fast, huge, targeted',{size:28,color:C.mute}),tag(1480,585,'App and web surveys\nSocial media analytics\nEye tracking',{size:31,lh:48}))),
  say:['Primary research is new data you collect yourself. It fits your exact question, but it is slow.','Secondary research already exists. It is quicker, but may be out of date.','Digital tools reach specific demographic groups fast. But personal data must be handled within data protection law.']},
 {type:'diagram',kicker:'11.1 Raw and analysed data',title:'Raw data hides the answer',svg:svg(1800,806,
- g('data-b="1"',g('data-out="3"',tag(380,70,'20 raw survey answers',{size:34,color:C.mute}))),
+ g('data-b="1"',g('data-out="2+1"',tag(380,70,'20 raw survey answers',{size:34,color:C.mute}))),
  g('data-b="2"',tag(1255,70,'Analysed: what annoys mug users?',{size:34}),ln('M915,640 H1590',C.ink,5),['Leaks','Heavy','Cools fast','Other'].map((s,i)=>tag(1005+i*165,685,s,{size:27})).join(''),['50%','25%','15%','10%'].map((s,i)=>tag(1005+i*165,740,s,{size:36,weight:800,color:cols[i][1]})).join('')),
  slips,
  g('data-b="3"',tag(330,300,'Gap in the market',{size:38,weight:800,color:C.green}),at(330,520,.95,mug),tag(330,745,'A mug that never leaks',{size:30,color:C.green}))),
@@ -150,8 +150,8 @@ intro:'Topic eleven: how a company decides what to make, what it will cost, and 
  say:['The Kitemark is voluntary. BSI tests the product independently, audits the factory, and keeps checking.','The CE mark is different. It is the manufacturer\u2019s own declaration that a product meets EU safety, health and environmental rules. Higher-risk products also need an outside body to assess them.','After Brexit, Great Britain introduced the U K C A mark, though CE is still accepted for many goods.']},
 {type:'diagram',kicker:'11.4 Implications: BS 1363',title:'How a standard shapes a product',svg:svg(1130,806,
  g('data-b="0"',p('M250,120 H550 Q590,120 596,160 L620,440 Q622,480 590,500 L470,570 H330 L210,500 Q178,480 180,440 L204,160 Q210,120 250,120Z','#E2E8F0',`stroke="${C.steel}" stroke-width="10"`),
-  rc(355,560,90,200,'#475569',14),
-  ln('M385,560 C360,480 300,470 268,425',  '#2563EB',14),ln('M415,560 C440,500 520,500 530,450','#92400E',14),ln('M400,560 V270','#16A34A',14),ln('M400,560 V270','#FACC15',5,'stroke-dasharray="14 18"'),
+  rc(355,490,90,270,'#475569',14),
+  ln('M385,496 C375,450 300,465 268,425',  '#2563EB',14),ln('M415,496 C425,460 520,495 530,450','#92400E',14),ln('M400,496 V270','#16A34A',14),ln('M400,496 V270','#FACC15',5,'stroke-dasharray="14 18"'),
   rc(370,160,60,110,'#D4A017',6),rc(238,330,60,95,'#D4A017',6),rc(500,280,60,40,'#D4A017',6),rc(500,425,60,30,'#D4A017',6)),
  g('data-b="0"',rc(508,318,44,110,'#F8FAFC',8,`stroke="${C.red}" stroke-width="5"`),rc(508,318,44,20,C.steel,4),rc(508,408,44,20,C.steel,4)),
  g('data-b="0"',rc(330,505,140,40,C.violet,8,`stroke="${K}" stroke-width="3"`)),
