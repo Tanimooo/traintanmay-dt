@@ -4,6 +4,7 @@ import {render,beatsOf} from '../lib/scenes.mjs';import {esc} from '../lib/draw.
 const H=path.resolve(import.meta.dirname,'..'),id=process.argv[2],mute=process.argv.includes('--mute');
 const m=(await import(pathToFileURL(`${H}/modules/${id}.mjs`))).default,dir=mute?`${H}/runs/${id}`:`${H}/runs/final/${id}`;
 fs.mkdirSync(dir,{recursive:true});fs.mkdirSync(`${H}/runs/tts`,{recursive:true});
+// m.flow={voice,speed}: speak each scene as whole paragraphs (max ~420 characters), not line by line
 const VO={n:{voice:'bf_emma',speed:1.1},q:{voice:'bm_george',speed:1.08}};
 const scenes=[{type:'title',badge:m.badge||`Topic ${m.num}`,title:m.title,chips:m.chips,say:m.intro},...m.scenes];
 const errs=[];const LEX=[[/\bBS ?8888\b/g,'B S eighty-eight eighty-eight'],[/\bISO ?9000\b/g,'I S O nine thousand'],[/\be\.g\./g,'for example'],[/\bi\.e\./g,'that is'],[/&/g,'and'],[/\bBauhaus\b/g,'Bauhouse'],[/\bEttore\b/g,'Ettoray'],[/\bC O S H H\b/g,'COSHH'],[/\bCAD\b/g,'cad'],[/\bCAM\b/g,'cam'],[/\bM I G\b/g,'mig'],[/\bT I G\b/g,'tig'],[/\b(?:[A-Z] ){1,5}[A-Z](?:s)?\b/g,x=>x.replace(/\bA\b/g,'eh')]];
@@ -13,20 +14,22 @@ scenes.forEach((s,i)=>beatsOf(s).forEach(b=>{if(!b.say)errs.push(`scene ${i}: em
 if(errs.length){console.error('NARRATION ERRORS\n'+errs.join('\n'));process.exit(1)}
 const jobs=[];
 for(const s of scenes){s._b=beatsOf(s).map(b=>{const v=VO[b.voice||'n'],t=say(b.say),h=createHash('sha1').update(JSON.stringify([t,v])).digest('hex').slice(0,16),out=`${H}/runs/tts/${h}.wav`;jobs.push({text:t,...v,out});return{...b,text:t,out}})}
-if(!mute){fs.writeFileSync(`${dir}/jobs.json`,JSON.stringify(jobs));execFileSync(`${H}/.venv/bin/python`,[`${H}/scripts/tts.py`,'synth',`${dir}/jobs.json`],{stdio:'inherit'})}
+if(m.flow&&!mute){const groups=[];for(const[i,s]of scenes.entries()){let g=[],n=0;s._b.forEach((b,j)=>{b.out=`${dir}/flow-${i}-${j}.wav`;if(g.length&&n+b.text.length>420){g.at(-1).pause=.3;groups.push(g);g=[];n=0}g.push(b);n+=b.text.length});g.at(-1).pause=.26;groups.push(g)}
+ fs.writeFileSync(`${dir}/flow.json`,JSON.stringify({...m.flow,groups}));execFileSync(`${H}/.venv/bin/python`,[`${H}/scripts/tts.py`,'flow',`${dir}/flow.json`],{stdio:'inherit'})}
+if(!mute&&!m.flow){fs.writeFileSync(`${dir}/jobs.json`,JSON.stringify(jobs));execFileSync(`${H}/.venv/bin/python`,[`${H}/scripts/tts.py`,'synth',`${dir}/jobs.json`],{stdio:'inherit'})}
 const dur=b=>{if(fs.existsSync(b.out)){const z=fs.statSync(b.out).size-44;return z/48000}if(!mute)throw Error('missing audio');return b.text.split(/\s+/).length/2.75+.2};
 let t=0;const TL=[],clips=[],ticks=[],chimes=[],whoosh=[],srt=[];
 scenes.forEach((s,i)=>{const o={id:`s${i}`,type:s.type,title:s.title||s.q,start:t,beats:[]};if(i)whoosh.push(t-.1);t+=.45;
  s._b.forEach((b,j)=>{if(s.type=='question'&&j==1){const d=s.think||Math.min(12,Math.max(5,Math.round(3+s.marks*1.2)));o.think={start:t+.3,dur:d};for(let k=0;k<d;k++)ticks.push(t+.3+k);t+=.3+d+.45;chimes.push(t-.3)}
   o.beats.push(+t.toFixed(3));const d=dur(b);clips.push({file:b.out,t});
   const ct=cap(b.say),q=ct.match(/[^.!?]+[.!?]*\s*/g)||[ct],L=q.reduce((a,x)=>a+x.length,0);let c=t;for(const x of q){const e=c+d*x.length/L;if(x.trim())srt.push([c,e,x.trim()]);c=e}
-  t+=d+(b.hold||0)+.26});
+  t+=d+(b.hold||0)+(m.flow?b.pause||0:.26)});
  t+=s.hold||(s.type=='question'?1.1:.5);o.end=+t.toFixed(3);o.start=+o.start.toFixed(3);s._think=o.think?.dur;TL.push(o)});
 const total=Math.ceil((t+.4)*30)/30;TL.at(-1).end=total;
 const ts=x=>new Date(x*1000).toISOString().slice(11,23).replace('.',',');
 fs.writeFileSync(`${dir}/captions.srt`,srt.map(([a,b,x],i)=>`${i+1}\n${ts(a)} --> ${ts(b)}\n${x}\n`).join('\n'));
 fs.writeFileSync(`${dir}/timeline.json`,JSON.stringify({id,num:m.num,title:m.title,total,scenes:TL}));
-if(!mute){fs.writeFileSync(`${dir}/plan.json`,JSON.stringify({total,clips,ticks,chimes,whoosh,out:`${dir}/narration.wav`}));execFileSync(`${H}/.venv/bin/python`,[`${H}/scripts/tts.py`,'mix',`${dir}/plan.json`],{stdio:'inherit'})}
+if(!mute){fs.writeFileSync(`${dir}/plan.json`,JSON.stringify({flow:!!m.flow,total,clips,ticks,chimes,whoosh,out:`${dir}/narration.wav`}));execFileSync(`${H}/.venv/bin/python`,[`${H}/scripts/tts.py`,'mix',`${dir}/plan.json`],{stdio:'inherit'})}
 fs.copyFileSync(`${H}/node_modules/gsap/dist/gsap.min.js`,`${dir}/gsap.min.js`);
 const html=`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(m.title)}</title><script src="gsap.min.js"></script><style>${fs.readFileSync(`${H}/template/style.css`)}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="1920" data-height="1080"><div class="grid"></div>

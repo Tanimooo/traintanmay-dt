@@ -6,7 +6,7 @@ T.scenes.forEach(function(s,i){tl.fromTo('.prog',{scaleX:i/T.scenes.length},{sca
 T.scenes.forEach(function(s){
  var root=document.getElementById(s.id),inn=root.querySelector('.inner');
  // beat reference: "2" or "2+0.6"; 0 = scene start
- var at=function(r){var p=String(r).split('+'),i=+p[0];var t=i<=0?s.start:(s.beats[i-1]===undefined?s.beats[s.beats.length-1]:s.beats[i-1]);return t+(+p[1]||0)};
+ var at=function(r){var p=String(r).split('+'),i=+p[0];var t=i<=0?s.start:(s.beats[i-1]===undefined?s.beats[s.beats.length-1]:s.beats[i-1]);return t+p.slice(1).reduce(function(a,x){return a+(+x||0)},0)};
  tl.fromTo(inn,{opacity:0,x:50},{opacity:1,x:0,duration:.5,ease:'power3.out'},s.start);
  tl.to(inn,{opacity:0,x:-40,duration:.3,ease:'power2.in'},s.end-.3);
  root.querySelectorAll('[data-b]').forEach(function(e){

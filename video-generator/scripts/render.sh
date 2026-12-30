@@ -7,6 +7,7 @@ mkdir -p out
 for id in "$@"; do
   node scripts/build.mjs "$id"
   node scripts/gate.mjs "$id" --no-shots --dense --final
+  node scripts/playcheck.mjs "$id" --final
   npx hyperframes check "runs/final/$id" --no-contrast --json > "runs/final/$id/check.json" 2>"runs/final/$id/check.log" || { echo "$id: hyperframes check failed"; exit 1; }
   npx hyperframes render "runs/final/$id" -o "runs/final/$id/raw.mp4" -f 30 -w "${WORKERS:-4}" -q draft --crf 16 2>&1 | grep -E "rendered in|static-dedup|rror" || true
   ffmpeg -y -v error -i "runs/final/$id/raw.mp4" -c:v libx264 -preset medium -tune animation -crf 23 -g 300 -pix_fmt yuv420p -video_track_timescale 30000 -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart "out/$id.mp4" && rm "runs/final/$id/raw.mp4"
