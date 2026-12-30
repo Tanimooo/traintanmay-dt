@@ -21,3 +21,10 @@ Also needs ffmpeg and Playwright (Chromium).
 - `template/` look and animation, `lib/` scene types and drawing helpers, `AUTHORING.md` how to write a module
 - `gate.mjs` steps through every beat of every scene and fails on overflowing, overlapping, clipped or tiny text
 - `verify.mjs` checks each finished MP4 for length, sound level, black frames and silence
+
+## Spoken lines
+
+`narration/<module>.json` holds the words the voice says, scene by scene, where they differ from the short lines in `modules/`. The writing rules are in `narration/STYLE.md`.
+Whole paragraphs are spoken in one go and then cut between lines. If a cut lands in the wrong place, `python scripts/resplit.py m04 <paragraph hash> 4` speaks it again with a fresh start at line 4 (counting from 0).
+
+`node scripts/glitch.mjs m01 --final --mp4` compares a finished video with its design at the end of every spoken line. Differences of a pixel or two in letter spacing or maths signs come from the renderer's copy of the font and are harmless, so look at a flagged frame before changing anything.
