@@ -1,0 +1,165 @@
+{
+ "0": [
+  "You know the content, so now let's turn it into marks. We'll cover the maths, the exam paper and the project."
+ ],
+ "1": [
+  "Maths first. Show every step, because your method earns marks even when the answer is wrong."
+ ],
+ "2": [
+  "Imagine a job that needs forty brackets.",
+  "You want to allow fifteen per cent for waste, so you multiply by one point one five, and that gives you forty-six.",
+  "But what if they're sold in tens? That's four point six packs, so you buy five. Round up to buy, and round down to make.",
+  "And if a percentage changes a value, find the new total before you go on."
+ ],
+ "3": [
+  "A workshop uses two hundred and forty screws a week. Usage rises by fifteen per cent. Screws come in boxes of fifty, at three pounds twenty. Calculate the new weekly cost.",
+  "Fifteen per cent more brings it up to two hundred and seventy-six screws.",
+  "Divide by fifty and you get five point five two boxes, so you have to buy six.",
+  "Six boxes at three pounds twenty cost nineteen pounds twenty."
+ ],
+ "4": [
+  "A scale of one to five means that real life is five times bigger than the drawing. So ninety millimetres on paper is really four hundred and fifty.",
+  "For a mixture, you start by counting the parts. Five to one is six parts altogether, not five.",
+  "Nine hundred grams shared between six parts is one hundred and fifty grams each. So you need seven hundred and fifty of resin, and one hundred and fifty of hardener."
+ ],
+ "5": [
+  "If you get an awkward steel plate like this, draw a box round it and find the whole area.",
+  "Then you take off the rectangular notch in the corner.",
+  "After that you take off the triangle, which is half the base times the height. That leaves you with one hundred and ninety-five thousand square millimetres.",
+  "To turn that into square metres you divide by a million, not a thousand, because you're converting in two directions."
+ ],
+ "6": [
+  "A cylinder is just a circle times its height. Its surface is two circles, plus a rectangle wrapped round the side.",
+  "A cone is one third of that cylinder. With a sphere, you cube the radius to get the volume, but you only square it for the surface.",
+  "A frustum is a cone with its top cut off. Halve every diameter first, because the formulas use the radius."
+ ],
+ "7": [
+  "How heavy is this aluminium bar? The density is given per cubic centimetre, so work in centimetres.",
+  "The radius is two, and the length is fifty. Put those into pi r squared h, and you get six hundred and twenty-eight cubic centimetres.",
+  "Now multiply by the density, which is two point seven. That comes to about one point seven kilograms."
+ ],
+ "8": [
+  "A steel block has a slot machined right through its length. Steel is seven point eight five grams per cubic centimetre. Calculate its mass, to one decimal place.",
+  "The whole block, without the slot, is one hundred and twenty thousand cubic millimetres.",
+  "Take off the slot, which is twenty-four thousand, and you're left with ninety-six thousand.",
+  "Divide that by a thousand, and you've got ninety-six cubic centimetres.",
+  "Then multiply by the density, and the mass is seven hundred and fifty-three point six grams."
+ ],
+ "9": [
+  "This shelf bracket makes a right-angled triangle, and you know two of the sides. So how long is the brace?",
+  "That's a job for Pythagoras. Square both sides, add them, then take the square root, and you get three hundred millimetres.",
+  "Now for the cutting angle. We know the opposite and the adjacent, so we use tan. The inverse tan of nought point seven five is thirty-six point nine degrees.",
+  "If you get a silly answer, your calculator's probably in radians."
+ ],
+ "10": [
+  "A wheelchair ramp rises nought point three five metres, at five degrees to the ground. Calculate the length of its surface, to two decimal places.",
+  "We've got the opposite and we want the hypotenuse, so we use sine.",
+  "Rearrange that, and the length is nought point three five, divided by sine five.",
+  "That gives you four point nought two metres."
+ ],
+ "11": [
+  "Here, twenty people have each chosen the handle size they prefer.",
+  "The mode is the easy one, because it's simply the tallest bar.",
+  "For the median, you count up until you reach the middle people, who are the tenth and the eleventh. They're both in the forty bar.",
+  "For the mean, multiply each size by the height of its bar, and add those up to get seven hundred and ninety. Then divide by the twenty people, not by five."
+ ],
+ "12": [
+  "When two events are independent, you multiply along the branches. So the chance of both failing is nought point nought five times nought point one, and that's one in two hundred.",
+  "Percentiles put people in rank order. If you design from the fifth to the ninety-fifth, you'll fit the middle ninety per cent."
+ ],
+ "13": [
+  "To draw a pie chart, you divide each number by the total, then multiply by three hundred and sixty. Your angles must add up to a full circle.",
+  "With a line graph, you're looking for the pattern. This mould is cooling by ten degrees every ten minutes.",
+  "So if you extend the line, it reaches thirty degrees at fifty minutes. Going beyond your data like that is called extrapolation."
+ ],
+ "14": [
+  "The probability that a casting is faulty is nought point nought four. How many faulty castings would you expect in a batch of seven hundred and fifty?",
+  "Multiply the probability by the size of the batch.",
+  "So you'd expect thirty faulty castings."
+ ],
+ "15": [
+  "Coordinates measure everything from one datum, so small errors never get the chance to add up.",
+  "X always goes first, and then Y. This is how a CNC drill finds the position of each hole.",
+  "How far apart are the holes? It's sixty across and eighty up, so Pythagoras gives you one hundred."
+ ],
+ "16": [
+  "Now let's look at the paper itself."
+ ],
+ "17": [
+  "You've got two and a half hours for one hundred and twenty marks, and there's no choice of question.",
+  "Past papers follow a steady pattern. Most of the extended writing comes at the end, just when you're getting tired.",
+  "That's why you need to watch the clock. It works out at one and a quarter minutes a mark, so a twelve marker gets fifteen minutes."
+ ],
+ "18": [
+  "Command words tell you what the examiner wants. Give just means a fact, while describe means the steps, in order.",
+  "Calculate and draw both reward accuracy.",
+  "Explain needs reasons, but outline only needs the key features.",
+  "Discuss explores every side, but evaluate has to finish with a judgement you can defend."
+ ],
+ "19": [
+  "This question gives you three marks for one reason. Start with a precise point, which is that beech is tough.",
+  "Then you say why that matters. It can take a knock without splintering.",
+  "Then you give the consequence for the user, which is no sharp edges.",
+  "Now compare that with cheap, strong and easy. Those words on their own score nothing."
+ ],
+ "20": [
+  "Explain **one** reason why the handle of a cordless drill is overmoulded with a thermoplastic elastomer.",
+  "The elastomer is soft, and it has high friction.",
+  "So the hand doesn't slip when the drill twists.",
+  "And that gives the user control, and reduces the risk of injury.",
+  "Exam tip. Read it back, and ask whether each line follows from the last."
+ ],
+ "21": [
+  "Extended answers are marked in levels, not by counting points. A list will stay at the bottom.",
+  "Once you link your points to the product, you start to move up.",
+  "To reach the top level you need range and depth, and constant use of the context.",
+  "So plan for one minute, develop each of your points, and show both sides. If the question says evaluate, end with a judgement."
+ ],
+ "22": [
+  "A folding adult scooter has an aluminium frame, adjustable handlebars, small solid rubber wheels and a mass of about four kilograms. Evaluate its design for city commuters.",
+  "At just over four kilograms, with low-density aluminium, it's easy to carry upstairs.",
+  "It folds, so it'll fit under a desk or on a busy train.",
+  "The adjustable bars suit a range of heights, but the tallest users may still have to stoop.",
+  "Solid tyres can't puncture, so there's less maintenance.",
+  "But small, hard wheels pass on vibration, and they catch in potholes.",
+  "The folding joint may wear, so it needs a secure lock and spare parts.",
+  "Aluminium resists corrosion and recycles well, though extracting it takes huge energy.",
+  "Overall, it suits short, smooth journeys, where being portable matters more than comfort.",
+  "Here's a quick tip. This is levels marked, so use the figures given, then decide."
+ ],
+ "23": [
+  "Never recycle the examples in the question, and count your points against the marks.",
+  "Answer the exact question that's in front of you, and swap any vague words for precise ones.",
+  "Finally, check your rounding and your units. If there's a design movement, tie what you say to the picture."
+ ],
+ "24": [
+  "The other half of your grade comes from the project."
+ ],
+ "25": [
+  "Part one is worth thirty-three marks. You find a real problem, you research it, and you write a specification.",
+  "Part two is the biggest, with forty-five marks. It covers your ideas, development, final design, review and communication, and that includes CAD.",
+  "Part three is thirty marks, for making a high-quality prototype, and making it safely.",
+  "And part four is twelve marks, where you test it and evaluate the impact it has."
+ ],
+ "26": [
+  "The project is iterative, so it goes round in a loop. Start with a specification that you can actually measure.",
+  "Then model it, test it and change it. That trail of decisions is what earns you the development marks.",
+  "Keep going back to your client, and record what they say.",
+  "At the end, test your prototype against the specification. Then judge its social, moral, ethical and environmental impact."
+ ],
+ "27": [
+  "The specification gives two different portfolio lengths, so check with your teacher.",
+  "Photograph every stage of making, because the moderator judges from your evidence.",
+  "You have to make the prototype under supervision, and if you've had any specialist help, declare it.",
+  "Your teacher can guide you, but they can't tell you exactly what to fix. The decisions have to be yours."
+ ],
+ "28": [
+  "Which NEA mark grid is worth the most marks?",
+  "The answer is C, quality and accuracy, which is worth eighteen marks. So practise making early."
+ ],
+ "29": [
+  "So, to finish, show your working and match your units.",
+  "Watch the clock, and link every point that you make.",
+  "Judge when you're asked to, and record everything for the project. Now go and get those marks."
+ ]
+}

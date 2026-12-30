@@ -1,0 +1,176 @@
+{
+ "0": [
+  "This is topic twelve. How do professionals design the right thing, manage the project, and keep a product making money?"
+ ],
+ "1": [
+  "We'll begin with three ways of thinking."
+ ],
+ "2": [
+  "User-centred design keeps the user at the heart of every decision, so that's who sits in the middle here.",
+  "Stage one is about understanding them. Who are they, what do they do, and where do they do it?",
+  "In stage two, you turn all of that into requirements that you can measure.",
+  "Stage three is where you solve the problem, using sketches, models and prototypes.",
+  "In stage four you test with real users, and if a requirement isn't met, you go round again."
+ ],
+ "3": [
+  "Think about a kettle. Someone with weak hands needs a secure grip, or they'll get scalded.",
+  "They also want a finish that they like, because emotion sells.",
+  "And they value being able to repair it, so a sealed base could lose you the sale."
+ ],
+ "4": [
+  "Listening to users does have its limits, though. They can't always picture new technology, and a small sample can mislead you.",
+  "Different user groups conflict, and research takes time and money.",
+  "And if you follow the feedback too closely, you only ever get safe, small improvements."
+ ],
+ "5": [
+  "Explain **one** limitation of relying on user feedback when designing a child’s car seat.",
+  "The main user is a baby or toddler, who can't describe their own needs.",
+  "So the designer has to rely on parents, who may put price or ease of fitting first.",
+  "Which means that comfort problems could be missed in the final design.",
+  "Exam tip. That's one limitation, developed twice. It isn't three limitations."
+ ],
+ "6": [
+  "The linear economy is at the top. It takes, makes and dumps, so finite resources end up in landfill.",
+  "In a circular economy, waste and pollution are designed out right from the start.",
+  "Products come back to be repaired, reused and remade.",
+  "And nature is regenerated too, because the waste from one process feeds the next."
+ ],
+ "7": [
+  "Every material belongs to one of two cycles, and you should design so that they never get mixed.",
+  "On the left, biological materials cascade down through lower uses. Then compost or anaerobic digestion returns their nutrients to the soil.",
+  "On the right, technical materials stay in use. You maintain them first, then reuse, then remanufacture, and recycling comes last.",
+  "Why in that order? Because tighter loops keep more of the energy, labour and value that's already in the product."
+ ],
+ "8": [
+  "So how do you eliminate waste? You make the product modular, so that one dead battery doesn't kill the whole phone.",
+  "You can lease it or take it back, and you can sell your waste to a firm that's able to use it.",
+  "There is a drawback. Collecting old products costs money, and it only works if customers join in."
+ ],
+ "9": [
+  "A manufacturer of office chairs plans to move from a linear to a circular economy model. Discuss the implications for the manufacturer and its customers.",
+  "The chairs must be redesigned for disassembly, using screws rather than glue, so that parts can be replaced.",
+  "Reusing the frames cuts virgin material, so cost falls, and so does the exposure to price rises.",
+  "However, take-back needs return transport, sorting and trained staff, which is a high initial cost.",
+  "Leasing the chairs brings in a steady income, and keeps the materials in the firm’s hands.",
+  "Customers get longer-lasting, repairable chairs, but they may pay more at first, or distrust refurbished goods.",
+  "Less landfill and less extraction supports customers’ values, and that strengthens the brand.",
+  "Here's a quick tip. This is levels marked. Go beyond recycling, and cover both groups named."
+ ],
+ "10": [
+  "Systems thinking treats a business as one connected system. It joins up the inputs, the processes, the outputs and the customer.",
+  "Shared software such as E R P lets design, purchasing, production and sales all work from the same data.",
+  "Feedback loops send sales and fault data back, so the business can correct itself.",
+  "If you change one part, the rest react. A cheaper material might mean more defects, and then more warranty claims."
+ ],
+ "11": [
+  "Now let's compare three ways to run a project."
+ ],
+ "12": [
+  "Critical path analysis handles complex projects where time matters. The circles are events, and the arrows are activities. Design comes first.",
+  "The base and the shade both depend on that design, so this is where the network splits.",
+  "Each branch then has a second job to do.",
+  "Assembly has to wait for both of them. If you did every job one at a time, it would take twenty days."
+ ],
+ "13": [
+  "The forward pass gives you the earliest start times. You begin at zero, add the three days for design, and event two is day three.",
+  "For event three, three plus five is eight. And for event four, three plus two is five.",
+  "Two paths meet at event five. You take the larger number, twelve, because assembly needs both. So the project ends on day fourteen.",
+  "Now you go backwards to find the latest finish times. You start with fourteen, then twelve.",
+  "Then take four from twelve on each branch, which gives you eight, and eight again.",
+  "At event two, you take the smaller answer this time, which is three. And that brings you back to zero."
+ ],
+ "14": [
+  "The longest route is the critical path, and here it's fourteen days. It has zero float, so any delay along it will delay the launch.",
+  "Float is the latest finish, minus the earliest start, minus the duration. For cutting the shade, that works out as three days.",
+  "Shaping the shade comes out as three as well. But it's the same three days, shared along that branch."
+ ],
+ "15": [
+  "Calculate the minimum project time and the float on activity C.",
+  "Add up path A, B, D, F, and you get seventeen days.",
+  "Path A, C, E, F is only sixteen. The longer path sets the minimum, so the answer is seventeen days.",
+  "For the float, C has to finish by day eight, and the earliest it can start is day four.",
+  "So eight, minus four, minus three, leaves you with one day of float."
+ ],
+ "16": [
+  "Scrum starts with a product backlog. That's everything the product might need, with the most valuable items at the top.",
+  "The team takes those top items into a sprint, which lasts one to four weeks.",
+  "Every day, a fifteen minute daily scrum clears obstacles fast.",
+  "Each sprint ends with something that works, and stakeholders get to review it.",
+  "Their feedback then reorders the backlog, so the plan can change every few weeks."
+ ],
+ "17": [
+  "The product owner sets the priorities, while the scrum master clears the way for everyone.",
+  "The development team has a mix of skills, so nobody's left waiting for another department. That's what makes it holistic."
+ ],
+ "18": [
+  "Outline how Scrum helps a team developing a new wearable fitness tracker to respond to change.",
+  "First, the work is split into short, time-boxed sprints, rather than one long plan.",
+  "Second, daily stand-up meetings reveal problems early.",
+  "Third, each sprint delivers a working prototype for users to review.",
+  "And fourth, the product owner reorders the backlog, so new needs go into the next sprint.",
+  "Exam tip. Outline means one clear stage per mark, and no conclusion."
+ ],
+ "19": [
+  "No process makes every part identical. The sizes always spread out around a target.",
+  "If the variation is wide, some parts fall outside the limits, and those are your defects. Six Sigma finds the cause of the variation and removes it.",
+  "As that happens the spread gets narrower, until there are only three point four defects per million opportunities."
+ ],
+ "20": [
+  "You start by defining the problem, and then you measure it, so you know how bad it is.",
+  "You analyse that data to find the root cause.",
+  "Then you improve it. You might use poka-yoke, where a part can't be fitted the wrong way round.",
+  "And last of all you control the new process, so that the fault never creeps back in."
+ ],
+ "21": [
+  "You need to learn all five targets. Reduce process cycle time, and reduce pollution, because less scrap gets made and moved.",
+  "Then you reduce costs, and you increase customer satisfaction. And as a result of all that, you increase profits."
+ ],
+ "22": [
+  "Explain **one** way in which Six Sigma could reduce the pollution caused by an injection moulding company.",
+  "Measuring and analysing the process finds the cause of the faulty mouldings.",
+  "That means fewer rejects are made, and less polymer is wasted.",
+  "And that cuts the energy and emissions of making and transporting replacements."
+ ],
+ "23": [
+  "Use critical path when you've got a deadline to hit. Its weakness is that it relies on your time estimates.",
+  "Scrum suits a project where the needs keep changing, but the whole team has to commit to it.",
+  "Six Sigma is for repeated processes, though small firms may not be able to afford the training."
+ ],
+ "24": [
+  "The last part is about the life and death of a product."
+ ],
+ "25": [
+  "First comes introduction. Research, tooling and advertising cost a fortune and sales are slow, so you should expect to make a loss.",
+  "In growth, sales surge, and economies of scale cut the unit cost. Profit climbs, and rivals start to notice.",
+  "In maturity, sales reach their peak as the market saturates. Total profit is at its highest, but competition squeezes the margins.",
+  "Finally there's decline. The product looks dated, so sales and profit both fall until it's withdrawn."
+ ],
+ "26": [
+  "Most households now own an air fryer. Sales have levelled off and rivals are cutting prices. Which life cycle stage is this?",
+  "The answer is C, maturity. The market is saturated, so sales level off."
+ ],
+ "27": [
+  "At launch, the designer refines the product using early feedback, while the manufacturer has to fund the tooling and the advertising.",
+  "In growth, the designer adds features to beat the new rivals, and the manufacturer expands capacity to meet demand.",
+  "When the product reaches maturity, the designer gives it a facelift, and should already be working on the replacement.",
+  "Once it's in decline, you clear the stock but keep supplying spares. The profits from mature products can then pay for the next launch."
+ ],
+ "28": [
+  "If you do nothing, sales will simply slide, and that's the red line.",
+  "But if you launch a facelift at the right moment, you get the green line instead, and maturity lasts longer.",
+  "You could also find a new market. Or you could use offers, which you can afford once the development costs have been paid off.",
+  "What matters most is the timing, so act before decline sets in."
+ ],
+ "29": [
+  "Explain **two** implications of the growth stage for the manufacturer of a new smart speaker.",
+  "First, output rises, so the fixed costs are spread over more units.",
+  "That lowers the unit cost, and starts to recover the development costs.",
+  "Second, rivals see the success and launch competing speakers.",
+  "So the price or the features must be adjusted, to protect market share.",
+  "Here's a tip. Only write about the stage you're given."
+ ],
+ "30": [
+  "So you've got three ways to think, which are the user, the loop and the system.",
+  "You've also got three ways to manage a project, and four stages to profit from. And that's topic twelve done."
+ ]
+}

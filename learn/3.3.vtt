@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:01.482
+Next up is drawing.
+
+00:00:01.482 --> 00:00:04.165
+We'll take one stepped block, and draw it every way.
+
+00:00:05.395 --> 00:00:08.141
+For isometric, start with the leading corner.
+
+00:00:08.141 --> 00:00:11.425
+The base lines leave it at thirty degrees on each side.
+
+00:00:11.425 --> 00:00:15.105
+Crate the overall size, using true lengths along the axes.
+
+00:00:15.105 --> 00:00:18.315
+Then plot the step inside that crate, and cut it out.
+
+00:00:18.315 --> 00:00:21.601
+Finally, line in only the edges you can actually see.
+
+00:00:22.831 --> 00:00:27.151
+Two-point perspective needs a horizon, with two vanishing points sitting on it.
+
+00:00:27.151 --> 00:00:31.211
+Draw the nearest edge first, and take its top and bottom to both points.
+
+00:00:31.211 --> 00:00:36.361
+Next, mark the width and depth, drop your verticals, and join them back to the opposite point.
+
+00:00:36.361 --> 00:00:37.443
+Then cut the step.
+
+00:00:37.443 --> 00:00:41.544
+It looks real, so it's great for selling an idea, but not for making it.
+
+00:00:42.774 --> 00:00:45.829
+To actually make it, a workshop needs true views.
+
+00:00:45.829 --> 00:00:47.784
+The front elevation comes first.
+
+00:00:47.784 --> 00:00:53.134
+In third angle, the plan goes directly above the front, so every edge projects straight up.
+
+00:00:53.134 --> 00:00:57.614
+The right-hand view goes on the right, and it sits at exactly the same heights.
+
+00:00:57.614 --> 00:00:59.917
+That green line is at forty-five degrees.
+
+00:00:59.917 --> 00:01:03.592
+It carries depth from the plan to the end view, so all three agree.
+
+00:01:04.822 --> 00:01:11.352
+British Standard eight, eight, eight, eight fixes the line types, so everyone reads a drawing the same way.
+
+00:01:11.352 --> 00:01:14.572
+You need to give enough sizes for a third party to make it.
+
+00:01:14.572 --> 00:01:16.692
+And this is the third-angle symbol.
+
+00:01:16.692 --> 00:01:20.519
+It's a cut-off cone, with the circles drawn beside its small end.
+
+00:01:21.749 --> 00:01:26.206
+Draw this bracket in third-angle projection, with hidden detail.
+
+00:01:37.236 --> 00:01:40.236
+You'd draw the front outline first, with the slot at the top.
+
+00:01:40.236 --> 00:01:42.486
+Then add a line across for the base.
+
+00:01:42.486 --> 00:01:44.386
+The plan goes directly above.
+
+00:01:44.386 --> 00:01:46.596
+It needs the wall and slot edges.
+
+00:01:46.596 --> 00:01:48.416
+Your end view goes on the right.
+
+00:01:48.416 --> 00:01:50.830
+And it needs a dashed line for the slot floor.
+
+00:01:50.830 --> 00:01:52.217
+Let's watch it being built.
+
+00:01:54.047 --> 00:01:55.855
+Here's the front elevation.
+
+00:01:55.855 --> 00:01:58.697
+Notice that the base line runs right across.
+
+00:01:58.697 --> 00:02:00.297
+Now project up for the plan.
+
+00:02:00.297 --> 00:02:03.717
+The wall is at the back of the bracket, so it sits at the top.
+
+00:02:03.717 --> 00:02:07.647
+Project across for the end view, and the front of the base faces left.
+
+00:02:07.647 --> 00:02:10.726
+From this end the slot floor is hidden, so it's drawn dashed.
+
+00:02:11.956 --> 00:02:13.313
+Okay, now for a net.
+
+00:02:13.313 --> 00:02:16.416
+Imagine hinging the front and back off the base.
+
+00:02:16.416 --> 00:02:21.276
+The other faces run round as one strip, and each width matches an edge of the front view.
+
+00:02:21.276 --> 00:02:25.596
+You cut the solid lines, fold the dashed lines, and the tabs take the glue.
+
+00:02:25.596 --> 00:02:30.698
+To translate any drawing, name each face, find its true size, and then plot its corners.
+
+00:02:31.928 --> 00:02:35.671
+But what about something awkward, like a square duct meeting a round pipe?
+
+00:02:35.671 --> 00:02:37.518
+You split the surface into triangles.
+
+00:02:37.518 --> 00:02:39.594
+The sloping edges look short in plan.
+
+00:02:39.594 --> 00:02:44.018
+So set the plan length against the height, and the third side is the true length.
+
+00:02:44.018 --> 00:02:47.958
+Then you build each triangle from its true lengths, side by side.
+
+00:02:47.958 --> 00:02:50.862
+When you bend that flat pattern, it makes the exact shape.
+
+00:02:52.092 --> 00:02:59.119
+Explain why a forty-five degree roof must not be measured as forty-five degrees in isometric.
+
+00:03:07.149 --> 00:03:11.039
+In isometric, only lengths along the three axes are true.
+
+00:03:11.039 --> 00:03:14.609
+So angles are distorted, and the slope would come out wrong.
+
+00:03:14.609 --> 00:03:18.383
+Instead, you plot the ridge and eaves by coordinates, and join them up.
+
+00:03:20.213 --> 00:03:22.073
+Reports explain a design too.
+
+00:03:22.073 --> 00:03:27.403
+Start with a summary, then the aim and method, then your results as charts and tables.
+
+00:03:27.403 --> 00:03:31.252
+After that, say what the results mean, and make a recommendation.
+
+00:03:31.252 --> 00:03:33.993
+Stay formal, and back up every claim with data.

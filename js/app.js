@@ -15,7 +15,7 @@ const qByKey = Object.fromEntries(ALLQ.map(q=>[qkey(q.id),q]));
 
 /* ---------- storage ---------- */
 const KEY='tt-dt-progress-v1';
-let S = {revised:{},conf:{},flash:{},quiz:{},exam:{},answers:{},days:[],last:null,settings:{theme:'system',ai:true,dys:false}};
+let S = {revised:{},conf:{},flash:{},quiz:{},exam:{},answers:{},learn:{},days:[],last:null,settings:{theme:'system',ai:true,dys:false}};
 try{ const raw=localStorage.getItem(KEY); if(raw){ const p=JSON.parse(raw); S=Object.assign(S,p); S.settings=Object.assign({theme:'system',ai:true},p.settings||{}); } }catch(e){}
 let saveT=null;
 function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} },150); }
@@ -48,7 +48,7 @@ const I = {
 const LOGO = `<svg viewBox="0 0 48 48" role="img" aria-label="TrainTanmay logo"><rect x="1" y="1" width="46" height="46" rx="11" fill="var(--navy)"/><path d="M8 10h22v6h-7.6v24h-6.8V16H8z" fill="var(--surface)"/><path d="M33.2 19.5h5.2v4.6h4.2v4.3h-4.2v6.4c0 1.4.6 1.9 1.9 1.9.8 0 1.6-.1 2.3-.3v4.3c-1 .3-2.3.5-3.6.5-3.9 0-5.8-1.9-5.8-5.6v-7.2H30.6v-4.3h2.6z" fill="var(--brand)"/></svg>`;
 
 /* ---------- shell ---------- */
-const NAV=[['home','Home'],['topics','Topics'],['labs','Labs'],['flashcards','Flashcards'],['quiz','Quizzes'],['exam','Exam Qs'],['videos','Videos'],['papers','Papers'],['downloads','Downloads'],['progress','Progress']];
+const NAV=[['home','Home'],['learn','Learn'],['topics','Topics'],['labs','Labs'],['flashcards','Flashcards'],['quiz','Quizzes'],['exam','Exam Qs'],['videos','Videos'],['papers','Papers'],['downloads','Downloads'],['progress','Progress']];
 const app=$('#app');
 app.innerHTML = `
 <header class="topbar"><div class="wrap">
@@ -92,6 +92,8 @@ function route(){
   window.scrollTo(0,0);
   try{
     if(tok==='home') return viewHome(v);
+    if(tok==='learn') return viewLearn(v);
+    if(tok.startsWith('learn-')){ const [id,st]=tok.slice(6).split('_'); return viewLesson(v,id,+st||0); }
     if(tok==='topics') return viewTopics(v);
     if(tok.startsWith('t-')) return viewTopic(v, tok.slice(2));
     if(tok==='labs') return viewLabs(v);
@@ -201,7 +203,7 @@ function viewHome(v){
       <span class="eyebrow">Edexcel A level · Product Design · Paper 1</span>
       <h1 id="pun" class="pun" aria-live="polite"></h1>
       <p>Notes for all 12 topics, ${D.topics.reduce((a,t)=>a+t.flash.length,0)} flashcards, ${D.topics.reduce((a,t)=>a+t.quiz.length,0)} quiz questions, ${D.pp.length} past-paper questions from 2019–2025 with mark schemes and model answers, and ${Object.keys(LABS).length} interactive labs.</p>
-      <div class="row">${last?`<a class="btn primary" href="#t-${last.id}">Continue: ${esc(last.id)} ${esc(last.title)}</a>`:`<a class="btn primary" href="#topics">Start revising</a>`}<a class="btn" href="#exam">Exam questions</a><a class="btn" href="focus/#planner:nea">Plan your NEA</a><a class="btn ghost" href="#labs">Explore the labs →</a></div>
+      <div class="row">${last?`<a class="btn primary" href="#t-${last.id}">Continue: ${esc(last.id)} ${esc(last.title)}</a>`:`<a class="btn primary" href="#learn">Start guided learning</a>`}<a class="btn" href="#exam">Exam questions</a><a class="btn" href="focus/#planner:nea">Plan your NEA</a><a class="btn ghost" href="#labs">Explore the labs →</a></div>
     </div>
     <div class="hero-3d" id="hero3d"><div class="titleblock"><span>DRAWN</span><span>TrainTanmay</span><span>SPEC</span><span>9DT0/01</span></div></div>
   </section>
@@ -213,6 +215,7 @@ function viewHome(v){
     <div class="stat"><b>${streak()}</b><span>Day revision streak</span></div>
   </section>
   <div class="sep" style="background:transparent;margin:10px 0"></div>
+  ${learnBanner()}
   <section class="grid g3">
     <a class="card" href="#flashcards" style="text-decoration:none;color:inherit"><span class="eyebrow">Spaced repetition</span><h3 style="margin:6px 0">Review ${due} due cards</h3><p class="muted" style="margin:0">Cards you know move up a box and come back less often.</p></a>
     <a class="card" href="#paper-2025" style="text-decoration:none;color:inherit"><span class="eyebrow">Timed practice</span><h3 style="margin:6px 0">Sit the 2025 paper</h3><p class="muted" style="margin:0">Work through every question in order with a 2 h 30 min timer, then self-mark against the mark scheme.</p></a>
@@ -291,7 +294,7 @@ function viewTopic(v,id){
   const tabs=[['notes','Notes'],['terms','Key terms',t.terms.length],['flash','Flashcards',t.flash.length],['quiz','Quiz',t.quiz.length],['exam','Exam questions',qs.length]].concat(t.sims.length?[['labs','Labs',t.sims.length]]:[]).concat(t.resources.length?[['files','Downloads',t.resources.length]]:[]).concat(M.videos.some(x=>x.t===t.id)||M.cases.some(x=>x.t===t.id)?[['vids','Videos',M.videos.filter(x=>x.t===t.id).length+M.cases.filter(x=>x.t===t.id).length]]:[]);
   v.innerHTML=`
   <div class="tp-head"><div><span class="eyebrow"><a href="#topics">Topics</a> / ${groupLabel(t.group)} · ${esc(D.groups[t.group])}</span><h1 style="margin-top:6px"><span class="mono" style="color:var(--brand);font-weight:600;font-size:.6em;vertical-align:middle;margin-right:10px">${esc(t.id)}</span>${esc(t.title)}</h1></div>
-  <div class="row">${(()=>{ const c=(window.CHEATS||[]).find(c=>c.g===t.group); return c?`<button class="btn" data-pdf="${c.path}" data-title="${esc(c.title)}">${I.eye} Cheat sheet</button><button class="btn" data-dl="${c.path}" data-title="${esc(c.title)}">${I.dl}</button>`:''; })()}<button class="btn ${S.revised[t.id]?'':'primary'}" id="markRev">${S.revised[t.id]?'✓ Revised':'Mark as revised'}</button></div></div>
+  <div class="row"><a class="btn" href="#learn-${t.id}">Guided lesson</a>${(()=>{ const c=(window.CHEATS||[]).find(c=>c.g===t.group); return c?`<button class="btn" data-pdf="${c.path}" data-title="${esc(c.title)}">${I.eye} Cheat sheet</button><button class="btn" data-dl="${c.path}" data-title="${esc(c.title)}">${I.dl}</button>`:''; })()}<button class="btn ${S.revised[t.id]?'':'primary'}" id="markRev">${S.revised[t.id]?'✓ Revised':'Mark as revised'}</button></div></div>
   <div class="tabs" role="tablist">${tabs.map(([k,l,n],i)=>`<button role="tab" data-tab="${k}" aria-selected="${i===0}">${l}${n!=null?`<span class="n">${n}</span>`:''}</button>`).join('')}</div>
   <div class="tp-layout"><div id="tpBody" style="min-width:0"></div>
   <aside class="side">
@@ -391,22 +394,140 @@ function viewQuiz(v,tid){
   const start=()=>{ const val=$('#qzT').value; const ids=val==='mix'?null:val.startsWith('g')?D.topics.filter(t=>t.group===val.slice(1)).map(t=>t.id):[val]; runQuiz($('#qzBody'),ids,+$('#qzN').value); };
   $('#qzGo').onclick=start; start();
 }
-function runQuiz(el,ids,n=10){
+/* o (guided lessons): next = label for the button that follows the result, done = what it does, tick = called once the score is saved */
+function runQuiz(el,ids,n=10,o){
   let pool=[]; D.topics.forEach(t=>{ if(ids&&!ids.includes(t.id)) return; t.quiz.forEach(q=>pool.push({t,q})); });
   pool=pool.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,ids&&ids.length===1?pool.length:n);
-  let i=0,score=0; const per={};
+  let i=0,score=0; const per={}, missed=[];
   function render(){
     if(!pool.length){ el.innerHTML='<div class="empty">No quiz questions here.</div>'; return; }
     if(i>=pool.length){
       Object.entries(per).forEach(([tid,r])=>{ (S.quiz[tid]=S.quiz[tid]||[]).push({s:r.s,n:r.n,ts:Date.now()}); if(S.quiz[tid].length>20) S.quiz[tid].shift(); }); save();
-      el.innerHTML=`<div class="qz card" style="text-align:center"><span class="eyebrow">Result</span><h2 style="margin:8px 0">${score} / ${pool.length}</h2><div class="bar" style="max-width:320px;margin:0 auto 14px"><i style="width:${score/pool.length*100}%"></i></div><p class="muted">${score/pool.length>=.8?'Excellent – try the exam questions next.':score/pool.length>=.5?'Good progress. Re-read the notes for the ones you missed.':'Go back over the notes and flashcards, then retry.'}</p><button class="btn primary" id="qzAgain">New quiz</button></div>`;
-      $('#qzAgain',el).onclick=()=>runQuiz(el,ids,n); return; }
+      el.innerHTML=`<div class="qz card" style="text-align:center"><span class="eyebrow">Result</span><h2 style="margin:8px 0">${score} / ${pool.length}</h2><div class="bar" style="max-width:320px;margin:0 auto 14px"><i style="width:${score/pool.length*100}%"></i></div><p class="muted">${score/pool.length>=.8?'Excellent – try the exam questions next.':score/pool.length>=.5?'Good progress. Re-read the notes for the ones you missed.':'Go back over the notes and flashcards, then retry.'}</p><div class="row" style="justify-content:center"><button class="btn ${o?'':'primary'}" id="qzAgain">${o?'Try the quiz again':'New quiz'}</button>${o?`<button class="btn primary" id="qzOn">${esc(o.next)}</button>`:''}</div></div>${o&&missed.length?`<div class="qz card" style="margin-top:14px"><h3>Look at these again</h3>${missed.map(q=>`<div class="lsn-miss"><b>${esc(q.q)}</b><span>${esc(q.o[q.a])}</span>${q.e?`<small>${esc(q.e)}</small>`:''}</div>`).join('')}</div>`:''}`;
+      $('#qzAgain',el).onclick=()=>runQuiz(el,ids,n,o); if(o){ $('#qzOn',el).onclick=o.done; o.tick(); } return; }
     const {t,q}=pool[i]; const order=q.o.map((o,k)=>[Math.random(),o,k]).sort((a,b)=>a[0]-b[0]);
     el.innerHTML=`<div class="qz"><div class="row" style="justify-content:space-between"><span class="eyebrow">${esc(t.id)} · ${esc(t.title)}</span><span class="mono muted">${i+1} / ${pool.length} · score ${score}</span></div><div class="bar" style="margin-top:6px"><i style="width:${i/pool.length*100}%"></i></div><div class="qz-q">${esc(q.q)}</div><div class="qz-opts">${order.map(([_,o,k],j)=>`<button data-k="${k}"><span class="l">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qzE"></div></div>`;
-    $$('.qz-opts button',el).forEach(b=>b.onclick=()=>{ const ok=+b.dataset.k===q.a; per[t.id]=per[t.id]||{s:0,n:0}; per[t.id].n++; if(ok){score++; per[t.id].s++;} $$('.qz-opts button',el).forEach(x=>{ x.disabled=true; if(+x.dataset.k===q.a) x.classList.add('right'); }); if(!ok) b.classList.add('wrong');
-      $('#qzE',el).innerHTML=`<div class="qz-exp"><b>${ok?'Correct.':'Not quite.'}</b> ${esc(q.e||'')} <a href="#t-${t.id}">Revise ${esc(t.id)}</a></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="qzN2">${i+1<pool.length?'Next question →':'See result'}</button></div>`; $('#qzN2',el).onclick=()=>{i++;render();}; $('#qzN2',el).focus(); });
+    $$('.qz-opts button',el).forEach(b=>b.onclick=()=>{ const ok=+b.dataset.k===q.a; per[t.id]=per[t.id]||{s:0,n:0}; per[t.id].n++; if(ok){score++; per[t.id].s++;} $$('.qz-opts button',el).forEach(x=>{ x.disabled=true; if(+x.dataset.k===q.a) x.classList.add('right'); }); if(!ok){ b.classList.add('wrong'); missed.push(q); }
+      $('#qzE',el).innerHTML=`<div class="qz-exp"><b>${ok?'Correct.':'Not quite.'}</b> ${esc(q.e||'')} ${o?'':`<a href="#t-${t.id}">Revise ${esc(t.id)}</a>`}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="qzN2">${i+1<pool.length?'Next question →':'See result'}</button></div>`; $('#qzN2',el).onclick=()=>{i++;render();}; $('#qzN2',el).focus(); });
   }
   render();
+}
+
+/* ---------- GUIDED LEARNING ----------
+   One lesson per topic page: watch, read, quiz, exam questions. Everything except the videos comes from the
+   rest of the app, so quiz scores, exam marks and "revised" ticks count in both places.
+   S.learn[id] = {w: watched, r: read (timestamps), p: seconds into the video, s: last step} */
+const LV=window.LEARN||{};
+const LESSONS=D.topics;
+const STEPS=['Watch','Notes','Quiz','Exam questions'];
+const mins=s=>s<90?'1 min':Math.round(s/60)+' min';
+const lrec=id=>(S.learn[id]=S.learn[id]||{});
+const picks={};
+/* up to three questions, easiest first: a short and a long past-paper one plus an AI one.
+   Ones that need topics from later lessons are only used if there is nothing else. */
+function lessonQs(t){
+  if(picks[t.id]) return picks[t.id];
+  const at=id=>id[0]==='X'?-1:LESSONS.findIndex(x=>x.id===id), here=t.group==='X'?999:at(t.id);
+  if(t.id==='X.2') return picks[t.id]=['2025-1(c)','2025-9','2025-11'].map(id=>D.pp.find(q=>q.id===id)).filter(Boolean);
+  const rank=q=>(q.topics.every(x=>at(x)<=here)?0:2)+(q.topics[0]===t.id?0:1);
+  const all=ALLQ.filter(q=>q.topics.includes(t.id)).sort((a,b)=>rank(a)-rank(b)||a.marks-b.marks||b.id.localeCompare(a.id,undefined,{numeric:true}));
+  const best=l=>l.filter(q=>rank(q)===rank(l[0]));
+  const pp=best(all.filter(q=>q.src==='pp')), ai=all.filter(q=>q.src==='ai');
+  const out=[pp[0],pp.length>1?pp[pp.length-1]:null,ai[0]].filter(Boolean);
+  all.forEach(q=>{ if(out.length<3&&!out.includes(q)) out.push(q); });
+  return picks[t.id]=out.sort((a,b)=>a.marks-b.marks);
+}
+const marked=q=>S.exam[q.id]&&S.exam[q.id].got!=null;
+function stepsDone(t){ const r=S.learn[t.id]||{}; const qs=lessonQs(t); return [!!r.w,!!(r.r||S.revised[t.id]),!!(S.quiz[t.id]&&S.quiz[t.id].length),qs.length>0&&qs.every(marked)]; }
+const lessonDone=t=>stepsDone(t).every(Boolean);
+function nextLesson(){ const at=S.learnAt&&topicById[S.learnAt]; if(at&&!lessonDone(at)) return at; const i=at?LESSONS.indexOf(at):-1; return LESSONS.slice(i+1).concat(LESSONS).find(t=>!lessonDone(t))||null; }
+const dots=t=>`<span class="lsn-dots" role="img" aria-label="${stepsDone(t).filter(Boolean).length} of 4 steps done">${stepsDone(t).map(d=>`<i class="${d?'on':''}"></i>`).join('')}</span>`;
+function learnBanner(){
+  const n=LESSONS.filter(lessonDone).length, nx=nextLesson();
+  return `<a class="card lsn-banner" href="#${nx?'learn-'+nx.id:'learn'}">${nx&&LV[nx.id]?`<img src="learn/${nx.id}.jpg" alt="" loading="lazy">`:''}<div><span class="eyebrow">Guided learning · ${n} of ${LESSONS.length} lessons done</span><h3>${nx?`${S.learnAt?'Next up':'Start here'}: ${esc(nx.title)}`:'Every lesson done'}</h3><p class="muted">Watch a short video, read the notes, take the quiz, then answer exam questions and check them against model answers.</p></div></a>`;
+}
+function viewLearn(v){
+  const n=LESSONS.filter(lessonDone).length, nx=nextLesson();
+  v.innerHTML=`<div class="lsn-top"><div><span class="eyebrow">Edexcel 9DT0 · ${LESSONS.length} lessons</span><h1>Guided learning</h1>
+    <p class="muted" style="max-width:64ch">Work through the whole course in order. Each lesson has a short video, the notes, a quiz, then exam questions with mark schemes and model answers. You can skip around whenever you like.</p>
+    <div class="row">${nx?`<a class="btn primary" href="#learn-${nx.id}">${S.learnAt?'Continue':'Start'}: ${esc(nx.id)} ${esc(nx.title)}</a>`:''}${LV.intro?'<button class="btn" id="lsnIntro">How the videos work (41 seconds)</button>':''}</div></div>
+    <div class="card lsn-total"><div class="ring" style="--p:${Math.round(n/LESSONS.length*100)}"><b>${n}</b></div><span class="muted">of ${LESSONS.length} lessons done</span></div></div>
+  <div id="lsnIntroBox"></div>
+  <div class="stack" style="gap:26px;margin-top:24px">${Object.entries(D.groups).map(([g,name])=>{ const ts=LESSONS.filter(t=>t.group===g); return `<section class="tgroup"><div class="tgroup-head"><span class="tnum">${g==='X'?'+':g}</span><h2>${esc(name)}</h2><span class="muted lsn-count">${ts.filter(lessonDone).length} of ${ts.length} done</span></div>
+    <div class="lsn-list">${ts.map(t=>`<a class="lsn-row${nx===t?' now':''}" href="#learn-${t.id}"><span class="qid mono">${esc(t.id)}</span><span class="lsn-name"><b>${esc(t.title)}</b><small>${LV[t.id]?mins(LV[t.id].d)+' video':'Interactive labs'} · ${t.quiz.length} quiz questions · ${lessonQs(t).length} exam questions</small></span>${lessonDone(t)?'<span class="chip good">Done</span>':dots(t)}</a>`).join('')}</div></section>`; }).join('')}</div>`;
+  const ib=$('#lsnIntro'); if(ib) ib.onclick=()=>{ ib.remove(); lessonVideo($('#lsnIntroBox'),'intro',null,true); };
+}
+/* the player: normal controls, plus chapters and a stop at each question so there is time to answer */
+function lessonVideo(el,id,onEnd,autoplay){
+  const L=LV[id], keep=id!=='intro', rec=keep?lrec(id):{};
+  const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  el.innerHTML=`<div class="lsn-video"><div class="lsn-screen"><video controls playsinline preload="metadata" poster="learn/${id}.jpg" src="learn/${id}.mp4"><track kind="captions" srclang="en" label="English" src="learn/${id}.vtt"></video>
+    <div class="lsn-stop" hidden role="status"><div><b>Your turn</b><span>Write your answer on paper first.</span></div><button class="btn primary">Show the answer</button></div></div>
+    <div class="lsn-side"><div class="lsn-chaps" aria-label="Chapters">${L.ch.map(([t,n,q])=>`<button data-t="${t}" class="${q?'q':''}"><span class="mono">${clock(t)}</span><span>${esc(n)}</span></button>`).join('')}</div>
+    <div class="lsn-opts"><label class="field">Speed<select>${[.75,1,1.25,1.5,2].map(x=>`<option value="${x}"${x===(S.settings.rate||1)?' selected':''}>${x}×</option>`).join('')}</select></label><label class="toggle"><input type="checkbox" class="cc"${S.settings.cc?' checked':''}> Captions</label>${L.stop.length?`<label class="toggle"><input type="checkbox" class="qs"${S.settings.qstop===false?'':' checked'}> Stop at questions</label>`:''}</div></div></div>`;
+  const vid=$('video',el), stop=$('.lsn-stop',el), btns=$$('.lsn-chaps button',el), tt=vid.textTracks[0];
+  let last=0, at=null, off=false;
+  const hide=()=>{ stop.hidden=true; at=null; };
+  tt.mode=S.settings.cc?'showing':'hidden';
+  vid.playbackRate=vid.defaultPlaybackRate=S.settings.rate||1;
+  $('select',el).onchange=e=>{ S.settings.rate=+e.target.value; vid.playbackRate=vid.defaultPlaybackRate=S.settings.rate; save(); };
+  $('.cc',el).onchange=e=>{ S.settings.cc=e.target.checked; tt.mode=S.settings.cc?'showing':'hidden'; save(); };
+  const qs=$('.qs',el); if(qs) qs.onchange=()=>{ S.settings.qstop=qs.checked; save(); };
+  btns.forEach(b=>b.onclick=()=>{ vid.currentTime=+b.dataset.t+.05; vid.play().catch(()=>{}); });
+  vid.addEventListener('loadedmetadata',()=>{ if(rec.p>5&&rec.p<L.d-8) vid.currentTime=rec.p; },{once:true});
+  vid.addEventListener('seeking',()=>{ last=vid.currentTime; if(at&&Math.abs(vid.currentTime-at[0])>1) hide(); });
+  vid.addEventListener('play',hide);
+  vid.addEventListener('timeupdate',()=>{ if(off) return; const c=vid.currentTime;
+    let k=-1; L.ch.forEach(([t],i)=>{ if(c>=t) k=i; }); btns.forEach((b,i)=>b.classList.toggle('on',i===k));
+    if(!vid.paused&&(!qs||qs.checked)){ const s=L.stop.find(([t])=>last<t&&c>=t&&c<t+2); if(s){ vid.pause(); at=s; stop.hidden=false; if(!document.fullscreenElement) stop.scrollIntoView({block:'nearest',behavior:'smooth'}); } }
+    last=c; if(keep&&Math.abs(c-(rec.p||0))>4){ rec.p=Math.round(c); save(); } });
+  $('button',stop).onclick=()=>{ const s=at; hide(); if(s) vid.currentTime=s[1]; vid.play().catch(()=>{}); };
+  vid.addEventListener('ended',()=>{ if(keep){ rec.p=0; save(); } if(onEnd) onEnd(); });
+  vid.addEventListener('error',()=>{ if(!$('.lsn-err',el)) el.prepend(h('<div class="empty lsn-err" style="margin-bottom:12px">The video could not load. Check your connection and refresh the page, or go straight to the notes.</div>')); });
+  cleanup.push(()=>{ off=true; vid.pause(); vid.removeAttribute('src'); vid.load(); });
+  if(autoplay) vid.play().catch(()=>{});
+}
+function viewLesson(v,id,step){
+  const t=topicById[id]; if(!t){ v.innerHTML='<div class="empty">Lesson not found. <a href="#learn">All lessons</a></div>'; return; }
+  const rec=lrec(id), ix=LESSONS.indexOf(t), nx=LESSONS[ix+1], qs=lessonQs(t);
+  S.learnAt=id;
+  if(!step){ const d=stepsDone(t); step=rec.s&&rec.s<5?rec.s:d.every(Boolean)?5:1; }
+  step=Math.min(5,Math.max(1,step)); rec.s=step; save();
+  const go2=n=>go(`learn-${id}_${n}`);
+  const first=LV[id]?'Watch':'Explore';
+  const sub=[LV[id]?mins(LV[id].d):t.sims.length+' labs',Math.max(1,Math.round(t.html.replace(/<[^>]+>/g,' ').split(/\s+/).length/200))+' min read',t.quiz.length+' questions',qs.reduce((a,q)=>a+q.marks,0)+' marks'];
+  v.innerHTML=`<div class="lsn-head"><span class="eyebrow"><a href="#learn">Guided learning</a> / Lesson ${ix+1} of ${LESSONS.length}</span><h1><span class="mono lsn-id">${esc(t.id)}</span>${esc(t.title)}</h1></div>
+  <nav class="lsn-steps" aria-label="Lesson steps"></nav><div id="lsnBody"></div><div class="lsn-foot" id="lsnFoot"></div>`;
+  const steps=()=>{ const d=stepsDone(t); $('.lsn-steps',v).innerHTML=STEPS.map((s,i)=>`<a href="#learn-${id}_${i+1}" class="${d[i]?'done':''}"${step===i+1?' aria-current="step"':''}><span class="n">${d[i]?'✓':i+1}</span><span><b>${i?s:first}</b><small>${sub[i]}</small></span></a>`).join(''); };
+  steps();
+  const body=$('#lsnBody'), foot=$('#lsnFoot');
+  const setFoot=(label,fn,primary=true)=>{ foot.innerHTML=`${step>1?`<button class="btn" data-b>← ${step===2?first:STEPS[step-2]}</button>`:'<a class="btn" href="#learn">← All lessons</a>'}${label?`<button class="btn ${primary?'primary':''}" data-n>${label}</button>`:''}`; const b=$('[data-b]',foot); if(b) b.onclick=()=>go2(step-1); const n=$('[data-n]',foot); if(n) n.onclick=fn; };
+  if(step===1){
+    const tick=()=>{ rec.w=rec.w||Date.now(); save(); steps(); };
+    if(LV[id]) lessonVideo(body,id,()=>{ tick(); toast('Video done. Now read the notes.'); });
+    else { body.innerHTML=`<p class="muted">There is no video for this one. Try the simulations, then read the notes.</p><div class="stack">${t.sims.filter(s=>LABS[s]).map(s=>`<div class="lab"><h3 style="margin-bottom:10px">${esc(LABS[s].title)}</h3><div data-labmount="${s}"></div></div>`).join('')}</div>`; $$('[data-labmount]',body).forEach(el=>mountLab(el.dataset.labmount,el)); }
+    setFoot('Next: notes →',()=>{ tick(); go2(2); });
+  }
+  if(step===2){
+    body.innerHTML=`<div class="lsn-notes"><article class="notes">${t.html}</article><h2 style="margin:28px 0 12px">Key terms</h2><div class="terms">${t.terms.map(([a,b])=>`<div class="term"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div></div>`; abbrify(body);
+    setFoot("I've read these. Next: quiz →",()=>{ rec.r=rec.r||Date.now(); S.revised[id]=S.revised[id]||Date.now(); save(); go2(3); });
+  }
+  if(step===3){ runQuiz(body,[id],10,{next:'Next: exam questions →',done:()=>go2(4),tick:()=>{ steps(); setFoot('',null); }}); setFoot(S.quiz[id]&&S.quiz[id].length?'Skip to exam questions →':'Skip the quiz →',()=>go2(4),false); }
+  if(step===4){
+    const show=q=>{ renderQuestion(body,q,qs,n=>{ show(n); window.scrollTo({top:0}); },{label:`Question ${qs.indexOf(q)+1} of ${qs.length}`,saved:()=>{ steps(); bar(); }}); bar(q); };
+    let cur=null; const bar=q=>{ cur=q||cur; const after=qs[qs.indexOf(cur)+1]; setFoot(after?'Next question →':'Finish lesson →',()=>{ if(after){ show(after); window.scrollTo({top:0}); } else go2(5); },!!marked(cur)); };
+    show(qs.find(q=>!marked(q))||qs[0]);
+  }
+  if(step===5){
+    const d=stepsDone(t), qz=S.quiz[id]||[], es=examStats(qs), left=d.map((x,i)=>x?null:i+1).filter(Boolean);
+    body.innerHTML=`<div class="card lsn-end"><h2>${left.length?'Nearly there':'Lesson done'}</h2>
+     <p class="muted">${left.length?`Still to do: ${left.map(i=>`<a href="#learn-${id}_${i}">${i===1?first:STEPS[i-1]}</a>`).join(', ')}. You can come back to ${left.length>1?'them':'it'} later.`:'All four steps are ticked off.'}</p>
+     <section class="lsn-scores"><div class="stat"><b>${qz.length?qz[qz.length-1].s+'/'+qz[qz.length-1].n:'–'}</b><span>Last quiz</span></div><div class="stat"><b>${es.n?es.got+'/'+es.max:'–'}</b><span>Exam marks (${es.n} of ${qs.length} marked)</span></div><div class="stat"><b>${topicProgress(t)}%</b><span>Topic progress</span></div></section>
+     <h3>How confident are you?</h3><div class="conf" id="lsnConf">${[['r','Not yet'],['a','Partly'],['g','Confident']].map(([k,l])=>`<button class="${k}" data-c="${k}" aria-pressed="${S.conf[id]===k}">${l}</button>`).join('')}</div>
+     <h3>More practice</h3><div class="row"><a class="btn btn-sm" href="#flashcards_${id}">${t.flash.length} flashcards</a><a class="btn btn-sm" href="#exam_${id}">All exam questions on this</a>${LV[id]?t.sims.filter(s=>LABS[s]).map(s=>`<a class="btn btn-sm" href="#lab-${s}">Lab: ${esc(LABS[s].title)}</a>`).join(''):''}<a class="btn btn-sm" href="#t-${id}">Topic page</a></div></div>`;
+    $$('#lsnConf button').forEach(b=>b.onclick=()=>{ S.conf[id]=b.dataset.c; save(); $$('#lsnConf button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+    setFoot(nx?`Next lesson: ${esc(nx.title)} →`:'All lessons',()=>go(nx?'learn-'+nx.id:'learn'));
+  }
 }
 
 /* ---------- EXAM QUESTIONS ---------- */
@@ -449,12 +570,13 @@ function viewQuestion(v,key){
   renderQuestion(v,q,ALLQ.filter(x=>S.settings.ai||x.src==='pp'));
 }
 /* inline=onNav(q|null): used inside a topic's Exam tab so the student never leaves the topic page */
-function renderQuestion(v,q,list,onNav){
+/* o (guided lessons): label = heading in place of the back button, saved = called when a score is saved */
+function renderQuestion(v,q,list,onNav,o){
   const ix=list.indexOf(q); const prev=list[ix-1], next=list[ix+1];
   const r=S.exam[q.id]||{}; const revealed=!!r.rev;
   const lbl=q.src==='pp'?`${q.year} · Question ${q.q}`:'AI-generated practice question';
   const navBtn=(x,txt)=>onNav?`<button class="btn btn-sm" data-qnav="${qkey(x.id)}">${txt}</button>`:`<a class="btn btn-sm" href="#q-${qkey(x.id)}">${txt}</a>`;
-  v.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px">${onNav?`<button class="btn btn-sm" data-qback>← Back to this topic's questions</button><span class="eyebrow">${esc(lbl)} · ${ix+1} of ${list.length}</span>`:`<span class="eyebrow"><a href="#exam">Exam questions</a> / ${esc(lbl)}</span>`}<div class="row">${prev?navBtn(prev,'← Previous'):''}${next?navBtn(next,'Next →'):''}</div></div>
+  v.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px">${o?`<span class="eyebrow">${esc(o.label)} · ${esc(lbl)}</span>`:onNav?`<button class="btn btn-sm" data-qback>← Back to this topic's questions</button><span class="eyebrow">${esc(lbl)} · ${ix+1} of ${list.length}</span>`:`<span class="eyebrow"><a href="#exam">Exam questions</a> / ${esc(lbl)}</span>`}<div class="row">${prev?navBtn(prev,'← Previous'):''}${next?navBtn(next,'Next →'):''}</div></div>
   <div class="exam">
    <section class="paper">
     <div class="row" style="justify-content:space-between"><span class="qnum">${q.src==='pp'?esc(q.q):'Practice'}</span><span class="row">${q.src==='ai'?'<span class="chip ai">AI-generated</span>':`<span class="chip">Edexcel ${esc(q.year)}</span>`}${q.topics.map(topicChip).join('')}</span></div>
@@ -478,7 +600,7 @@ function renderQuestion(v,q,list,onNav){
   const ans=$('#ans'); ans.addEventListener('input',()=>{ S.answers[q.id]=ans.value; save(); });
   const reveal=()=>{ $('#veil').classList.remove('hidden'); $('#veil2').classList.remove('hidden'); S.exam[q.id]=Object.assign(S.exam[q.id]||{},{rev:1}); save(); };
   $('#reveal').onclick=reveal;
-  $('#saveGot').onclick=()=>{ const g=Math.max(0,Math.min(q.marks,parseInt($('#got').value,10))); if(isNaN(g)) return; S.exam[q.id]=Object.assign(S.exam[q.id]||{},{got:g,ts:Date.now(),rev:1}); save(); $('#gotMsg').textContent='Saved'; toast(`Saved ${g}/${q.marks}`); };
+  $('#saveGot').onclick=()=>{ const g=Math.max(0,Math.min(q.marks,parseInt($('#got').value,10))); if(isNaN(g)) return; S.exam[q.id]=Object.assign(S.exam[q.id]||{},{got:g,ts:Date.now(),rev:1}); save(); $('#gotMsg').textContent='Saved'; toast(`Saved ${g}/${q.marks}`); if(o) o.saved(); };
   const aiBtn=$('#aiMark');
   aiBtn && (aiBtn.onclick=async()=>{
     if(!sampleCap) return; const a=ans.value.trim(); if(a.length<5){ toast('Write an answer first'); return; }
@@ -607,7 +729,7 @@ function viewProgress(v){
   <div class="tbl"><table><thead><tr><th>Page</th><th>Progress</th><th>Confidence</th><th>Best quiz</th><th>Exam marks</th></tr></thead><tbody>${ts.map(t=>{ const p=topicProgress(t); const qz=S.quiz[t.id]; const best=qz&&qz.length?Math.round(Math.max(...qz.map(x=>x.s/x.n))*100)+'%':'–'; const st=examStats(ALLQ.filter(q=>q.topics.includes(t.id))); return `<tr><td><a href="#t-${t.id}">${esc(t.id)} ${esc(t.title)}</a></td><td style="min-width:140px"><div class="bar"><i style="width:${p}%"></i></div></td><td><span class="rag ${S.conf[t.id]||''}"></span></td><td class="mono">${best}</td><td class="mono">${st.max?st.got+'/'+st.max:'–'}</td></tr>`; }).join('')}</tbody></table></div>`;
   $('#exp').onclick=async()=>{ const data=JSON.stringify(S,null,1); const fn=`traintanmay-progress-${new Date().toISOString().slice(0,10)}.json`; if(dlCap){ try{ await dlCap.save({filename:fn,data}); toast('Backup saved'); }catch(e){ if(e&&e.code!=='declined') toast('Could not save the backup here'); } } else { const ta=h(`<textarea readonly style="margin-top:10px">${esc(data)}</textarea>`); $('#exp').parentElement.after(ta); ta.select(); toast('Copy this text and keep it safe'); } };
   $('#imp').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ const p=JSON.parse(rd.result); if(!p||typeof p!=='object'||!('flash' in p)) throw 0; S=ttAddIn(S,p); save(); toast('Backup added to your progress'); route(); }catch(err){ toast('That file is not a TrainTanmay backup'); } }; rd.readAsText(f); e.target.value=''; };
-  $('#rst').onclick=()=>ttSure3('all your Design & Technology progress',()=>{ const th=S.settings; S={revised:{},conf:{},flash:{},quiz:{},exam:{},answers:{},days:[],last:null,settings:th}; save(); toast('Progress reset'); route(); });
+  $('#rst').onclick=()=>ttSure3('all your Design & Technology progress',()=>{ const th=S.settings; S={revised:{},conf:{},flash:{},quiz:{},exam:{},answers:{},learn:{},days:[],last:null,settings:th}; save(); toast('Progress reset'); route(); });
 }
 
 /* ---------- SEARCH ---------- */

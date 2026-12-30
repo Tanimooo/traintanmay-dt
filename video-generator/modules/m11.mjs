@@ -1,0 +1,165 @@
+import {C,svg,g,text,box,arrow,label,iso,isoBox,cyl,ball,axes,shade} from '../lib/draw.mjs';
+const W='#FFFFFF',K='#0B1222';
+const at=(x,y,k,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${s}</g>`;
+const p=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+const ln=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const rc=(x,y,w,h,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
+const ci=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const tag=(x,y,s,o={})=>text(x,y,s,{size:28,...o});
+/* the running example: a leakproof travel mug, about 200 wide and 340 high, centred on 0,0 */
+const lid=rc(-78,-172,156,46,'#334155',12)+rc(-26,-196,52,30,C.amber,8)+rc(-86,-132,172,18,'#475569',6);
+const mugBody=p('M-80,-116 H80 L62,160 Q60,172 48,172 H-48 Q-60,172 -62,160Z',C.cyan)+p('M-70,-116 H-42 L-34,172 H-50 Q-56,170 -56,160Z','#8FDCFF','opacity=".55"')+p('M-75,-34 H75 L70,44 H-70Z','#1E3A5F')+[0,1,2,3].map(i=>ln(`M${-46+i*28},76 l12,20 l-12,20 l12,20`,shade(C.cyan,.65),5)).join('');
+const brand=(x=0,y=16)=>`<text x="${x}" y="${y}" font-size="34" font-weight="900" text-anchor="middle" style="fill:${W}">MUGLY</text>`;
+const mug=lid+mugBody+brand();
+const person=(x,y,k,c='#64748B')=>at(x,y,k,rc(-36,-40,72,120,c,20)+ci(0,-74,30,'#E8B98F'));
+const doc=(x,y,k=1)=>at(x,y,k,rc(-45,-60,90,120,W,8)+ln('M-28,-34 H28 M-28,-10 H28 M-28,14 H10',C.steel,7));
+const ico=(...c)=>svg(300,190,...c);
+/* survey slips: 20 answers sorted into four bars */
+const cols=[[10,C.amber],[5,C.cyan],[3,C.violet],[2,C.steel]],ord=[7,14,2,19,10,5,16,0,12,8,18,3,11,6,15,1,17,9,4,13];
+let sN=0;const slips=cols.flatMap(([n,c],j)=>Array.from({length:n},(_,i)=>{const k=ord[sN++],x=90+(k%4)*150+(k%3)*14,y=130+Math.floor(k/4)*108+(k%2)*22,X=950+j*165,Y=590-i*44;
+ return g('data-b="1"',g(`data-move="2+${(i*.12).toFixed(2)}:${X-x},${Y-y},1.1"`,`<rect x="${x}" y="${y}" width="110" height="38" rx="6" fill="#E2E8F0" data-fill="2:${c}"/>`,ln(`M${x+16},${y+19} h${50+(k%4)*8}`,'#475569',5)))}));
+/* break-even graph: fixed 12k, variable 4, price 10. x: 4000 units = 860px, y: 14px per thousand */
+const bx=u=>170+u*.215,by=v=>680-v*14;
+/* unit cost curve */
+const ux=n=>150+n*.43,uy=v=>680-v*24,cur='M'+[370,400,500,600,700,800,1000,1200,1400,1700,2000].map(n=>`${ux(n).toFixed(1)},${uy(8000/n+2).toFixed(1)}`).join('L');
+const F=iso(330,560,1);
+
+export default {num:11,title:'Information handling, modelling and planning',chips:['Market research','Innovation','Feasibility','Costing','Intellectual property','Standards'],
+intro:'Topic eleven: how a company decides what to make, what it will cost, and how to protect it.',scenes:[
+{type:'section',ref:'11.1',title:'From data to decisions',sub:'Marketing, innovation management and feasibility studies',say:'Start with the market, not the product.'},
+{type:'diagram',kicker:'11.1 Marketing analysis',title:'Four things to know before you design',svg:svg(1800,806,
+ at(900,400,1.35,mug),
+ box(90,90,540,220,'Industry overview\nsize, trends, growth',{size:34,attr:'data-b="1"'}),box(1170,90,540,220,'Target market\nage, income, lifestyle, needs',{size:34,attr:'data-b="2"',stroke:C.green}),
+ box(90,490,540,220,'Competition\nrivals, strengths, share',{size:34,attr:'data-b="3"',stroke:C.red}),box(1170,490,540,220,'Pricing and forecast\nprice point, expected sales',{size:34,attr:'data-b="4"',stroke:C.amber}),
+ arrow(640,200,750,280,{attr:'data-b="1"'}),arrow(1160,200,1050,280,{attr:'data-b="2"'}),arrow(640,600,750,530,{attr:'data-b="3"'}),arrow(1160,600,1050,530,{attr:'data-b="4"'})),
+ say:['Our example is a travel mug. First, the industry: is it growing?','Second, the target market. Who buys, and what do they need?','Third, the competition. What do rivals do badly?','Fourth, price and sales forecast.']},
+{type:'diagram',kicker:'11.1 Research techniques',title:'Primary, secondary and digital research',svg:svg(1800,806,
+ [0,1,2].map(i=>g(`data-b="${i+1}"`,rc(50+i*580,40,540,726,C.panel,20,`stroke="${[C.cyan,C.violet,C.amber][i]}" stroke-width="3"`))).join(''),
+ g('data-b="1"',person(230,300,1.05,C.cyan),person(410,300,1.05),p('M270,90 H400 Q414,90 414,104 V150 Q414,164 400,164 H312 L282,190 V164 H270 Q256,164 256,150 V104 Q256,90 270,90Z',W),ln('M280,115 H390 M280,138 H360',C.steel,7),tag(320,460,'Primary',{size:42,weight:800,color:C.cyan}),tag(320,515,'You collect it first-hand',{size:28,color:C.mute}),tag(320,585,'Surveys, interviews\nFocus groups\nObservation, user trials',{size:31,lh:48})),
+ g('data-b="2"',doc(840,260,1.25),doc(900,250,1.25),doc(960,240,1.25),tag(900,460,'Secondary',{size:42,weight:800,color:C.violet}),tag(900,515,'It already exists',{size:28,color:C.mute}),tag(900,585,'Market reports\nGovernment statistics\nTrade journals, sales data',{size:31,lh:48})),
+ g('data-b="3"',rc(1400,90,160,290,'#334155',22),rc(1412,112,136,236,'#0EA5E9',8),ln('M1430,310 V260 M1462,310 V220 M1494,310 V240 M1526,310 V170',W,14),p('M1590,235 Q1640,185 1690,235 Q1640,285 1590,235Z',W),ci(1640,235,18,C.amber),ci(1640,235,8,K),tag(1480,460,'Digital',{size:42,weight:800,color:C.amber}),tag(1480,515,'Fast, huge, targeted',{size:28,color:C.mute}),tag(1480,585,'App and web surveys\nSocial media analytics\nEye tracking',{size:31,lh:48}))),
+ say:['Primary research is new data you collect yourself. It fits your exact question, but it is slow.','Secondary research already exists. It is quicker, but may be out of date.','Digital tools reach specific demographic groups fast. But personal data must be handled within data protection law.']},
+{type:'diagram',kicker:'11.1 Raw and analysed data',title:'Raw data hides the answer',svg:svg(1800,806,
+ g('data-b="1"',g('data-out="2+1"',tag(380,70,'20 raw survey answers',{size:34,color:C.mute}))),
+ g('data-b="2"',tag(1255,70,'Analysed: what annoys mug users?',{size:34}),ln('M915,640 H1590',C.ink,5),['Leaks','Heavy','Cools fast','Other'].map((s,i)=>tag(1005+i*165,685,s,{size:27})).join(''),['50%','25%','15%','10%'].map((s,i)=>tag(1005+i*165,740,s,{size:36,weight:800,color:cols[i][1]})).join('')),
+ slips,
+ g('data-b="3"',tag(330,300,'Gap in the market',{size:38,weight:800,color:C.green}),at(330,520,.95,mug),tag(330,745,'A mug that never leaks',{size:30,color:C.green}))),
+ say:['Raw data is unprocessed. Twenty separate answers tell you very little.','Collate it into percentages and a pattern appears. Half of users complain about leaks.','That is a gap in the market. Analysed data encourages enterprise, because it lowers the risk of investing in a new product.']},
+{type:'question',command:'Explain',marks:3,q:'Explain **one** advantage of using analysed data rather than raw data when planning a new product.',model:[{t:'Analysed data shows trends and percentages',mark:'1'},{t:'so gaps in the market are easier to identify',mark:'1'},{t:'and the company risks less money on a product nobody wants.',mark:'1'}],tip:'Two links after the point.'},
+{type:'diagram',kicker:'11.1 Innovation management',title:'Three teams, one overlap',svg:svg(1130,806,
+ g('data-b="1"',ci(425,290,235,C.amber,'fill-opacity=".28" stroke="#F59E0B" stroke-width="4"'),tag(332,235,'Management',{size:34,weight:800}),tag(332,280,'Is it viable?',{size:28})),
+ g('data-b="2"',ci(705,290,235,C.cyan,'fill-opacity=".28" stroke="#38BDF8" stroke-width="4"'),tag(785,235,'Designers',{size:34,weight:800}),tag(785,280,'Is it wanted?',{size:28})),
+ g('data-b="3"',ci(565,525,235,C.violet,'fill-opacity=".28" stroke="#A78BFA" stroke-width="4"'),tag(565,630,'Production engineers',{size:32,weight:800}),tag(565,675,'Can we make it?',{size:28})),
+ g('data-b="4" data-fx="pop"',ci(565,375,66,C.green),text(565,370,'Good\nidea',{size:28,weight:800,color:K}))),
+ points:[{h:'Management',t:'Set strategy and budget, and accept some **risk**.'},{h:'Designers',t:'Bring user needs, function and aesthetics.'},{h:'Production engineers',t:'Advise on materials, process, cost and quality.'},{h:'Work together early',t:'Problems found on screen cost far less than problems found in **tooling**.'}],
+ say:['Innovation has to be managed. Management asks whether the idea is viable.','Designers ask whether anyone wants it.','Production engineers ask whether it can be made at the right cost.','Bring them together from day one, and you avoid expensive changes later.']},
+{type:'diagram',kicker:'11.1 Encouraging creativity',title:'Many ideas in, one product out',svg:svg(1130,806,
+ g('data-b="1"',p('M150,190 H980 L660,470 V560 H470 V470Z',C.cyan,'fill-opacity=".12" stroke="#38BDF8" stroke-width="5"')),
+ [[330,120],[430,80],[520,125],[620,75],[710,122],[800,80],[890,118]].map(([x,y],i)=>g('data-b="1"',g(`data-move="2:${(565-x)*.45},${200+(i%3)*30},1.8;3:${565-x},${430-y+(i%2)*40},1.4"`,i==3?g('data-out="3+1.6"',ball(x,y,28,C.green)):g('data-out="3+0.7"',ball(x,y,28,[C.amber,C.violet,C.cyan][i%3]))))).join(''),
+ g('data-b="1"',tag(165,100,'Ideas from\neveryone',{size:28,color:C.mute})),
+ g('data-b="2"',tag(250,480,'Prototype and test',{size:30,color:C.amber}),arrow(250,430,370,360)),
+ g('data-b="3+1.6"',at(565,692,.52,mug),tag(800,700,'Developed further',{size:30,color:C.green}))),
+ points:[{h:'Generate freely',t:'Brainstorm **without criticism**. Suggestion schemes, staff rotation.'},{h:'Prototype quickly',t:'CAD and 3D printing test ideas cheaply. Failure is **learning**.'},{h:'Push and pull',t:'**Market pull**: users ask for it. **Technology push**: new technology seeks a use.'}],
+ say:['Creativity needs a safe culture. Brainstorm without criticism, reward suggestions, and rotate staff so thinking stays fresh.','Then prototype fast, and treat failure as learning, not blame.','Ideas come from market pull or technology push. Kodak built a digital camera in the nineteen seventies, but protected its film sales. Rivals took the market.']},
+{type:'flow',kicker:'11.1 Feasibility study',title:'Is the solution practicable?',steps:[
+ {h:'Technical',t:'Materials, processes and skills available?',svg:ico(rc(70,30,160,34,C.steel,6),rc(120,64,60,46,C.cyan,4),rc(70,110,160,34,C.steel,6),rc(60,150,180,18,'#475569',4))},
+ {h:'Economic',t:'Costs, price and funding add up?',svg:ico([0,1,2,3].map(i=>cyl(115,140-i*24,42,20,C.amber,{e:12})).join(''),[0,1].map(i=>cyl(205,140-i*24,42,20,C.amber,{e:12})).join(''))},
+ {h:'Market',t:'Enough demand to beat rivals?',svg:ico(at(105,115,.8,rc(-36,-40,72,110,C.green,20)+ci(0,-74,30,'#E8B98F')),at(195,115,.8,rc(-36,-40,72,110,C.green,20)+ci(0,-74,30,'#E8B98F')))},
+ {h:'Legal',t:'Standards met? Free of others\u2019 patents?',svg:ico(at(140,95,1.3,rc(-45,-60,90,120,W,8)+ln('M-28,-34 H28 M-28,-10 H28',C.steel,7)),ci(195,140,28,C.red))},
+ {h:'Operational',t:'Time, staff and sustainable resources?',svg:ico(ci(150,95,72,W),ci(150,95,72,'none',`stroke="${C.cyan}" stroke-width="10"`),ln('M150,95 V48 M150,95 L184,115',K,9))},
+ {h:'Decision',t:'Go, change it, or stop **before** spending.',svg:ico(ci(150,95,72,C.green),ln('M116,96 L142,122 L188,68',K,16))}],
+ say:['A feasibility study tests whether a solution is practicable. Can we actually make it?','Do the costs and price work?','Is there real demand?','Is it legal?','Do we have the time, people and resources?','Only then decide. Stopping now is far cheaper than stopping after you cut the tooling.']},
+{type:'question',command:'Discuss',marks:9,q:'A small company plans to invest in tooling for an injection moulded travel mug. Discuss the value of carrying out a **feasibility study** first.',model:[
+ {t:'Tooling is a large cost, so mistakes are hard to reverse.',mark:'Point'},{t:'Technical checks confirm wall thickness, material and cycle time.',mark:'Point'},{t:'Costing shows the price and **break-even** quantity.',mark:'Point'},{t:'Banks and investors are more likely to provide funds.',mark:'Link'},{t:'Market research tests demand against rivals.',mark:'Point'},{t:'Legal checks avoid infringing patents or failing standards.',mark:'Point'},{t:'But it costs money and time, so rivals may launch first.',mark:'Counter'},{t:'Forecasts are estimates, so some risk remains.',mark:'Counter'}],
+ tipSay:'Exam tip. Discuss means explore several sides, always applied to this company.',tip:'Levels marked. Explore several sides, in context.'},
+{type:'section',ref:'11.2',title:'Costing a project',sub:'Budgets, forecasts, break-even and planning for production',say:'Now the money.'},
+{type:'diagram',kicker:'11.2 Budgets',title:'A forecast looks ahead',svg:svg(1130,806,
+ axes(140,690,900,570,'Time','Sales'),
+ g('data-b="1" data-fx="draw"',ln('M140,600 L240,570 L340,580 L440,500 L560,450',C.cyan,8)),
+ g('data-b="1"',tag(330,430,'Past sales',{size:32,color:C.cyan}),`<line x1="560" y1="130" x2="560" y2="690" stroke="${C.mute}" stroke-width="3" stroke-dasharray="10 10"/>`,tag(560,105,'Today',{size:28,color:C.mute})),
+ g('data-b="2" data-fx="fade"',p('M560,450 L1000,200 V470Z',C.amber,'opacity=".18"'),`<line x1="560" y1="450" x2="1000" y2="320" stroke="${C.amber}" stroke-width="8" stroke-dasharray="20 14"/>`,tag(890,180,'Best case',{size:28,color:C.green}),tag(880,520,'Worst case',{size:28,color:C.red}),tag(680,300,'Forecast',{size:32,color:C.amber}))),
+ points:[{h:'Budget',t:'A plan of expected **income and spending** over a period.'},{h:'Forecast from',t:'Past data, market trends, government policy, long-term aims.'},{h:'Include',t:'Tooling, materials, labour, energy, transport, marketing, **contingency**.'}],
+ say:['A budget plans the income and spending. It starts with what you know: past sales and past costs.','A financial forecast extends that using market trends and government policy. Spreadsheets model the best and worst cases.','Budget from tooling to marketing, plus a contingency for surprises.']},
+{type:'diagram',kicker:'11.2 Fixed and variable costs',title:'Why unit cost falls with volume',svg:svg(1130,806,
+ [1,2,3].map((n,i)=>{const x=i*230-60,y=-i*230+60;const P=(a,b,c)=>[215+i*350+(a-b)*.866,600+(a+b)*.5-c];return isoBox(P,-55,-55,0,110,110,180,C.cyan,{attr:'data-b="1"'})+isoBox(P,-55,-55,180,110,110,60*n,C.violet,{attr:'data-b="2"'})+g('data-b="1"',tag(215+i*350,710,`${n},000 mugs`,{size:30}))+g('data-b="3"',tag(215+i*350,325-60*n,`£${12+4*n},000`,{size:32}),tag(215+i*350,760,`£${(12+4*n)/n} each`,{size:34,weight:800,color:C.amber}))}).join(''),
+ g('data-b="1"',rc(60,60,30,30,C.cyan,5),tag(105,85,'Fixed £12,000',{size:28,anchor:'start'})),g('data-b="2"',rc(60,110,30,30,C.violet,5),tag(105,135,'Variable £4 each',{size:28,anchor:'start'}))),
+ points:[{h:'Fixed costs',t:'Same at any output: **tooling, rent**, insurance.'},{h:'Variable costs',t:'Rise with output: **materials, packaging**, piecework labour.'},{h:'Unit cost',t:'Total cost ÷ quantity. Fixed costs are shared by more units.',b:3}],
+ say:['Fixed costs stay the same however many you make. Think tooling and rent.','Variable costs rise with every unit. Think materials and packaging.','At one thousand mugs, each costs sixteen pounds. At three thousand, just eight, because more mugs share the fixed cost.']},
+{type:'diagram',kicker:'11.2 Break-even',title:'Break-even: where the lines cross',svg:svg(1130,806,
+ axes(170,680,880,590,'Units sold (0 to 4,000)','Pounds'),
+ g('data-b="1" data-fx="draw"',ln(`M${bx(0)},${by(12)} H${bx(4000)}`,C.steel,7)),g('data-b="1"',tag(900,555,'Fixed cost £12,000',{size:27,color:C.steel})),
+ g('data-b="2" data-fx="draw"',ln(`M${bx(0)},${by(12)} L${bx(4000)},${by(28)}`,C.violet,8)),g('data-b="2"',tag(915,410,'Total cost',{size:29,color:C.violet})),
+ g('data-b="3" data-fx="draw"',ln(`M${bx(0)},${by(0)} L${bx(4000)},${by(40)}`,C.green,8)),g('data-b="3"',tag(720,190,'Revenue, £10 each',{size:29,color:C.green})),
+ g('data-b="4" data-fx="fade"',p(`M${bx(0)},${by(0)} V${by(12)} L${bx(2000)},${by(20)}Z`,C.red,'opacity=".25"'),p(`M${bx(2000)},${by(20)} L${bx(4000)},${by(40)} V${by(28)}Z`,C.green,'opacity=".25"'),tag(262,566,'Loss',{size:28,color:C.red}),tag(945,262,'Profit',{size:30,color:C.green})),
+ g('data-b="4"',`<line x1="600" y1="400" x2="600" y2="680" stroke="${C.amber}" stroke-width="4" stroke-dasharray="10 8"/>`,ci(600,400,14,C.amber),label(600,400,440,280,'Break-even\n2,000 units',{size:32,side:'l',color:C.amber}))),
+ points:[{h:'Fixed cost',t:'A flat line. You pay it even if you sell nothing.'},{h:'Total cost',t:'Fixed + (variable × quantity). Starts at the fixed cost.'},{h:'Revenue',t:'Price × quantity. Starts at zero.'},{h:'Break-even',t:'Fixed ÷ (price − variable)\n= 12,000 ÷ (10 − 4) = **2,000**'}],
+ say:['Watch it build. Fixed costs are a flat line at twelve thousand pounds.','Add four pounds per mug, and total cost climbs from there.','Sell at ten pounds, and revenue climbs from zero, but more steeply.','Where they cross, you break even. Twelve thousand, divided by ten minus four, is two thousand mugs. Beyond that, profit.']},
+{type:'question',command:'Calculate',marks:4,q:'A desk lamp has fixed costs of **£18,000** and variable costs of **£7** per lamp. It sells for **£15**. Calculate the break-even quantity, and the profit if 3,000 lamps are sold.',
+ say:'A desk lamp has fixed costs of eighteen thousand pounds and variable costs of seven pounds per lamp. It sells for fifteen pounds. Calculate the break-even quantity, and the profit if three thousand lamps are sold.',model:[
+ {t:'Contribution per lamp = 15 − 7 = **£8**',mark:'1',say:'Fifteen minus seven leaves eight pounds per lamp.'},{t:'Break-even = 18,000 ÷ 8 = **2,250 lamps**',mark:'1',say:'Eighteen thousand divided by eight is two thousand, two hundred and fifty lamps.'},{t:'Total cost of 3,000 = 18,000 + (7 × 3,000) = **£39,000**',mark:'1',say:'Total cost for three thousand is thirty-nine thousand pounds.'},{t:'Profit = (15 × 3,000) − 39,000 = 45,000 − 39,000 = **£6,000**',mark:'1',say:'Revenue is forty-five thousand, so profit is six thousand pounds.'}],tip:'Show every line. Each stage earns a mark.'},
+{type:'diagram',kicker:'11.2 Planning for production',title:'Planning an order for 2,000 mugs',svg:svg(1800,806,
+ g('data-b="1"',tag(320,80,'EMPLOYEES',{size:36,weight:800,color:C.cyan}),[0,1,2,3,4].map(i=>person(110+i*105,270,.8,C.cyan)).join(''),tag(320,430,'0.1 hours each × 2,000\n= 200 hours',{size:32,lh:46}),box(70,560,500,130,'5 people × 40 hours',{size:36})),
+ g('data-b="2"',tag(900,80,'MATERIALS',{size:36,weight:800,color:C.violet}),[[0,0],[1,0],[2,0],[0,1],[1,1]].map(([a,b])=>at(790+a*110+b*55,300-b*105,1,p('M-44,-40 Q-50,10 -46,46 H46 Q50,10 44,-40Z',C.violet)+p('M-44,-40 L-52,-52 H52 L44,-40Z',shade(C.violet,.7)))).join(''),tag(900,430,'0.2 kg each × 2,000 = 400 kg\n+ 5% waste allowance',{size:32,lh:46}),box(650,560,500,130,'Order 420 kg',{size:36,stroke:C.violet})),
+ g('data-b="3"',tag(1480,80,'SCALE',{size:36,weight:800,color:C.amber}),[0,1,2].map(r=>[0,1,2].map(c=>isoBox(iso(1480,258,.85),r*62-90,c*62-90,0,54,54,54,C.amber)).join('')).join(''),tag(1480,430,'One-off, batch, or mass?\nIt sets tooling and unit cost',{size:32,lh:46}),box(1230,560,500,130,'Batch production',{size:36,stroke:C.amber})),
+ g('data-b="3+3"',tag(900,755,'Get one wrong and you pay for idle staff, late orders or unsold stock',{size:30,color:C.mute}))),
+ say:['Plan the staff. A tenth of an hour each means two hundred hours: five people for one forty hour week.','Plan the materials, with a waste allowance.','Then choose the scale. One-off, batch or mass production decides how much tooling you can justify.']},
+{type:'diagram',kicker:'11.2 Selecting tools and processes',title:'Let quantity choose the process',svg:svg(1130,806,
+ axes(150,680,880,590,'Quantity (0 to 2,000)','Cost per unit'),
+ g('data-b="1" data-fx="draw"',ln(`M150,${uy(12)} H1010`,C.cyan,8)),g('data-b="1"',tag(880,345,'3D printing, £12 each',{size:28,color:C.cyan})),
+ g('data-b="2" data-fx="draw"',ln(cur,C.violet,8)),g('data-b="2"',tag(410,130,'Injection moulding',{size:28,color:C.violet,anchor:'start'}),tag(410,168,'£8,000 mould, £2 each',{size:28,color:C.violet,anchor:'start'})),
+ g('data-b="3"',`<line x1="${ux(800)}" y1="${uy(12)}" x2="${ux(800)}" y2="680" stroke="${C.amber}" stroke-width="4" stroke-dasharray="10 8"/>`,ci(ux(800),uy(12),14,C.amber),tag(470,585,'Switch at 800',{size:32,color:C.amber,anchor:'end'}))),
+ points:[{h:'Low volume',t:'No tooling, so 3D printing or hand work wins.'},{h:'High volume',t:'Costly tooling is spread over many units.'},{h:'Also check',t:'Material, accuracy, finish, lead time, and the **machines you own**.'}],
+ say:['Three D printing needs no mould, so each unit costs the same.','Injection moulding needs an expensive mould, but every extra unit is cheap.','Above eight hundred, moulding wins. Quantity matters, but so do material, accuracy, finish and lead time.']},
+{type:'question',command:'Calculate',marks:6,q:'200 brackets each need **0.3 kg** of steel at **£1.20** per kg. Add **10%** for waste. Tooling is **£150**. Labour is **8 hours** at **£16** per hour. Add **25%** profit. Calculate the price of **one**.',two:true,
+ say:'Two hundred brackets each need nought point three kilograms of steel, at one pound twenty per kilogram, plus ten per cent for waste. Tooling is one hundred and fifty pounds. Labour is eight hours at sixteen pounds. Add twenty-five per cent profit. What is the selling price of one bracket?',model:[
+ {t:'Steel = 200 × 0.3 = **60 kg**',mark:'1',say:'Steel: sixty kilograms.'},{t:'With waste = 60 × 1.10 = **66 kg**',mark:'1',say:'With waste, sixty-six.'},{t:'Steel cost = 66 × 1.20 = **£79.20**',mark:'1',say:'That costs seventy-nine pounds twenty.'},{t:'Labour = 8 × 16 = **£128**',mark:'1',say:'Labour is one hundred and twenty-eight pounds.'},{t:'Total = 79.20 + 150 + 128 = **£357.20**',mark:'1',say:'Add tooling: three hundred and fifty-seven pounds twenty.'},{t:'(357.20 × 1.25) ÷ 200 = **£2.23** each',mark:'1',say:'Add the profit, divide by two hundred: two pounds twenty-three each.'}],tip:'Only round at the very end.'},
+{type:'section',ref:'11.3',title:'Intellectual property',sub:'Patents, copyright, design rights and trade marks',say:'Next, protecting what you created.'},
+{type:'diagram',kicker:'11.3 Intellectual property',title:'One mug, four kinds of protection',svg:svg(1800,806,
+ at(790,470,1.45,mugBody+brand()),g('data-b="0"',g('data-move="1:0,-70,1.2"',at(790,470,1.45,lid))),
+ g('data-b="0"',at(1130,480,1,rc(-110,-190,220,390,C.wood,8)+rc(-110,-190,220,60,shade(C.wood,.75),8)+rc(-88,-108,176,190,'#FFF7E6',6)+ci(-30,-40,34,C.amber)+p('M-88,82 V40 L-40,0 L0,36 L36,-14 L88,46 V82Z',C.green)+ln('M-80,120 H80 M-80,148 H40',shade(C.wood,.5),9))),
+ g('data-b="1"',box(50,60,470,190,'PATENT\nhow the seal works\n(function)',{size:32,stroke:C.amber}),ln('M520,155 L672,170',C.amber,5),ci(672,170,9,C.amber)),
+ g('data-b="2"',box(50,520,470,190,'DESIGN RIGHT\nhow it looks: shape,\npattern (form)',{size:32}),ln('M520,615 L696,615',C.cyan,5),ci(696,615,9,W)),
+ g('data-b="3"',box(1300,60,450,190,'COPYRIGHT\npackaging artwork,\nmanual, website',{size:32,stroke:C.green}),ln('M1300,190 L1195,390',C.green,5),ci(1195,390,9,K)),
+ g('data-b="4"',box(1300,520,450,190,'TRADE MARK\nthe name and logo',{size:32,stroke:C.violet}),ln('M1300,690 H1000 L884,520',C.violet,5),ci(884,520,9,C.violet))),
+ say:['A patent protects how something works. Here, the new leakproof seal.','Design rights protect how it looks: the shape and surface pattern.','Copyright protects original artwork, drawings, text and software. Here, the packaging and the manual.','And a trade mark protects the brand: the name, logo or slogan.']},
+{type:'table',kicker:'11.3 Protection in the UK',title:'How you get it and how long it lasts',head:['Right','Protects','How','Lasts'],widths:[23,28,20,29],rows:[['Patent','New, inventive function','Apply to the IPO','Up to 20 years'],['Registered design','Appearance','Register at the IPO','Up to 25 years'],['Unregistered design right','3D shape and configuration','Automatic','Up to 10 years on sale, 15 max'],['Copyright','Artwork, drawings, text, software','Automatic','Creator’s life + 70 years'],['Trade mark','Name, logo, slogan','Register at the IPO for ®','10 years, renewable **for ever**']],
+ say:['Patents last up to twenty years, with renewal fees. You apply to the Intellectual Property Office.','Registered designs last up to twenty-five years, renewed every five.','Unregistered design right is free and automatic, but shorter and harder to prove.','Copyright is automatic too, and usually lasts for the creator\u2019s life plus seventy years.','A registered trade mark can go on for ever, if you renew it every ten years.']},
+{type:'flow',kicker:'11.3 Importance and implications',title:'The life of a patent',steps:[
+ {h:'Keep it secret',t:'Publishing first can lose the right. Use a **non-disclosure agreement**.',svg:ico(rc(95,85,110,85,C.amber,10),ln('M115,85 V60 C115,15 185,15 185,60 V85',C.steel,14),ci(150,122,12,K),rc(145,122,10,26,K))},
+ {h:'Search and file',t:'Slow and costly. Covers only the countries where it is granted.',svg:ico(at(130,95,1.3,rc(-45,-60,90,120,W,8)+ln('M-28,-34 H28 M-28,-10 H28 M-28,14 H10',C.steel,7)),ci(200,110,30,'none',`stroke="${C.cyan}" stroke-width="10"`),ln('M222,133 L248,162',C.cyan,14))},
+ {h:'Earn from it',t:'Sell without direct copies, or **license** it to others for royalties.',svg:ico([0,1,2,3].map(i=>cyl(110,140-i*24,42,20,C.amber,{e:12})).join(''),[0,1,2,3,4].map(i=>cyl(200,140-i*24,42,20,C.amber,{e:12})).join(''))},
+ {h:'Defend it',t:'You must spot copies and pay for **court action** yourself.',svg:ico(p('M150,14 L222,38 V96 C222,140 186,166 150,180 C114,166 78,140 78,96 V38Z',C.green),ln('M118,96 L142,122 L184,70',K,15))}],
+ say:['Why bother? Development is expensive, and copying is cheap. So keep the idea secret until you file.','Filing is slow and costly, and the design becomes public, so rivals can try to work around it.','In return, you can sell without direct copies, or license it for royalties. James Dyson did that in Japan.','But you must defend it yourself. Dyson took Hoover to court and won.']},
+{type:'question',command:'Explain',marks:4,q:'A company designs a folding stool with a **new locking hinge** and a **distinctive shape**. Explain **two** forms of intellectual property protection it should use.',model:[{t:'A **patent** for the locking hinge',mark:'1'},{t:'because it protects how a new invention works.',mark:'1'},{t:'A **registered design** for the stool’s shape',mark:'1'},{t:'because it stops rivals copying its appearance.',mark:'1'}],tip:'Patent for function, design right for form.'},
+{type:'question',command:'Multiple choice',marks:1,q:'Which form of protection applies **automatically**?',options:['Patent','Registered design','Copyright','Registered trade mark'],model:[{t:'**C**: copyright. The other three need an application.',mark:'1',say:'C. Copyright.'}]},
+{type:'section',ref:'11.4',title:'Standards',sub:'BSI and Kitemark, CEN and CE, ISO',say:'Finally, standards: agreed rules that make products safe and compatible.'},
+{type:'diagram',kicker:'11.4 Standards bodies',title:'Three bodies, three levels',svg:svg(1130,806,
+ g('data-b="3"',`<ellipse cx="565" cy="403" rx="530" ry="385" fill="${C.violet}" fill-opacity=".16" stroke="${C.violet}" stroke-width="4"/>`,tag(565,75,'WORLD: ISO',{size:36,weight:800,color:C.violet}),tag(565,120,'ISO 9001 quality, ISO 14001 environment',{size:27})),
+ g('data-b="2"',`<ellipse cx="565" cy="470" rx="420" ry="292" fill="${C.amber}" fill-opacity=".16" stroke="${C.amber}" stroke-width="4"/>`,tag(565,240,'EUROPE: CEN',{size:36,weight:800,color:C.amber}),tag(565,285,'EN 71 toy safety',{size:27})),
+ g('data-b="1"',`<ellipse cx="565" cy="545" rx="300" ry="190" fill="${C.cyan}" fill-opacity=".22" stroke="${C.cyan}" stroke-width="4"/>`,tag(565,455,'UK: BSI',{size:40,weight:800,color:C.cyan}),tag(565,505,'BS 1363 plugs',{size:28}),box(415,555,300,80,'Kitemark scheme',{size:28,stroke:C.green}))),
+ points:[{h:'BSI',t:'British Standards Institution. Publishes **BS** standards.'},{h:'CEN',t:'European Committee for Standardization. Publishes **EN** standards.'},{h:'ISO',t:'International Organization for Standardization. Opens **world** markets.'},{h:'Read the prefix',t:'**BS EN ISO** means adopted at all three levels.'}],
+ say:['The British Standards Institution publishes British Standards, and runs the Kitemark scheme.','CEN writes European standards, which national bodies such as BSI adopt.','ISO does the same worldwide. ISO nine thousand and one covers quality management.','So a B S, E N, ISO number is recognised at all three levels.']},
+{type:'diagram',kicker:'11.4 Kitemark and CE',title:'Tested by them, or declared by you?',svg:svg(1800,806,
+ g('data-b="1"',box(50,70,400,170,'Kitemark\n(BSI, voluntary)',{size:36,stroke:C.green})),
+ ['Independent\ntesting','Factory\naudited','Regular\nre-checks'].map((s,i)=>g(`data-b="1+${1+i}"`,arrow(460+i*340,155,520+i*340,155,{color:C.green}),box(530+i*340,80,260,150,s,{size:32,stroke:C.green}))).join(''),
+ g('data-b="1+4"',tag(1640,145,'Shows quality\nand safety',{size:30,color:C.green})),
+ g('data-b="2"',box(50,330,400,170,'CE mark\n(EU law, many goods)',{size:34,stroke:C.amber})),
+ ['Assess against\nEU rules','Keep technical\nevidence','Sign a\ndeclaration'].map((s,i)=>g(`data-b="2+${1+i}"`,arrow(460+i*340,415,520+i*340,415),box(530+i*340,340,260,150,s,{size:30,stroke:C.amber}))).join(''),
+ g('data-b="2+4"',tag(1640,405,'Allows sale\nin the EU',{size:30,color:C.amber})),
+ g('data-b="3"',box(50,590,400,150,'UKCA mark',{size:36,stroke:C.violet}),tag(490,655,'Introduced for Great Britain after Brexit.',{size:32,anchor:'start'}),tag(490,705,'CE marking is still accepted for many products.',{size:32,anchor:'start',color:C.mute}))),
+ say:['The Kitemark is voluntary. BSI tests the product independently, audits the factory, and keeps checking.','The CE mark is different. It is the manufacturer\u2019s own declaration that a product meets EU safety, health and environmental rules. Higher-risk products also need an outside body to assess them.','After Brexit, Great Britain introduced the U K C A mark, though CE is still accepted for many goods.']},
+{type:'diagram',kicker:'11.4 Implications: BS 1363',title:'How a standard shapes a product',svg:svg(1130,806,
+ g('data-b="0"',p('M250,120 H550 Q590,120 596,160 L620,440 Q622,480 590,500 L470,570 H330 L210,500 Q178,480 180,440 L204,160 Q210,120 250,120Z','#E2E8F0',`stroke="${C.steel}" stroke-width="10"`),
+  rc(355,490,90,270,'#475569',14),
+  ln('M385,496 C375,450 300,465 268,425',  '#2563EB',14),ln('M415,496 C425,460 520,495 530,450','#92400E',14),ln('M400,496 V270','#16A34A',14),ln('M400,496 V270','#FACC15',5,'stroke-dasharray="14 18"'),
+  rc(370,160,60,110,'#D4A017',6),rc(238,330,60,95,'#D4A017',6),rc(500,280,60,40,'#D4A017',6),rc(500,425,60,30,'#D4A017',6)),
+ g('data-b="0"',rc(508,318,44,110,'#F8FAFC',8,`stroke="${C.red}" stroke-width="5"`),rc(508,318,44,20,C.steel,4),rc(508,408,44,20,C.steel,4)),
+ g('data-b="0"',rc(330,505,140,40,C.violet,8,`stroke="${K}" stroke-width="3"`)),
+ g('data-b="1"',label(552,370,690,300,'Fuse stops\noverheating',{size:29}),label(470,525,690,610,'Cord grip stops\nwires pulling out',{size:29}),label(430,210,690,140,'Longer earth pin opens\nthe socket shutters',{size:29})),
+ tag(400,60,'Inside a 13 amp plug',{size:32,color:C.mute})),
+ points:[{h:'Designers',t:'Research standards **first**. They limit freedom but give proven data.'},{h:'Manufacturers',t:'Pay for tests and audits. Gain **market access**, fewer recalls.'},{h:'Consumers',t:'Safe, **compatible** parts and easy comparison. Price may rise slightly.'}],
+ say:['Take the British plug standard. The fuse, the cord grip and the long earth pin are all specified. So designers must work to the standard from the very start.','Manufacturers pay for testing and audits, but gain access to markets and suffer fewer recalls.','Consumers get products they can trust, that fit every socket in the country.']},
+{type:'question',command:'Explain',marks:3,q:'Explain **one** benefit to a **manufacturer** of having the Kitemark on its smoke alarm.',model:[{t:'It shows the alarm has been independently tested',mark:'1'},{t:'so consumers trust it more than an unmarked rival',mark:'1'},{t:'which can increase sales and support a higher price.',mark:'1'}],tip:'Check who the benefit is for.'},
+{type:'recap',title:'Topic 11 in one screen',cards:[{h:'Research',t:'Primary, secondary, digital. Analyse raw data to find the gap.'},{h:'Feasibility',t:'Technical, economic, market, legal, operational.'},{h:'Break-even',t:'Fixed costs ÷ (price − variable cost).'},{h:'IP',t:'Patent: function. Design: form. Copyright: artwork. Trade mark: brand.'},{h:'Kitemark or CE',t:'Kitemark: independently tested. CE: maker declares.'},{h:'Bodies',t:'BSI for the UK, CEN for Europe, ISO for the world.'}],
+ say:['Analyse the data to find the gap.','Check feasibility before you spend.','Know the break-even formula by heart.','Match each right to the part it protects.','Kitemark is tested. CE is declared.','And three bodies, three levels.']},
+]};

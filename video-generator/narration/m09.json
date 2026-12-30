@@ -1,0 +1,120 @@
+{
+ "0": [
+  "Every product leaves a footprint. Topic nine shows you where you can shrink it, stage by stage."
+ ],
+ "1": [
+  "If you learn six stages, you've got a ready-made structure for any environmental question."
+ ],
+ "2": [
+  "Here they are, starting at the top left. Material selection, manufacture and distribution. After that there's use, then repair and maintenance, and finally end of life.",
+  "Every one of those stages costs energy and materials. Ideally, the end feeds back into the start, so it's a loop.",
+  "A life cycle assessment measures the impact at each stage, so you can fix the biggest problem first."
+ ],
+ "3": [
+  "When you're choosing a material, start with where it comes from. Renewable, recycled and local sources all do less damage.",
+  "Then, can you use less of it? Ribs keep a thin wall stiff.",
+  "Choose quality that lasts, because if it has to be replaced, you've doubled the impact.",
+  "Limit the range of materials too, so there's less sorting to do later.",
+  "And pick ones that can actually be recycled.",
+  "Biodegradable polymers sound perfect, but most of them need industrial composting."
+ ],
+ "4": [
+  "In manufacture, the first thing to look at is energy. Efficient machines and renewable power cut the impact of every single part you make.",
+  "Next, simplify. A box with separate hinges and screws can become one moulding.",
+  "If you nest the shapes tightly, the same sheet leaves you with a usable offcut, rather than scrap.",
+  "And choose the right form to start with. If you make a pipe from solid bar, the core just turns into swarf, so buy tube instead."
+ ],
+ "5": [
+  "A lunch box lid is joined by a moulded integral hinge instead of a separate metal hinge. Explain **one** way this reduces its environmental impact.",
+  "The whole product is made from a single polymer.",
+  "So there are no parts to separate at the end of its life.",
+  "And that makes recycling cheaper, and more likely to happen.",
+  "Just saying it's good for the environment won't score anything on its own, so always say how."
+ ],
+ "6": [
+  "Assembled chairs need bulky packaging, and most of what this lorry's carrying is air.",
+  "Flat pack them, and one trip does the work of ten. If you make them locally, that trip gets shorter as well.",
+  "Then swap the diesel. You could go electric, hydrogen or biofuel, or move the goods by rail and sea."
+ ],
+ "7": [
+  "A fridge or a washing machine can do most of its damage while you're using it. The energy label makes that easy to compare.",
+  "Better insulation and better motors push the rating up towards A, and that brings your bills down.",
+  "When it breaks, a repair only needs one part, but a replacement needs a whole new machine. If the repair costs too much, though, people just replace it."
+ ],
+ "8": [
+  "Modular construction means building a product from separate units, so that each one lifts out by itself, like the layers of this phone.",
+  "So if you crack the screen, you change the screen, and you keep the rest of the phone.",
+  "Standardised screws don't need special tools, and bought-in parts are easy to replace. The trade-off is that the product may end up slightly bulkier."
+ ],
+ "9": [
+  "Explain **two** ways a cordless vacuum cleaner could be designed so that it is easier to repair.",
+  "First, use standard screws to hold the casing.",
+  "That way, the owner can open it with ordinary tools.",
+  "Second, make the battery a separate, bought-in module.",
+  "Then a worn battery can be swapped without replacing the whole cleaner."
+ ],
+ "10": [
+  "At the end of its life, a product has to come apart quickly, because if it's slow and fiddly, nobody will bother.",
+  "That's why you'd use screws and clips, and not glue. Two screws out, and this kettle falls into pieces.",
+  "Keep the materials few, and mark every polymer part, like the P P on this base. Then each piece goes in the right pile."
+ ],
+ "11": [
+  "Recycling starts with collection. That's your kerbside bins, recycling centres, and shops that take back old electricals.",
+  "Once it's all on the belt, a magnet lifts out the steel.",
+  "Next, an eddy current pushes the aluminium away. That works because it conducts, even though it isn't magnetic.",
+  "Infrared scanners identify each type of plastic. Then it's shredded, washed, melted and granulated for use again."
+ ],
+ "12": [
+  "Which method separates aluminium cans from mixed waste?",
+  "It's B. Aluminium conducts, so the eddy current repels it, whereas a magnet only lifts the steel."
+ ],
+ "13": [
+  "So what about the waste you can't recycle? Energy recovery burns it to make steam, and the steam drives a turbine, which gives you electricity and heat.",
+  "That means less gets buried, but the material is gone for good, and burning it releases carbon dioxide.",
+  "Landfill is the last resort. It wastes the material, it takes up land, and it's taxed as well.",
+  "As the waste rots, it gives off methane, which is a powerful greenhouse gas. Leachate can also leak out and poison the groundwater."
+ ],
+ "14": [
+  "Cleaner is better, but somebody has to pay for it."
+ ],
+ "15": [
+  "For the consumer, the cleaner product usually costs more to buy. That's the green premium, and it's why the green line starts higher.",
+  "But it costs less to run. Once you're past this crossover, the cheap one has become the expensive one."
+ ],
+ "16": [
+  "An efficient freezer costs one hundred and thirty pounds more than a standard one, but uses one hundred and sixty kilowatt hours less each year. Electricity costs twenty-five pence per kilowatt hour. Calculate the payback time in years.",
+  "First, find the yearly saving. That's one hundred and sixty times twenty-five pence, which is forty pounds.",
+  "Then divide the extra cost by that yearly saving.",
+  "And that gives you three and a quarter years."
+ ],
+ "17": [
+  "For the manufacturer, the costs land first. There are new machines and research to pay for, and then training and certification on top.",
+  "The savings follow later. You use less energy, you make less waste, you pay less tax, and you win customers who prefer a cleaner brand.",
+  "Until then, the costs are often passed on to the buyer. But as volumes grow, prices fall, and that's exactly what happened with LED bulbs."
+ ],
+ "18": [
+  "Sustainability means designing without jeopardising the potential for people in the future to meet their needs. It's worth learning that wording.",
+  "It stands on three pillars, and they are environmental, social and economic.",
+  "If you lose one of them, the whole thing collapses. A green product that nobody can afford changes nothing."
+ ],
+ "19": [
+  "A company plans to replace its glued kettle with a repairable, modular one costing forty per cent more. Evaluate the plan for the environment, consumer and manufacturer.",
+  "Starting with the environment, a failed element can be swapped, so fewer kettles are scrapped.",
+  "It also comes apart, so more is recycled and less is buried.",
+  "But most of its energy goes on boiling water, and being able to repair it doesn't change that.",
+  "Consumers save over time, because they're buying a part and not a whole kettle.",
+  "But the higher price shuts out some buyers, and many won't bother to repair it anyway.",
+  "The maker has to pay for the redesign, the new moulds and the spare parts.",
+  "In return, it sells those spares, builds its brand, and is ready for right to repair laws.",
+  "So overall, it's worthwhile, as long as spares are cheap and easy to fit, and the kettle also boils efficiently.",
+  "This is levels marked, so cover all three viewpoints, look at both sides, and then make your judgement."
+ ],
+ "20": [
+  "Let's finish with one action for every stage. First, choose better materials, and use less of them.",
+  "Make it as simply as you can.",
+  "Ship it flat, and fill the lorry.",
+  "Make sure it runs efficiently.",
+  "Build it in modules, so it can be repaired.",
+  "And at the end, take it apart and start again. That's topic nine done."
+ ]
+}
